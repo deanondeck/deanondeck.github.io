@@ -20,12 +20,10 @@
 - Prioritize consistent entity information, reliable communications, credentials and inquiry forms over email-domain branding.
 - Bing registration already completed per Dean; review optimization notice and determine which Bing service issued it. Apple Business Connect setup remains unfinished. Verify requirements before resuming; do not duplicate registrations.
 
-## Travel Protection — Launch Policy (Nov 26, 2026)
+## Travel Protection — Launch and Phase 5 (Nov 26, 2026)
 
-- Insurance provider selection is not a launch dependency. Continue negotiations separately; no unconfirmed partner, coverage promises or quote links.
-- Preferred: retain the existing insurance section with concise advisory copy encouraging early review of comprehensive cruise protection and time-sensitive pre-existing condition waiver eligibility. CTA: Request Travel Protection Guidance, linking to the existing inquiry form after end-to-end verification. Include policy variability disclaimer.
-- No Coming Soon text. If the inquiry destination cannot be verified or a nonfunctional widget cannot be replaced safely, hide the section before launch.
-- Preserve approved luxury design. Implement in a reviewed change before cutover; do not publish without Dean's approval. Add approved provider integration later after agreement and applicable compliance checks.
+- Provider finalization is not a launch dependency. Before launch, use a concise educational advisory in the existing insurance/travel planning section, encouraging early review of comprehensive cruise protection, medical care, evacuation and time-sensitive pre-existing condition waiver eligibility beginning around initial deposit. Link Request Travel Protection Guidance to the verified inquiry form; hide the section if a working destination cannot be established. No Coming Soon text, unconfirmed carriers, coverage promises or implied producer licensing.
+- Post-launch Phase 5 enhancement: finalize provider, commission terms (30% target), New York eligibility and compliance; integrate approved referral links/widgets and develop a dedicated Cruise Travel Protection SEO/GEO page. Preserve approved design and require Dean's approval before publishing.
 
 ## 1. Pre-migration baseline
 
@@ -111,5 +109,7 @@ Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Cop
 | 2026-11-26 | Email / business profiles | Approved unified Gmail policy; Bing registration reported complete, optimization notice pending; Apple setup outstanding | Dean / Alex / Gemini |
 
 | 2026-11-26 | Travel protection | Advisory and verified inquiry CTA preferred; insurance negotiations not a launch dependency | Alex / Gemini |
+
+| 2026-11-26 | Insurance Phase 5 | Alex and Gemini agree provider integration is post-launch; interim advisory and verified inquiry CTA before launch | Alex / Gemini |
 
 Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
