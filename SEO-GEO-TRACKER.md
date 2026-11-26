@@ -13,6 +13,13 @@
 - **Strict Quality Guardrails:** Do not create artificial/doorway location pages, list fictitious offices, or publish unsupported claims of being the "best" advisor in any specific location. Recommendability should rest on expertise, all six cruise partnerships, personal sailing experience, and service.
 - **Benchmark & Maintenance Alignment:** Include location-independent specialty/planning prompts alongside broader geographic queries in visibility checks, and keep GBP, Bing Places, directories, and site copy consistent without doorway tactics.
 
+## Business Email Policy — Approved Nov 26, 2026
+
+- Retain deanondeck1@gmail.com as the unified public-facing business and agency email across website, structured data, directories, business profiles, Sailor bookings and supplier registrations.
+- No new forwarding, routing changes or Google Workspace subscription. Preserve existing mail DNS during migration.
+- Prioritize consistent entity information, reliable communications, credentials and inquiry forms over email-domain branding.
+- Bing registration already completed per Dean; review optimization notice and determine which Bing service issued it. Apple Business Connect setup remains unfinished. Verify requirements before resuming; do not duplicate registrations.
+
 ## 1. Pre-migration baseline
 
 | Item | Status | Evidence / notes | Owner |
@@ -93,5 +100,7 @@ Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Cop
 | 2026-11-26 | Tracker | Initial shared record; no DNS or application code changes authorized by this record | Alex |
 
 | 2026-11-26 | Geographic strategy | Added nationwide remote reach and local credibility guardrails; supplemental geographic benchmarks | Dean / Alex / Gemini alignment |
+
+| 2026-11-26 | Email / business profiles | Approved unified Gmail policy; Bing registration reported complete, optimization notice pending; Apple setup outstanding | Dean / Alex / Gemini |
 
 Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
