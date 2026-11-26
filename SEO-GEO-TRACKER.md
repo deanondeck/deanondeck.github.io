@@ -25,6 +25,12 @@
 - Provider finalization is not a launch dependency. Before launch, use a concise educational advisory in the existing insurance/travel planning section, encouraging early review of comprehensive cruise protection, medical care, evacuation and time-sensitive pre-existing condition waiver eligibility beginning around initial deposit. Link Request Travel Protection Guidance to the verified inquiry form; hide the section if a working destination cannot be established. No Coming Soon text, unconfirmed carriers, coverage promises or implied producer licensing.
 - Post-launch Phase 5 enhancement: finalize provider, commission terms (30% target), New York eligibility and compliance; integrate approved referral links/widgets and develop a dedicated Cruise Travel Protection SEO/GEO page. Preserve approved design and require Dean's approval before publishing.
 
+## December 2026 Launch Target
+
+- Dean's target: launch by December 31, 2026, earlier if ready and approved. Insurance purchase/referral integration is strongly preferred before launch; if provider approval remains outstanding, Dean decides whether the interim advisory is sufficient. No automatic cutover.
+- Nov 26–Dec 7: insurance follow-ups and technical preparation. Dec 8–13: provider decision and business profile review. Dec 14–20: integration and technical SEO/GEO. Dec 21–27: end-to-end testing, backups and migration preparation. Dec 28–31: final approval, cutover and production verification.
+- Dates are planning targets, contingent on provider responses, access and successful verification. Preserve email, CRM, existing design and rollback capability.
+
 ## 1. Pre-migration baseline
 
 | Item | Status | Evidence / notes | Owner |
