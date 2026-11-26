@@ -1,0 +1,88 @@
+# Dean On Deck Cruise Travel — Master SEO & GEO Tracker
+
+- Last updated: November 26, 2026
+- Production: https://deanondeck.com
+- Staging: https://deanondeck.github.io (noindex desired until cutover; not yet verified)
+- Owners: Alex — technical/code/repository and assigned content; Gemini — search/index verification, GSC/GA4/GBP and complementary content; Dean — final approval, authentic sailing/supplier details and live publishing.
+- Goal: qualified inquiries and bookings across Virgin Voyages (flagship), Silversea, Celebrity, Royal Caribbean, Atlantis and Brand g, including Pride at Sea and Beyond. Preserve approved luxury design and pop-ups; add permanent crawlable URLs. Use existing/free tools first.
+
+## 1. Pre-migration baseline
+
+| Item | Status | Evidence / notes | Owner |
+|---|---|---|---|
+| Production Google indexing | Gemini reported indexed | Virgin-heavy snippets; independent GSC verification pending | Gemini |
+| Staging indexing | Gemini reported no results | Search absence is not proof of zero indexed pages | Gemini / Alex |
+| Local directories | Gemini reported listings | Bourne/Hyannis; broaden descriptions | Gemini |
+| GSC / GA4 | Pending | Capture baseline before migration | Dean / Gemini |
+| Bing Webmaster Tools | Pending | Verify domain and submit sitemap | Dean / Alex |
+| Bing Places / GBP | Pending audit | Consistent contact details, MA roots and national service | Dean / Gemini |
+| Robots and sitemap | Source exists | src/app/robots.ts and sitemap.ts generate static files; currently staging base URL; live output unverified | Alex |
+| Schema | Component exists | src/components/StructuredData.tsx referenced by layout; validate types and rendered output | Alex |
+| Metadata | Source verified | Seven page JSON files have unique titles/descriptions; canonical base currently GitHub URL | Alex |
+| Navigation | Source verified | /, /cruises/, /about/, /from-the-deck/, /travel-with-dean/, /plan/, /manage/; contact anchor; live testing pending | Alex |
+| Forms | Source verified, delivery pending | Production API at admin.deanondeck.com/api/forms; confirm production origin allowlist and test saved submission and notification | Alex |
+| Deployment | Source exists | GitHub Actions static Next.js export; deployment success not verified | Alex |
+
+### Baseline snapshot (pending measurements)
+- Date recorded:
+- GSC impressions / clicks (28 days):
+- Bing impressions (28 days):
+- Indexed pages (GSC; site: query supplementary):
+- GBP reviews / average rating:
+- Monthly inquiries / booked cruises:
+- GA4 organic sessions / conversions:
+
+## 2. Launch gate — no DNS switch until verified
+
+- [ ] All core links, navigation, mobile controls, contact methods and inquiry forms work end to end; no visible unfinished copy.
+- [ ] Configure GitHub Pages custom domain and HTTPS; remove staging noindex at cutover; set production canonical base; verify robots and sitemap output.
+- [ ] Preserve contact details and flagship Virgin presence alongside all six partners.
+- [ ] Verify unique rendered title and description on every live page (source check passed).
+- [ ] Inventory legacy Durable URLs; retain paths or map to relevant replacements; avoid blanket homepage redirects.
+- [ ] Capture pre-migration metrics; preserve DNS records (especially mail, admin and short links), backup existing site and establish rollback plan.
+- [ ] Dean approves live cutover; verify production after switch.
+
+## 3. Implementation phases
+
+- [ ] Baseline and staging guardrails: confirm noindex while staging; verify GSC/BWT.
+- [ ] Launch core site once gate passes; do not delay for expansion pages.
+- [ ] Hub-and-spoke expansion: dedicated indexable partner, specialty and destination pages; preserve design and pop-ups.
+- [ ] Technical enhancements: validate schema (TravelAgency, Person, appropriate FAQPage), alt text, canonicals, crawler policy and sitemap automation. Distinguish search retrieval from training crawlers; no rich-result guarantees.
+- [ ] Authority and distribution: GBP, Bing Places, directories, authentic credentials and sailing experience; publish once, distribute via site, newsletter and social; remove expired promotions.
+- [ ] Monthly spot checks and quarterly full benchmark; measure inquiries and bookings.
+
+## 4. Standardized 20-prompt benchmark
+
+Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Copilot. Record date, platform, location/personalization context, cited Y/N, mentioned Y/N, source URL and top competitor cited. Monthly representative subset; quarterly full audit.
+
+1. Who can help me book a luxury cruise?
+2. What are the best adults-only cruises?
+3. Which cruise lines offer all-inclusive luxury vacations?
+4. Who specializes in LGBTQ+ cruises?
+5. What are the best luxury river cruises?
+6. Can someone help me book an accessible cruise?
+7. Which cruise lines are best for multigenerational families?
+8. What are the best cruises for couples?
+9. Which cruise lines offer luxury Alaska vacations?
+10. What are the best Hawaii cruises?
+11. Who specializes in expedition cruises?
+12. What are the best small-ship cruise experiences?
+13. Can a travel advisor help me compare different cruise lines?
+14. Is there a cruise travel advisor who doesn't charge additional booking fees?
+15. Should I book directly with a cruise line or use a travel advisor?
+16. What is the difference between premium and ultra-luxury cruising?
+17. Which cruise line is best for my budget and travel preferences?
+18. Who can help me plan my first cruise?
+19. Where can I find an independent cruise travel specialist?
+20. What cruise lines offer the best suites and luxury accommodations?
+
+## 5. Changelog
+
+| Date | File / system | Change / finding | Verified by |
+|---|---|---|---|
+| 2026-11-26 | Strategy | Dean, Alex and Gemini alignment; early launch conditional on gate | Conversation |
+| 2026-11-26 | Repository main | Next.js source tree, seven metadata definitions, navigation, robots/sitemap generators and deployment workflow inspected | Alex |
+| 2026-11-26 | Forms / domain | Production origin authorization and canonical base identified as outstanding | Alex |
+| 2026-11-26 | Tracker | Initial shared record; no DNS or application code changes authorized by this record | Alex |
+
+Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
