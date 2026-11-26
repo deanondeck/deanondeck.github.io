@@ -20,6 +20,13 @@
 - Prioritize consistent entity information, reliable communications, credentials and inquiry forms over email-domain branding.
 - Bing registration already completed per Dean; review optimization notice and determine which Bing service issued it. Apple Business Connect setup remains unfinished. Verify requirements before resuming; do not duplicate registrations.
 
+## Travel Protection — Launch Policy (Nov 26, 2026)
+
+- Insurance provider selection is not a launch dependency. Continue negotiations separately; no unconfirmed partner, coverage promises or quote links.
+- Preferred: retain the existing insurance section with concise advisory copy encouraging early review of comprehensive cruise protection and time-sensitive pre-existing condition waiver eligibility. CTA: Request Travel Protection Guidance, linking to the existing inquiry form after end-to-end verification. Include policy variability disclaimer.
+- No Coming Soon text. If the inquiry destination cannot be verified or a nonfunctional widget cannot be replaced safely, hide the section before launch.
+- Preserve approved luxury design. Implement in a reviewed change before cutover; do not publish without Dean's approval. Add approved provider integration later after agreement and applicable compliance checks.
+
 ## 1. Pre-migration baseline
 
 | Item | Status | Evidence / notes | Owner |
@@ -102,5 +109,7 @@ Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Cop
 | 2026-11-26 | Geographic strategy | Added nationwide remote reach and local credibility guardrails; supplemental geographic benchmarks | Dean / Alex / Gemini alignment |
 
 | 2026-11-26 | Email / business profiles | Approved unified Gmail policy; Bing registration reported complete, optimization notice pending; Apple setup outstanding | Dean / Alex / Gemini |
+
+| 2026-11-26 | Travel protection | Advisory and verified inquiry CTA preferred; insurance negotiations not a launch dependency | Alex / Gemini |
 
 Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
