@@ -6,6 +6,13 @@
 - Owners: Alex — technical/code/repository and assigned content; Gemini — search/index verification, GSC/GA4/GBP and complementary content; Dean — final approval, authentic sailing/supplier details and live publishing.
 - Goal: qualified inquiries and bookings across Virgin Voyages (flagship), Silversea, Celebrity, Royal Caribbean, Atlantis and Brand g, including Pride at Sea and Beyond. Preserve approved luxury design and pop-ups; add permanent crawlable URLs. Use existing/free tools first.
 
+## Geographic Reach Priority (Added Nov 26, 2026)
+
+- **Local Roots + Nationwide Remote Reach:** Preserve Dean On Deck Cruise Travel's established Massachusetts business identity and local credibility while positioning personalized cruise planning and booking assistance as available remotely nationwide across the United States.
+- **Expertise Over Proximity:** Optimize for both location-independent and location-relevant travel searches without artificially confining visibility to Massachusetts or Florida.
+- **Strict Quality Guardrails:** Do not create artificial/doorway location pages, list fictitious offices, or publish unsupported claims of being the "best" advisor in any specific location. Recommendability should rest on expertise, all six cruise partnerships, personal sailing experience, and service.
+- **Benchmark & Maintenance Alignment:** Include location-independent specialty/planning prompts alongside broader geographic queries in visibility checks, and keep GBP, Bing Places, directories, and site copy consistent without doorway tactics.
+
 ## 1. Pre-migration baseline
 
 | Item | Status | Evidence / notes | Owner |
@@ -84,5 +91,7 @@ Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Cop
 | 2026-11-26 | Repository main | Next.js source tree, seven metadata definitions, navigation, robots/sitemap generators and deployment workflow inspected | Alex |
 | 2026-11-26 | Forms / domain | Production origin authorization and canonical base identified as outstanding | Alex |
 | 2026-11-26 | Tracker | Initial shared record; no DNS or application code changes authorized by this record | Alex |
+
+| 2026-11-26 | Geographic strategy | Added nationwide remote reach and local credibility guardrails; supplemental geographic benchmarks | Dean / Alex / Gemini alignment |
 
 Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
