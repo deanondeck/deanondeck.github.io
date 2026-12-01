@@ -42,12 +42,19 @@ export default function Cruises({ id, content, site }: SectionProps) {
             <p className="lede">{c.hero.lede}</p>
           </div>
           <nav className="cruises-index reveal d1" aria-label="Cruise lines on this page">
-            {lines.map((l) => (
+            {lines.filter(l => l.id !== "atlantis" && l.id !== "brand-g").map((l) => (
               <a key={l.id} href={`#${l.id}`}>
                 <span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
               </a>
             ))}
             <a href="#pride-at-sea-and-beyond"><span>Pride at Sea and Beyond</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>
+            <div style={{paddingLeft: "18px", borderLeft: "2px solid #c9aa71"}}>
+              {["Atlantis Events", "Brand g Vacations", "Tryst Cruises", "VACAYA"].map((name) => (
+                <a key={name} href={`#${name === "Atlantis Events" ? "atlantis" : name === "Brand g Vacations" ? "brand-g" : name === "Tryst Cruises" ? "tryst" : "vacaya"}`}>
+                  <span>{name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
           </nav>
         </div>
       </section>
@@ -60,16 +67,39 @@ export default function Cruises({ id, content, site }: SectionProps) {
         const royal = l.id === "royal-caribbean";
         const band = flagship ? "band--ink" : i % 2 ? "band--shell" : "band--shell2";
         return (
-          <section key={l.id} id={l.id} className={`band ${band} cl`}>
+          <div key={l.id}>
+            {atlantis && (
+      <section className="band band--shell2" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px", background: "#faf6ed", color: "#14283e"}}>
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="display h-lg">Pride at Sea and Beyond</h2>
+            <div aria-hidden="true" style={{height: 4, width: 100, margin: "16px auto", borderRadius: 8, background: "linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982)"}} />
+            <p className="lede">Extraordinary journeys. Authentic connections.</p>
+          </div>
+          <style>{`.pride-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.pride-card{display:flex;flex-direction:column;align-items:flex-start;background:#fffdf8;border:1px solid #d7c29a;padding:24px;gap:16px}.pride-card p{flex:1}.pride-card .btn{white-space:normal;font-size:13px}.pride-card h3{font-size:25px;line-height:1.15}.pride-card img{width:100%;aspect-ratio:4/3;object-fit:cover}@media(max-width:1000px){.pride-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pride-grid{grid-template-columns:1fr}}`}</style>
+          <div className="pride-grid">
+            {[
+              {name:"Atlantis Events", id:"atlantis", description:"High-energy ocean cruises, spectacular entertainment, themed parties and community.",logo:"/images/pride/atlantis-logo.png",photo:"/images/pride/atlantis-cruise.jpg"},
+              {name:"Brand g Vacations", id:"brand-g", description:"Luxury river cruises, intimate ocean voyages and curated cultural adventures.",logo:"/images/pride/brand-g-logo.png",photo:"/images/pride/brand-g-river-cruise.jpg"},
+              {name:"Tryst Cruises", id:"tryst", description:"LGBTQ+ cruise experiences bringing travelers together for vibrant onboard celebrations and memorable destinations.",logo:"/images/pride/tryst-logo.png",photo:"/images/pride/tryst-puerto-vallarta.jpg"},
+              {name:"VACAYA", id:"vacaya", description:"Inclusive LGBTQ+ cruise charters, luxury resort escapes and diverse entertainment.",logo:"/images/pride/vacaya-logo.png",photo:"/images/pride/vacaya-escape.jpg"}
+            ].map(provider => (
+              <article className="pride-card" key={provider.id} id={provider.id === "tryst" || provider.id === "vacaya" ? provider.id : undefined}>
+                <div aria-hidden="true" style={{width:"100%",height:125,background:"linear-gradient(135deg,#152b43,#425c6b 55%,#c8a36b)",borderRadius:3}} /><h3 className="display">{provider.name}</h3>
+                <p>{provider.description}</p>
+                <a className="btn btn-ink" href={provider.id === "atlantis" ? "#atlantis" : provider.id === "brand-g" ? "https://go.deanondeck.com/BrandG" : `/#contact`}>{provider.id === "atlantis" ? "Explore Atlantis" : provider.id === "brand-g" ? "Explore Brand g" : "Ask Dean About This Voyage"} <span className="arrow">→</span></a>
+                {(provider.id === "tryst" || provider.id === "vacaya") && <a href={"https://wa.me/16178999774?text="+encodeURIComponent("Hi Dean, I'm interested in "+provider.name+" voyages. Please contact me about upcoming options.")} target="_blank" rel="noopener noreferrer">Or message Dean on WhatsApp ↗</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+            )}
+          <section id={l.id} className={`band ${band} cl`}>
             <div className={`wrap cl-grid${flagship ? " cl-grid--virgin" : (l.id === "royal-caribbean" || l.id === "silversea") ? " cl-grid--royal" : ""}${i % 2 && l.id !== "royal-caribbean" && l.id !== "silversea" ? " flip" : ""}`}>
               {atlantis ? (
                 <div className="atlantis-editorial">
-                  <div className="sec-head" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px"}}>
-                    <p className="log log--center">Extraordinary journeys · Authentic connections</p>
-                    <h2 className="display h-lg">Pride at Sea and Beyond</h2>
-                    <div aria-hidden="true" style={{height: "4px", width: "100px", margin: "12px auto", borderRadius: "8px", background: "linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982)"}} />
-                    <p className="lede">Explore LGBTQ+ ocean voyages, luxury river cruises, resort escapes and unforgettable land adventures.</p>
-                  </div>
                   <div className="atlantis-editorial-grid">
                     <figure className="atlantis-photo reveal">
                       <img
@@ -308,30 +338,11 @@ export default function Cruises({ id, content, site }: SectionProps) {
               {l.id === "silversea" && c.silversea && <SilverseaSuites included={c.silversea.included} note={c.silversea.note} />}
               {l.id === "celebrity" && <CelebritySuites />}
             </div>
-          </section>
+          </section></div>
         );
       })}
 
-      <section className="band band--shell2" aria-labelledby="more-pride-heading">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="log log--center">Pride at Sea and Beyond</p>
-            <h2 className="display h-lg" id="more-pride-heading">More Pride Experiences Await</h2>
-            <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "32px", marginTop: "24px"}}>
-              <div id="tryst">
-                <h3 className="display h-lg">Tryst</h3>
-                <p className="lede">Discover LGBTQ+ hotel and resort escapes. Contact Dean for booking inquiries.</p>
-                <a className="btn btn-ink" href="https://wa.me/16178999774?text=I%27m%20interested%20in%20Tryst" target="_blank" rel="noopener noreferrer">Contact Dean for Booking <span className="arrow">→</span></a>
-              </div>
-              <div id="vacaya">
-                <h3 className="display h-lg">VACAYA</h3>
-                <p className="lede">Explore LGBTQ+ cruises and resort vacations. Contact Dean for booking inquiries.</p>
-                <a className="btn btn-ink" href="https://wa.me/16178999774?text=I%27m%20interested%20in%20VACAYA" target="_blank" rel="noopener noreferrer">Contact Dean for Booking <span className="arrow">→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+
 
       {/* ---- closing CTA ---- */}
       <section className="band band--black cl-cta" data-cms-id={id} data-cms-field="cta">
