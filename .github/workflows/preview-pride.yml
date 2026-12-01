@@ -1,0 +1,64 @@
+name: Preview Pride Section (Non-Production)
+on:
+  push:
+    branches: [feature/pride-at-sea-and-beyond]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build with retry
+        run: |
+          for attempt in 1 2 3; do
+            if pnpm build; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 20
+          done
+      - run: pnpm exec tsc --noEmit
+      - name: Install browser tools outside project
+        run: |
+          mkdir -p /tmp/pride-preview
+          npm install --prefix /tmp/pride-preview playwright
+          /tmp/pride-preview/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture previews
+        run: |
+          mkdir -p preview-shots
+          python3 -m http.server 4173 --directory out >/tmp/serve.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node <<'JS'
+          const {chromium}=require('/tmp/pride-preview/node_modules/playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+              const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile'});
+              for(const [route,selector,label] of [['/','#fleet','home'],['/cruises/','#pride-at-sea-and-beyond','pride']]){
+                await page.goto('http://127.0.0.1:4173'+route,{waitUntil:'domcontentloaded'});
+                await page.evaluate(async()=>{await document.fonts.ready;for(let y=0;y<document.body.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,100));}});
+                const section=page.locator(selector);
+                await section.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(1000);
+                await section.screenshot({path:'preview-shots/'+label+'-'+name+'.png'});
+                if(label==='pride') await page.locator('footer.foot').screenshot({path:'preview-shots/footer-'+name+'.png'});
+              }
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pride-at-sea-and-beyond-previews
+          path: preview-shots/*.png
+          retention-days: 14
