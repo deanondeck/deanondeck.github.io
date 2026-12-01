@@ -42,12 +42,19 @@ export default function Cruises({ id, content, site }: SectionProps) {
             <p className="lede">{c.hero.lede}</p>
           </div>
           <nav className="cruises-index reveal d1" aria-label="Cruise lines on this page">
-            {lines.map((l) => (
+            {lines.filter(l => l.id !== "atlantis" && l.id !== "brand-g").map((l) => (
               <a key={l.id} href={`#${l.id}`}>
                 <span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
               </a>
             ))}
             <a href="#pride-at-sea-and-beyond"><span>Pride at Sea and Beyond</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>
+            <div style={{paddingLeft: "18px", borderLeft: "2px solid #c9aa71"}}>
+              {["Atlantis Events", "Brand g Vacations", "Tryst Cruises", "VACAYA"].map((name) => (
+                <a key={name} href={`#${name === "Atlantis Events" ? "atlantis" : name === "Brand g Vacations" ? "brand-g" : name === "Tryst Cruises" ? "tryst" : "vacaya"}`}>
+                  <span>{name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
           </nav>
         </div>
       </section>
@@ -80,7 +87,8 @@ export default function Cruises({ id, content, site }: SectionProps) {
               <article className="pride-card" key={provider.id} id={provider.id === "tryst" || provider.id === "vacaya" ? provider.id : undefined}>
                 <img src={provider.photo} alt={`${provider.name} official travel photography`} loading="lazy" /><img src={provider.logo} alt={`${provider.name} official logo`} loading="lazy" style={{width:"auto",maxWidth:"100%",height:55,aspectRatio:"auto",objectFit:"contain"}} /><h3 className="display">{provider.name}</h3>
                 <p>{provider.description}</p>
-                <a className="btn btn-ink" href={provider.id === "atlantis" ? "#atlantis" : "https://wa.me/16178999774?text="+encodeURIComponent("I'm interested in "+provider.name)} target={provider.id === "atlantis" ? undefined : "_blank"} rel="noopener noreferrer">{provider.id === "atlantis" ? "Explore Atlantis" : "Contact Dean for Booking"} <span className="arrow">→</span></a>
+                <a className="btn btn-ink" href={provider.id === "atlantis" ? "#atlantis" : provider.id === "brand-g" ? "https://go.deanondeck.com/BrandG" : `/#contact`}>{provider.id === "atlantis" ? "Explore Atlantis" : provider.id === "brand-g" ? "Explore Brand g" : "Ask Dean About This Voyage"} <span className="arrow">→</span></a>
+                {(provider.id === "tryst" || provider.id === "vacaya") && <a href={"https://wa.me/16178999774?text="+encodeURIComponent("Hi Dean, I'm interested in "+provider.name+" voyages. Please contact me about upcoming options.")} target="_blank" rel="noopener noreferrer">Or message Dean on WhatsApp ↗</a>
               </article>
             ))}
           </div>
