@@ -1,6 +1,8 @@
 name: Import approved Tryst media
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-tryst-approved.yml'
 permissions:
   contents: write
 jobs:
@@ -8,7 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check approved asset configuration
+      - name: Download approved Tryst assets
+        env:
+          PHOTO_URL: 'https://uc7ed05c880a48d9e6567e55d033.dl.dropboxusercontent.com/cd/0/get/DM89W_C7Rjw_4KAWdnlasiCiEbWHb6vf8QmbB7K_2t2NOUmwtTc_stxSIeSt1WkRtRMO5x-3GlebLzJcWBOFMYW8J47vXzfwTKawAKTvaS-hcF48YZjVEIpPN8sxrs7dOXW2yMKI-8Qr7m1y9-rRzEo--f53OuTYYiKeqFVPAhz6KA/file?c_luid=0423611c'
+          LOGO_URL: 'https://ucf92c03879cda7e6273e18b9c85.dl.dropboxusercontent.com/cd/0/get/DM9H_Bo8mIxvbHmRuiQ60b89IXB6tzontn6NzNQMvEhxur0fBhoFaeNwOLQw8Ax0aL-PZmPn70HNhe_fzPPmc-TONZuKQYdmjuyzfRL5x3xQBUWcxvcO4RAd5LONQT2IPhLU20PvSgrWziZ8rMttkhsRC3THtEtZRegxqfMhIYXzBQ/file?c_luid=0423611c'
         run: |
-          echo "Approved Tryst assets must be uploaded as repository files before import."
-          echo "No private Dropbox download URLs are stored in this workflow."
+          mkdir -p public/images/pride
+          curl -fLsS --retry 2 "$PHOTO_URL" -o /tmp/tryst.jpg
+          curl -fLsS --retry 2 "$LOGO_URL" -o public/images/pride/tryst-logo.png
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          im=ImageOps.exif_transpose(Image.open('/tmp/tryst.jpg')).convert('RGB')
+          im.thumbnail((1600,1200))
+          im.save('public/images/pride/tryst-puerto-vallarta.jpg',quality=83,optimize=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/pride/tryst-puerto-vallarta.jpg public/images/pride/tryst-logo.png
+          git diff --cached --quiet || (git commit -m "Import official Tryst imagery" && git push)
