@@ -1,0 +1,57 @@
+name: Live website link audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/live-link-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4
+      - name: Crawl live pages and check destinations
+        run: |
+          python - <<'PY'
+          import requests, concurrent.futures, re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin,urlsplit,urldefrag,unquote
+          root='https://deanondeck.github.io/'
+          pending=[root,root+'cruises/',root+'plan/']
+          pages={}; targets=set(); issues=[]
+          def get(u):
+              return requests.get(u,timeout=20,headers={'User-Agent':'Mozilla/5.0 (compatible; DeanOnDeckLinkAudit/1.0)'},stream=True)
+          while pending and len(pages)<100:
+              u=pending.pop(0)
+              if u in pages: continue
+              try:
+                  with get(u) as r:
+                      if r.status_code>=400: issues.append((u,r.status_code));pages[u]=set();continue
+                      s=BeautifulSoup(r.content,'html.parser')
+                      pages[u]={x['id'] for x in s.select('[id]')}
+                      for a in s.select('a[href],img[src],form[action]'):
+                          v=a.get('href') or a.get('src') or a.get('action')
+                          if not v: continue
+                          dest=urljoin(u,v);targets.add(dest)
+                          p=urlsplit(dest)
+                          if a.name=='a' and p.netloc==urlsplit(root).netloc and p.scheme=='https' and not re.search(r'\.[a-zA-Z0-9]+$',p.path):
+                              base=p._replace(query='',fragment='').geturl()
+                              if base not in pages and base not in pending: pending.append(base)
+              except Exception as e: issues.append((u,str(e)));pages[u]=set()
+          def check(u):
+              p=urlsplit(u)
+              if p.scheme=='mailto': return ('FORMAT ONLY' if re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',unquote(p.path)) else 'INVALID',u)
+              if p.scheme=='tel': return ('FORMAT ONLY' if len(re.sub(r'\D','',p.path))>=10 else 'INVALID',u)
+              if p.scheme not in ('http','https'): return ('SKIP',u)
+              base=p._replace(query='',fragment='').geturl()
+              if p.netloc==urlsplit(root).netloc and p.fragment and base in pages and unquote(p.fragment) not in pages[base]: return ('MISSING ANCHOR',u)
+              if p.netloc=='wa.me': return ('FORMAT ONLY' if re.fullmatch(r'[1-9][0-9]{7,14}',p.path.strip('/')) else 'INVALID',u)
+              try:
+                  with get(urldefrag(u)[0]) as r: return (str(r.status_code),u+' -> '+r.url)
+              except Exception as e: return ('ERROR',u+' '+str(e))
+          print('PAGES',len(pages),'TARGETS',len(targets))
+          for issue in issues: print('PAGE ISSUE',issue)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for status,u in pool.map(check,sorted(targets)): print(status,u)
+          PY
