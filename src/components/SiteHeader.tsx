@@ -21,6 +21,7 @@ export default function SiteHeader({
   const bookRef = useRef<HTMLDivElement>(null);
 
   const { brand, nav, cruiseLines } = site;
+  const bookingLines = [...cruiseLines, ...[{id:"tryst",name:"Tryst Cruises",book:null},{id:"vacaya",name:"VACAYA",book:null}].filter(extra => !cruiseLines.some(line => line.id === extra.id))];
 
   // The brand link returns to the top of the home route from a sub-page,
   // or scrolls to the top anchor when already on the home page.
@@ -92,7 +93,7 @@ export default function SiteHeader({
                 </svg>
               </button>
               <ul className="book-menu" aria-label="Book a voyage — pick a cruise line">
-                {cruiseLines.map((l) => (
+                {bookingLines.map((l) => (
                   <li key={l.id}>
                     <a
                       href={bookHref(l.book, l.name)}
@@ -141,7 +142,7 @@ export default function SiteHeader({
         ))}
         <div className="drawer-book">
           <span className="bk">Book a voyage</span>
-          {cruiseLines.map((l) => (
+          {bookingLines.map((l) => (
             <a
               key={l.id}
               href={bookHref(l.book, l.name)}
