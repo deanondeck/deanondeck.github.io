@@ -72,13 +72,13 @@ export default function Cruises({ id, content, site }: SectionProps) {
           <style>{`.pride-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.pride-card{display:flex;flex-direction:column;align-items:flex-start;background:#fffdf8;border:1px solid #d7c29a;padding:24px;gap:16px}.pride-card p{flex:1}.pride-card .btn{white-space:normal;font-size:13px}.pride-card h3{font-size:25px;line-height:1.15}.pride-card img{width:100%;aspect-ratio:4/3;object-fit:cover}@media(max-width:1000px){.pride-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pride-grid{grid-template-columns:1fr}}`}</style>
           <div className="pride-grid">
             {[
-              {name:"Atlantis Events", id:"atlantis", description:"High-energy ocean cruises, spectacular entertainment, themed parties and community."},
-              {name:"Brand g Vacations", id:"brand-g", description:"Luxury river cruises, intimate ocean voyages and curated cultural adventures."},
-              {name:"Tryst", id:"tryst", description:"Upscale LGBTQ+ boutique hotels, stylish accommodations and vibrant resort experiences."},
-              {name:"VACAYA", id:"vacaya", description:"Inclusive LGBTQ+ cruise charters, luxury resort escapes and diverse entertainment."}
+              {name:"Atlantis Events", id:"atlantis", description:"High-energy ocean cruises, spectacular entertainment, themed parties and community.",logo:"/images/pride/atlantis-logo.png",photo:"/images/pride/atlantis-cruise.jpg"},
+              {name:"Brand g Vacations", id:"brand-g", description:"Luxury river cruises, intimate ocean voyages and curated cultural adventures.",logo:"/images/pride/brand-g-logo.png",photo:"/images/pride/brand-g-river-cruise.jpg"},
+              {name:"Tryst", id:"tryst", description:"Upscale LGBTQ+ boutique hotels, stylish accommodations and vibrant resort experiences.",logo:"/images/pride/tryst-logo.png",photo:"/images/pride/tryst-puerto-vallarta.jpg"},
+              {name:"VACAYA", id:"vacaya", description:"Inclusive LGBTQ+ cruise charters, luxury resort escapes and diverse entertainment.",logo:"/images/pride/vacaya-logo.png",photo:"/images/pride/vacaya-escape.jpg"}
             ].map(provider => (
               <article className="pride-card" key={provider.id} id={provider.id === "tryst" || provider.id === "vacaya" ? provider.id : undefined}>
-                <h3 className="display">{provider.name}</h3>
+                <img src={provider.photo} alt={`${provider.name} official travel photography`} loading="lazy" /><img src={provider.logo} alt={`${provider.name} official logo`} loading="lazy" style={{width:"auto",maxWidth:"100%",height:55,aspectRatio:"auto",objectFit:"contain"}} /><h3 className="display">{provider.name}</h3>
                 <p>{provider.description}</p>
                 <a className="btn btn-ink" href={provider.id === "atlantis" ? "#atlantis" : "https://wa.me/16178999774?text="+encodeURIComponent("I'm interested in "+provider.name)} target={provider.id === "atlantis" ? undefined : "_blank"} rel="noopener noreferrer">{provider.id === "atlantis" ? "Explore Atlantis" : "Contact Dean for Booking"} <span className="arrow">→</span></a>
               </article>
