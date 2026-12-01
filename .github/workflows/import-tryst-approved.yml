@@ -1,0 +1,37 @@
+name: Import approved Tryst media
+on:
+  push:
+    paths:
+      - '.github/workflows/import-tryst-approved.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and optimize approved supplier images
+        env:
+          PHOTO_URL: 'https://ucc6881c0c00a863a16a013158a3.dl.dropboxusercontent.com/cd/0/get/DM-kCsKgNHfLddkOJpWmsvvNGT4Wct0pky01KKQf7aAVJ45zvr_hiEJkbeATM73JiLG-YZJy7R0FhF3jtasCva-RNx-KDe8AvLWBdnPirLyzdTryPj706M8YNlOcGVSPMtoIYyVgyySovgAUTgYT6TlJKr86GwJDqNy_4NsC3pA8pA/file?c_luid=0423611c'
+          LOGO_URL: 'https://ucf6d850c932f345ca9f382421dc.dl.dropboxusercontent.com/cd/0/get/DM83WgeO8SKtSPRjDfQBwpBef1mv6Ss36HQd-NdeLnae9UWeo0TelXIcokpjWfOAdluGx7mKHOa2SMX5C9hShfnOHDEOe7_Ov4J1AOORFkWIJL-yYcfbRUa2n7ZCKYc7-TrhYZZaWyMZFEfIQYZG8edcp4ufs8ntvlazfRuGMGTOIA/file?c_luid=0423611c'
+        run: |
+          mkdir -p public/images/pride
+          curl -fL --retry 3 "$PHOTO_URL" -o /tmp/tryst-original.jpg
+          curl -fL --retry 3 "$LOGO_URL" -o public/images/pride/tryst-logo.png
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image,ImageOps
+          im=Image.open('/tmp/tryst-original.jpg').convert('RGB')
+          im.thumbnail((1400,1100))
+          im.save('public/images/pride/tryst-puerto-vallarta.jpg',quality=82,optimize=True)
+          PY
+          file public/images/pride/tryst*
+      - name: Commit supplier-approved assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/pride/tryst-logo.png public/images/pride/tryst-puerto-vallarta.jpg
+          git commit -m "Add approved Tryst photo and official logo"
+          git push
