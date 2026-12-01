@@ -29,13 +29,13 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
     const selected = query.get("line");
     if (query.get("interest") === "travel-with-dean") {
       setExtras("I’m interested in joining Dean on a future voyage. Please share upcoming sailing options.");
-      setLine("Help me choose");
+      setLine("Not sure yet");
     }
     const suite = query.get("suite");
     if (suite && selected === "Celebrity Cruises") {
       setExtras(`I’m interested in the ${suite} on Celebrity Cruises. Please help me confirm which ships offer it, the layout and benefits for my sailing, and current pricing.`);
     }
-    if (selected && site.cruiseLines.some((item) => item.name === selected)) {
+    if (selected && ["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].includes(selected)) {
       setLine(selected);
     }
   }, [site.cruiseLines]);
@@ -87,8 +87,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
                 <label htmlFor="p-line">Cruise line</label>
                 <select id="p-line" name="cruiseLine" value={line} onChange={(e) => setLine(e.target.value)} required>
                   <option value="">Choose a line</option>
-                  {site.cruiseLines.map((item) => <option key={item.id} value={item.name}>{item.name}</option>)}
-                  <option value="Help me choose">Help me choose</option>
+                  {["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].map(name => <option key={name} value={name}>{name}</option>)}
                 </select>
               </div>
             </div>
