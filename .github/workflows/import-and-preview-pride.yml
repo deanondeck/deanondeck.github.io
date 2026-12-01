@@ -1,0 +1,179 @@
+name: Import Pride Assets & Capture Previews
+on:
+  push:
+    branches: [feature/pride-at-sea-and-beyond]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pride-import-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  import-build-and-preview:
+    if: github.ref == 'refs/heads/feature/pride-at-sea-and-beyond'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/pride-at-sea-and-beyond
+          persist-credentials: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install image verification dependencies
+        run: python3 -m pip install --user requests beautifulsoup4 pillow
+      - name: Fetch and verify official assets (fail closed)
+        run: |
+          mkdir -p public/images/pride
+          cat > /tmp/import_pride.py <<'PY'
+          import requests, re, io, os, sys
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from urllib.parse import urljoin,urlparse
+          from collections import defaultdict
+          sites={
+            'atlantis': ['https://atlantisevents.com/','https://atlantisevents.com/press'],
+            'brand-g': ['https://www.brandgvacations.com/','https://www.brandgvacations.com/agents/'],
+            'tryst': ['https://trysthotels.com/','https://trysthotels.com/press/'],
+            'vacaya': ['https://www.myvacaya.com/press-center/image-logo-downloads/press-materials/']
+          }
+          output={
+            'atlantis':('atlantis-logo.png','atlantis-cruise.jpg'),
+            'brand-g':('brand-g-logo.png','brand-g-river-cruise.jpg'),
+            'tryst':('tryst-logo.png','tryst-puerto-vallarta.jpg'),
+            'vacaya':('vacaya-logo.png','vacaya-escape.jpg')
+          }
+          keywords={'atlantis':['cruise','ship','deck','party','dance','oasis'],
+            'brand-g':['river','cruise','ship','boat','danube','rhine'],
+            'tryst':['puerto','vallarta','hotel','pool','suite','property'],
+            'vacaya':['cruise','caribbean','mexico','resort','ship','escape']}
+          session=requests.Session()
+          session.headers['User-Agent']='Mozilla/5.0 (compatible; DeanOnDeckPreview/1.0)'
+          def allowed(url,key):
+            host=(urlparse(url).hostname or '').lower()
+            return host and (host.endswith('atlantisevents.com') if key=='atlantis' else host.endswith('brandgvacations.com') if key=='brand-g' else host.endswith('trysthotels.com') if key=='tryst' else host.endswith('myvacaya.com'))
+          def discover(key):
+            found=[]
+            for page in sites[key]:
+              try:
+                resp=session.get(page,timeout=25);resp.raise_for_status()
+                soup=BeautifulSoup(resp.text,'html.parser')
+                for img in soup.select('img'):
+                  u=img.get('data-src') or img.get('src') or ''
+                  if not u: continue
+                  url=urljoin(resp.url,u)
+                  if not allowed(url,key): continue
+                  label=' '.join([img.get('alt',''),url]).lower()
+                  found.append((url,label))
+              except Exception as e: print('Page inaccessible:',page,str(e),flush=True)
+            return list(dict(((u,l),None) for u,l in found))
+          def fetch_image(url,role):
+            try:
+              r=session.get(url,timeout=25);r.raise_for_status()
+              data=r.content
+              if len(data)<=2048 or not r.headers.get('Content-Type','').lower().startswith('image/'): return None
+              im=Image.open(io.BytesIO(data));im.load()
+              if role=='hero' and (im.width<700 or im.height<350): return None
+              if role=='logo' and (im.width<100 or im.height<35): return None
+              return im
+            except Exception: return None
+          errors=[]
+          for key in sites:
+            candidates=discover(key)
+            logos=[(u,l) for u,l in candidates if 'logo' in l or 'wordmark' in l]
+            photos=[(u,l) for u,l in candidates if any(k in l for k in keywords[key]) and 'logo' not in l and 'icon' not in l]
+            print(key,'official-domain logo candidates',len(logos),'photo candidates',len(photos),flush=True)
+            chosen={}
+            for role,pool in [('logo',logos),('hero',photos)]:
+              for url,label in pool:
+                im=fetch_image(url,role)
+                if im is not None:
+                  chosen[role]=(url,im);break
+              if role not in chosen: errors.append(key+' '+role+' no verified official-domain image')
+            if len(chosen)!=2: continue
+            for role,filename in zip(('logo','hero'),output[key]):
+              url,im=chosen[role]
+              if role=='logo':
+                im.convert('RGBA').save('public/images/pride/'+filename,format='PNG')
+              else:
+                im.convert('RGB').save('public/images/pride/'+filename,format='JPEG',quality=91,optimize=True)
+              print('Verified',filename,im.size,'source:',url,flush=True)
+          if errors:
+            print('Asset import FAILED CLOSED:',errors,file=sys.stderr)
+            sys.exit(1)
+          PY
+          python3 /tmp/import_pride.py
+          test "$(find public/images/pride -type f | wc -l)" -ge 8
+          for f in public/images/pride/*; do
+            test "$(stat -c%s "$f")" -gt 2048
+            file --mime-type "$f" | grep -q 'image/'
+          done
+      - name: Build with retry
+        run: |
+          for attempt in 1 2 3; do
+            if pnpm build && pnpm exec tsc --noEmit; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 20
+          done
+      - name: Install Playwright
+        run: |
+          npm install --prefix /tmp/pride-preview playwright
+          /tmp/pride-preview/node_modules/.bin/playwright install --with-deps chromium
+      - name: Validate rendered images and capture screenshots
+        run: |
+          mkdir -p preview-shots
+          python3 -m http.server 4173 --directory out >/tmp/pride-serve.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then ready=1;break;fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ];then cat /tmp/pride-serve.log;exit 1;fi
+          node <<'JS'
+          const {chromium}=require('/tmp/pride-preview/node_modules/playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+              const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile'});
+              for(const [route,label,selector] of [['/','home','#fleet'],['/cruises/','pride','#pride-at-sea-and-beyond']]){
+                await page.goto('http://127.0.0.1:4173'+route,{waitUntil:'domcontentloaded'});
+                await page.evaluate(async()=>{await document.fonts.ready;for(let y=0;y<document.body.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,80));}});
+                const section=page.locator(selector);
+                await section.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(900);
+                if(label==='pride'){
+                  const images=section.locator('img');
+                  if(await images.count()!==8)throw new Error('Expected exactly 8 Pride images');
+                  const broken=await images.evaluateAll(items=>items.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));
+                  if(broken.length)throw new Error('Broken Pride images: '+broken.join(', '));
+                }
+                await section.screenshot({path:'preview-shots/'+label+'-'+name+'.png'});
+                if(label==='pride')await page.locator('footer.foot').screenshot({path:'preview-shots/footer-'+name+'.png'});
+              }
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Commit verified assets to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/pride/
+          if ! git diff --cached --quiet;then
+            git commit -m "Add verified Pride supplier image assets"
+            git push origin HEAD:feature/pride-at-sea-and-beyond
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pride-at-sea-and-beyond-final-previews
+          path: preview-shots/*.png
+          if-no-files-found: warn
+          retention-days: 14
