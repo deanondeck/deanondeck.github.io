@@ -317,8 +317,18 @@ export default function Cruises({ id, content, site }: SectionProps) {
           <div className="sec-head">
             <p className="log log--center">Pride at Sea and Beyond</p>
             <h2 className="display h-lg" id="more-pride-heading">More Pride Experiences Await</h2>
-            <p className="lede">Interested in VACAYA or Tryst? Contact Dean directly to explore upcoming vacations, destinations and booking opportunities.</p>
-            <div className="fleet-cta"><a className="btn btn-ink" href="https://wa.me/16178999774" target="_blank" rel="noopener noreferrer">Contact Dean on WhatsApp <span className="arrow">→</span></a></div>
+            <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "32px", marginTop: "24px"}}>
+              <div id="tryst">
+                <h3 className="display h-lg">Tryst</h3>
+                <p className="lede">Discover LGBTQ+ hotel and resort escapes. Contact Dean for booking inquiries.</p>
+                <a className="btn btn-ink" href="https://wa.me/16178999774?text=I%27m%20interested%20in%20Tryst" target="_blank" rel="noopener noreferrer">Contact Dean for Booking <span className="arrow">→</span></a>
+              </div>
+              <div id="vacaya">
+                <h3 className="display h-lg">VACAYA</h3>
+                <p className="lede">Explore LGBTQ+ cruises and resort vacations. Contact Dean for booking inquiries.</p>
+                <a className="btn btn-ink" href="https://wa.me/16178999774?text=I%27m%20interested%20in%20VACAYA" target="_blank" rel="noopener noreferrer">Contact Dean for Booking <span className="arrow">→</span></a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
