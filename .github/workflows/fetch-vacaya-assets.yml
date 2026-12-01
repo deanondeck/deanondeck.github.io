@@ -1,0 +1,50 @@
+name: Import official VACAYA assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-vacaya-assets.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow requests beautifulsoup4
+      - name: Retrieve official press assets
+        run: |
+          mkdir -p public/images/pride
+          python - <<'PY'
+          import requests,io,re
+          from bs4 import BeautifulSoup
+          from PIL import Image,ImageOps
+          from urllib.parse import urljoin
+          page='https://www.myvacaya.com/press-center/image-logo-downloads/press-materials/'
+          session=requests.Session()
+          session.headers.update({'User-Agent':'Mozilla/5.0'})
+          r=session.get(page,timeout=45);r.raise_for_status()
+          soup=BeautifulSoup(r.text,'html.parser')
+          urls=list(dict.fromkeys(urljoin(page,v) for tag in soup.find_all(['a','img']) for k,v in tag.attrs.items() if k in ['href','src','data-src'] and isinstance(v,str) and re.search(r'\.(jpg|jpeg|png|webp)(\?|$)',v,re.I)))
+          print('\n'.join(urls))
+          base='https://cdn.myvacaya.com/wp-content/uploads/2022/11/Cruise-Life-1200x800-'
+          targets={'vacaya-escape.jpg':'group-shot','vacaya-entertainment.jpg':'entertainment','vacaya-nightlife.jpg':'sizzling-nights-2','vacaya-destinations.jpg':'Destinations'}
+          for name,term in targets.items():
+              candidates=[u for u in urls if term.lower() in u.lower()]+[base+term+'.jpg']
+              for u in candidates:
+                  try:
+                      a=session.get(u,timeout=35);a.raise_for_status()
+                      im=ImageOps.exif_transpose(Image.open(io.BytesIO(a.content))).convert('RGB')
+                      im.thumbnail((1600,1600));im.save('public/images/pride/'+name,quality=82,optimize=True)
+                      break
+                  except Exception as e: print(u,e)
+              else: raise RuntimeError(name)
+          logos=[u for u in urls if re.search(r'(logo|wordmark)',u,re.I) and re.search(r'\.png(\?|$)',u,re.I) and re.search(r'(purple|pink|gradient|color)',u,re.I)]
+          if not logos: raise RuntimeError('No confirmed color wordmark found')
+          a=session.get(logos[0],timeout=35);a.raise_for_status()
+          im=Image.open(io.BytesIO(a.content)).convert('RGBA');im.thumbnail((800,800));im.save('public/images/pride/vacaya-logo.png')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/pride/vacaya-escape.jpg public/images/pride/vacaya-entertainment.jpg public/images/pride/vacaya-nightlife.jpg public/images/pride/vacaya-destinations.jpg public/images/pride/vacaya-logo.png
+          git diff --cached --quiet || (git commit -m "Import official VACAYA press assets" && git push)
