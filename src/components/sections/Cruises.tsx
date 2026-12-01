@@ -47,6 +47,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                 <span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
               </a>
             ))}
+            <a href="#pride-at-sea-and-beyond"><span>Pride at Sea and Beyond</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>
           </nav>
         </div>
       </section>
@@ -63,6 +64,12 @@ export default function Cruises({ id, content, site }: SectionProps) {
             <div className={`wrap cl-grid${flagship ? " cl-grid--virgin" : (l.id === "royal-caribbean" || l.id === "silversea") ? " cl-grid--royal" : ""}${i % 2 && l.id !== "royal-caribbean" && l.id !== "silversea" ? " flip" : ""}`}>
               {atlantis ? (
                 <div className="atlantis-editorial">
+                  <div className="sec-head" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px"}}>
+                    <p className="log log--center">Extraordinary journeys · Authentic connections</p>
+                    <h2 className="display h-lg">Pride at Sea and Beyond</h2>
+                    <div aria-hidden="true" style={{height: "4px", width: "100px", margin: "12px auto", borderRadius: "8px", background: "linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982)"}} />
+                    <p className="lede">Explore LGBTQ+ ocean voyages, luxury river cruises, resort escapes and unforgettable land adventures.</p>
+                  </div>
                   <div className="atlantis-editorial-grid">
                     <figure className="atlantis-photo reveal">
                       <img
@@ -304,6 +311,17 @@ export default function Cruises({ id, content, site }: SectionProps) {
           </section>
         );
       })}
+
+      <section className="band band--shell2" aria-labelledby="more-pride-heading">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="log log--center">Pride at Sea and Beyond</p>
+            <h2 className="display h-lg" id="more-pride-heading">More Pride Experiences Await</h2>
+            <p className="lede">Interested in VACAYA or Tryst? Contact Dean directly to explore upcoming vacations, destinations and booking opportunities.</p>
+            <div className="fleet-cta"><a className="btn btn-ink" href="https://wa.me/16178999774" target="_blank" rel="noopener noreferrer">Contact Dean on WhatsApp <span className="arrow">→</span></a></div>
+          </div>
+        </div>
+      </section>
 
       {/* ---- closing CTA ---- */}
       <section className="band band--black cl-cta" data-cms-id={id} data-cms-field="cta">
