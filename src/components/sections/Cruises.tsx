@@ -43,7 +43,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
           </div>
           <nav className="cruises-index reveal d1" aria-label="Cruise lines on this page">
             {lines.filter(l => !["atlantis","brand-g","tryst","vacaya","pride-at-sea-and-beyond"].includes(l.id)).map(l => <a key={l.id} href={`#${l.id}`}><span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>)}
-            {[{id:"atlantis",name:"Atlantis Events"},{id:"brand-g",name:"Brand g Vacations"},{id:"tryst",name:"Tryst Cruises"},{id:"vacaya",name:"VACAYA"},{id:"pride-at-sea-and-beyond",name:"Pride at Sea and Beyond"}].map(l=><a key={l.id} href={`#${l.id}`}><span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>)}
+            <div style={{marginTop:24}}><h3 className="display" style={{margin:"0 0 10px"}}>Pride at Sea and Beyond</h3><div aria-hidden="true" style={{height:3,width:"100%",borderRadius:4,background:"linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982)",marginBottom:8}}/><div style={{paddingLeft:18}}>{[{id:"atlantis",name:"Atlantis Events"},{id:"brand-g",name:"Brand g Vacations"},{id:"tryst",name:"Tryst Cruises"},{id:"vacaya",name:"VACAYA"}].map(l=><a key={l.id} href={`#${l.id}`}><span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>)}</div></div>
           </nav>
         </div>
       </section>
