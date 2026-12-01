@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { img } from "@/lib/media";
 import { submitForm } from "@/lib/forms";
 import { renderInline } from "@/lib/cms/markdown";
@@ -23,7 +23,8 @@ export default function Contact({ id, content }: SectionProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const cruiseLines = ["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"];
-  const [cruiseLine,setCruiseLine] = useState(() => { if(typeof window === "undefined") return ""; const selected = new URLSearchParams(window.location.search).get("cruiseLine") || ""; return cruiseLines.includes(selected) ? selected : ""; });
+  const [cruiseLine,setCruiseLine] = useState("");
+  useEffect(() => { const selected = new URLSearchParams(window.location.search).get("cruiseLine") || ""; if (["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].includes(selected)) setCruiseLine(selected); }, []);
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,6 +38,7 @@ export default function Contact({ id, content }: SectionProps) {
     if (result.ok) {
       setStatus("success");
       form.reset();
+      setCruiseLine("");
     } else {
       setError(result.error);
       setStatus("error");
