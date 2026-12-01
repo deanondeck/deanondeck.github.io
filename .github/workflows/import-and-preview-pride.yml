@@ -28,7 +28,7 @@ jobs:
       - name: Verify eight locally committed official supplier assets (fail closed)
         run: |
           python3 - <<'PY'
-          import os, struct, sys
+          import sys
           from pathlib import Path
           root = Path('public/images/pride')
           required = [
@@ -46,14 +46,14 @@ jobs:
             data = path.read_bytes()
             if len(data) <= 2048:
               errors.append(f'File too small: {path}')
-            elif name.endswith('.png') and not data.startswith(b'\\x89PNG\\r\\n\\x1a\\n'):
+            elif name.endswith('.png') and not data.startswith(b'\x89PNG\r\n\x1a\n'):
               errors.append(f'Invalid PNG: {path}')
-            elif name.endswith('.jpg') and not (data[:2] == b'\\xff\\xd8' and data[-2:] == b'\\xff\\xd9'):
+            elif name.endswith('.jpg') and not (data[:2] == b'\xff\xd8' and data[-2:] == b'\xff\xd9'):
               errors.append(f'Invalid JPEG: {path}')
             else:
               print(f'Valid signature: {path} ({len(data):,} bytes)')
           if errors:
-            print('\\n'.join(errors), file=sys.stderr)
+            print('\n'.join(errors), file=sys.stderr)
             sys.exit(1)
           PY
       - name: Build with retry
