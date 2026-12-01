@@ -42,19 +42,8 @@ export default function Cruises({ id, content, site }: SectionProps) {
             <p className="lede">{c.hero.lede}</p>
           </div>
           <nav className="cruises-index reveal d1" aria-label="Cruise lines on this page">
-            {lines.filter(l => l.id !== "atlantis" && l.id !== "brand-g").map((l) => (
-              <a key={l.id} href={`#${l.id}`}>
-                <span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
-              </a>
-            ))}
-            <a href="#pride-at-sea-and-beyond"><span>Pride at Sea and Beyond</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>
-            <div style={{paddingLeft: "18px", borderLeft: "2px solid #c9aa71"}}>
-              {["Atlantis Events", "Brand g Vacations", "Tryst Cruises", "VACAYA"].map((name) => (
-                <a key={name} href={`#${name === "Atlantis Events" ? "atlantis" : name === "Brand g Vacations" ? "brand-g" : name === "Tryst Cruises" ? "tryst" : "vacaya"}`}>
-                  <span>{name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span>
-                </a>
-              ))}
-            </div>
+            {lines.filter(l => !["atlantis","brand-g","tryst","vacaya","pride-at-sea-and-beyond"].includes(l.id)).map(l => <a key={l.id} href={`#${l.id}`}><span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>)}
+            {[{id:"atlantis",name:"Atlantis Events"},{id:"brand-g",name:"Brand g Vacations"},{id:"tryst",name:"Tryst Cruises"},{id:"vacaya",name:"VACAYA"},{id:"pride-at-sea-and-beyond",name:"Pride at Sea and Beyond"}].map(l=><a key={l.id} href={`#${l.id}`}><span>{l.name}</span><span className="fleet-link-arrow" aria-hidden="true">→</span></a>)}
           </nav>
         </div>
       </section>
