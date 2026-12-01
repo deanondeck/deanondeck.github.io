@@ -30,7 +30,7 @@ jobs:
           base='https://cdn.myvacaya.com/wp-content/uploads/2022/11/Cruise-Life-1200x800-'
           targets={'vacaya-escape.jpg':'group-shot','vacaya-entertainment.jpg':'entertainment','vacaya-nightlife.jpg':'sizzling-nights-2','vacaya-destinations.jpg':'Destinations'}
           for name,term in targets.items():
-              candidates=[u for u in urls if term.lower() in u.lower()]+[base+term+'.jpg']
+              candidates=[base+term+'.jpg?x80880=']
               for u in candidates:
                   try:
                       a=session.get(u,timeout=35);a.raise_for_status()
@@ -39,9 +39,9 @@ jobs:
                       break
                   except Exception as e: print(u,e)
               else: raise RuntimeError(name)
-          logos=[u for u in urls if re.search(r'(logo|wordmark)',u,re.I) and re.search(r'\.png(\?|$)',u,re.I) and re.search(r'(purple|pink|gradient|color)',u,re.I)]
-          if not logos: raise RuntimeError('No confirmed color wordmark found')
-          a=session.get(logos[0],timeout=35);a.raise_for_status()
+          logo='https://cdn.myvacaya.com/wp-content/uploads/2020/11/Vacaya-WordmarkTagline.png?x80880'
+          if logo not in urls: raise RuntimeError('Official wordmark not listed')
+          a=session.get(logo,timeout=35);a.raise_for_status()
           im=Image.open(io.BytesIO(a.content)).convert('RGBA');im.thumbnail((800,800));im.save('public/images/pride/vacaya-logo.png')
           PY
           git config user.name "github-actions[bot]"
