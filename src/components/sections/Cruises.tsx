@@ -74,7 +74,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
             {[
               {name:"Atlantis Events", id:"atlantis", description:"High-energy ocean cruises, spectacular entertainment, themed parties and community.",logo:"/images/pride/atlantis-logo.png",photo:"/images/pride/atlantis-cruise.jpg"},
               {name:"Brand g Vacations", id:"brand-g", description:"Luxury river cruises, intimate ocean voyages and curated cultural adventures.",logo:"/images/pride/brand-g-logo.png",photo:"/images/pride/brand-g-river-cruise.jpg"},
-              {name:"Tryst", id:"tryst", description:"Upscale LGBTQ+ boutique hotels, stylish accommodations and vibrant resort experiences.",logo:"/images/pride/tryst-logo.png",photo:"/images/pride/tryst-puerto-vallarta.jpg"},
+              {name:"Tryst Cruises", id:"tryst", description:"LGBTQ+ cruise experiences bringing travelers together for vibrant onboard celebrations and memorable destinations.",logo:"/images/pride/tryst-logo.png",photo:"/images/pride/tryst-puerto-vallarta.jpg"},
               {name:"VACAYA", id:"vacaya", description:"Inclusive LGBTQ+ cruise charters, luxury resort escapes and diverse entertainment.",logo:"/images/pride/vacaya-logo.png",photo:"/images/pride/vacaya-escape.jpg"}
             ].map(provider => (
               <article className="pride-card" key={provider.id} id={provider.id === "tryst" || provider.id === "vacaya" ? provider.id : undefined}>
