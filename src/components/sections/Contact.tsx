@@ -22,6 +22,8 @@ export default function Contact({ id, content }: SectionProps) {
   const c = content as ContactContent;
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const cruiseLines = ["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"];
+  const [cruiseLine,setCruiseLine] = useState(() => { if(typeof window === "undefined") return ""; const selected = new URLSearchParams(window.location.search).get("cruiseLine") || ""; return cruiseLines.includes(selected) ? selected : ""; });
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -94,7 +96,7 @@ export default function Contact({ id, content }: SectionProps) {
               </div>
             </div>
             <div className="field">
-              <label htmlFor="msg">What&apos;s sparking your interest?</label>
+              <label htmlFor="contact-cruise-line">Which cruise line are you interested in?</label><select id="contact-cruise-line" name="cruiseLine" value={cruiseLine} onChange={e=>setCruiseLine(e.target.value)}><option value="">Select a cruise line</option>{cruiseLines.map(line=><option key={line} value={line}>{line}</option>)}</select></div><div className="field"><label htmlFor="msg">What&apos;s sparking your interest?</label>
               <textarea id="msg" name="message" placeholder="Tell me about the trip you're dreaming up…" />
             </div>
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
