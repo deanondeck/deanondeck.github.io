@@ -1,0 +1,29 @@
+name: Fetch approved Pride assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-7-pride-assets.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow requests beautifulsoup4
+      - name: Import exact Tryst originals
+        run: |
+          mkdir -p public/images/pride
+          python - <<'PY'
+          import requests,io
+          from PIL import Image,ImageOps
+          for name,url in [('tryst-nightlife','https://trystcruises.com/wp-content/uploads/2026/08/CROPTC18.jpg.webp'),('tryst-cocktails','https://trystcruises.com/wp-content/uploads/2026/10/2TC13.jpg.webp')]:
+              r=requests.get(url,timeout=40,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status()
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert('RGB')
+              im.thumbnail((1600,1600));im.save('public/images/pride/'+name+'.jpg',quality=82,optimize=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/pride/tryst-nightlife.jpg public/images/pride/tryst-cocktails.jpg
+          git diff --cached --quiet || (git commit -m "Import verified Tryst photographs" && git push)
