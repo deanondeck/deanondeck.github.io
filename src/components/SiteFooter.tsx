@@ -105,7 +105,7 @@ export default function SiteFooter({
         <nav aria-label="Pride at Sea and Beyond" style={{padding:"20px 0",textAlign:"center"}}>
           <h4><a href="/cruises/#pride-at-sea-and-beyond">Pride at Sea and Beyond</a></h4>
           <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"12px 24px",marginTop:12}}>
-            {["Atlantis Events","Brand g Vacations","Tryst","VACAYA"].map((name,i)=><a key={name} href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a>)}
+            {["Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA"].map((name,i)=><a key={name} href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a>)}
           </div>
         </nav>
         <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 170 34" role="presentation"><path d="M2 25C34 1 58 6 83 15s51 18 85-7C139 24 114 23 87 14S39 5 2 25Z" fill="currentColor"/><path d="M14 30C43 15 63 17 85 24s46 9 70-3C127 34 105 32 83 26S41 19 14 30Z" fill="currentColor"/></svg></div>
