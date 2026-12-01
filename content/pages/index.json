@@ -77,16 +77,18 @@
             "d": "Modern ships, relaxed luxury and time to reconnect."
           },
           {
-            "k": "Community & celebration",
-            "t": "Atlantis Events",
-            "d": "LGBTQ+ charters, celebration and community."
-          },
-          {
             "k": "Sail with Dean",
             "t": "Come Travel With Me",
             "d": "Ask where I’m heading next and explore the chance to join me.",
             "href": "/travel-with-dean/",
             "img": "voyages/culture-amsterdam"
+          },
+          {
+            "k": "Community & celebration",
+            "t": "Pride at Sea and Beyond",
+            "d": "LGBTQ+ ocean and river cruises, resort escapes and land adventures.",
+            "href": "/cruises/#pride-at-sea-and-beyond",
+            "img": "port-tropical"
           }
         ],
         "coming": "**Prefer to book yourself?** Use my Virgin Voyages link. For other lines, contact me first so your booking can be connected to my agency.",
