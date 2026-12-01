@@ -17,25 +17,6 @@ jobs:
         with:
           ref: feature/pride-at-sea-and-beyond
           persist-credentials: true
-      - name: Import official Tryst files from advisor-supplied Dropbox assets
-        env:
-          TRYST_PHOTO_URL: 'https://uc3d3d360ac7e49f48fdf588723b.dl.dropboxusercontent.com/cd/0/get/DM9E9KmGPg8LSiL7WrCUqZERx7jxut1QtoRZjqDIuUO0gENd3983ZzJa42y0oYoTfoxNkXUG842-idbDPoYhyRrD__KADmX-Q0WFgjPWbl4LU6MdF2MLAOUehoZ-LPqwXA8tiPwVHcRCWzPxTTNywejcOrRNUUdihcSuygM_NWC8CQ/file?c_luid=0423611c'
-          TRYST_LOGO_URL: 'https://ucb1ff6877943fd74b62849eb123.dl.dropboxusercontent.com/cd/0/get/DM-OcjqVz1NMRKMH-LpvxT2WeUB9-iPOdUwNAmAOuhJSU7COUi7lqdRsAj08foaaDsZF8Z8DtnmaAu62FP1ZjjoOehehyH65lyTyPHTWGX2XBYfOlzO0GwKV1e99uf981r_kyFQOqeFs7sw5xByrkx7MA584NscCkrDmSOhzjY5zDg/file?c_luid=0423611c'
-        run: |
-          mkdir -p public/images/pride
-          curl -fLsS --retry 2 "$TRYST_PHOTO_URL" -o /tmp/tryst-source.jpg
-          curl -fLsS --retry 2 "$TRYST_LOGO_URL" -o public/images/pride/tryst-logo.png
-          python3 -m pip install Pillow
-          python3 - <<'PY'
-          from PIL import Image,ImageOps
-          im=ImageOps.exif_transpose(Image.open('/tmp/tryst-source.jpg')).convert('RGB')
-          im.thumbnail((1600,1200))
-          im.save('public/images/pride/tryst-puerto-vallarta.jpg',quality=83,optimize=True)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/pride/tryst-logo.png public/images/pride/tryst-puerto-vallarta.jpg
-          git diff --cached --quiet || (git commit -m "Add approved Tryst media to Pride feature branch" && git push origin HEAD:feature/pride-at-sea-and-beyond)
       - uses: pnpm/action-setup@v4
         with:
           version: 10
