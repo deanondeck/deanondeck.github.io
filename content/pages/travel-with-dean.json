@@ -33,10 +33,19 @@
           },
           {
             "name": "Sisters at Sea",
-            "dates": "February 13, 2027",
+            "dates": "February 13–20, 2027",
             "route": "Valiant Lady",
             "departureDate": "2027-02-13",
-            "href": "/plan/?interest=travel-with-dean&voyage=Sisters%20at%20Sea%202027-02-13"
+            "href": "/plan/?interest=travel-with-dean&voyage=Sisters%20at%20Sea%202027-02-13",
+            "nights": 7
+          },
+          {
+            "name": "Key West & Bimini Beach Club",
+            "dates": "March 4–8, 2027",
+            "route": "Brilliant Lady",
+            "departureDate": "2027-03-04",
+            "nights": 4,
+            "href": "/plan/?interest=travel-with-dean&voyage=Key%20West%20%26%20Bimini%20Beach%20Club%202027-03-04"
           },
           {
             "name": "Pacific Coastal: LA to Vancouver",
@@ -45,6 +54,22 @@
             "departureDate": "2027-05-02",
             "nights": 9,
             "href": "/plan/?interest=travel-with-dean&voyage=Pacific%20Coastal%3A%20LA%20to%20Vancouver%202027-05-02"
+          },
+          {
+            "name": "Italy & French Riviera",
+            "dates": "September 2–12, 2027",
+            "route": "Resilient Lady",
+            "departureDate": "2027-09-02",
+            "nights": 10,
+            "href": "/plan/?interest=travel-with-dean&voyage=Italy%20%26%20French%20Riviera%202027-09-02"
+          },
+          {
+            "name": "Red Hot Sailing Club Voyage from Miami",
+            "dates": "November 8–13, 2027",
+            "route": "Valiant Lady",
+            "departureDate": "2027-11-08",
+            "nights": 5,
+            "href": "/plan/?interest=travel-with-dean&voyage=Red%20Hot%20Sailing%20Club%20Voyage%20from%20Miami%202027-11-08"
           },
           {
             "name": "Alaska: Hubbard, Inside Passage & Juneau",
@@ -61,6 +86,14 @@
             "departureDate": "2028-07-19",
             "nights": 12,
             "href": "/plan/?interest=travel-with-dean&voyage=Scandinavia%20%26%20Stockholm%20Overnight%202028-07-19"
+          },
+          {
+            "name": "Arctic Circle & Norwegian Fjords",
+            "dates": "August 14–25, 2028",
+            "route": "Valiant Lady",
+            "departureDate": "2028-08-14",
+            "nights": 11,
+            "href": "/plan/?interest=travel-with-dean&voyage=Arctic%20Circle%20%26%20Norwegian%20Fjords%202028-08-14"
           }
         ]
       }
