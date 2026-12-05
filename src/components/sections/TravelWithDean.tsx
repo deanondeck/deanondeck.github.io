@@ -11,7 +11,7 @@ type TravelContent = {
   emptyMessage: string;
   ctaLabel: string;
   ctaHref: string;
-  voyages: { name: string; dates: string; route: string; href: string; departureDate?: string; bookingHref?: string }[];
+  voyages: { name: string; dates: string; route: string; href: string; departureDate?: string; bookingHref?: string; nights?: number; image?: string; imageAlt?: string }[];
 };
 
 export default function TravelWithDean({ id, content }: SectionProps) {
@@ -39,12 +39,16 @@ export default function TravelWithDean({ id, content }: SectionProps) {
         {voyages.length ? (
           <div className="travel-voyages" data-cms-field="voyages">
             {voyages.map((v) => (
-              <article className="line-card" key={`${v.name}-${v.dates}`}>
+              <article className="line-card" key={`${v.name}-${v.dates}`} style={{display:"flex",gap:"1rem",alignItems:"flex-start"}}>
+                {v.image && <div style={{flex:"0 0 32%",maxWidth:160}}><img src={v.image} alt={v.imageAlt || v.name} loading="lazy" style={{width:"100%",aspectRatio:"3 / 4",objectFit:"cover",borderRadius:8}} /></div>}
+                <div style={{flex:1,minWidth:0}}> 
                 <span className="k">{v.dates}</span>
                 <h2>{v.name}</h2>
+                {v.nights && <p style={{fontWeight:600}}>{v.nights} {v.nights === 1 ? "night" : "nights"}</p>}
                 <p>{v.route}</p>
                 {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref}>Let’s Go Book! →</a>}
                 {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 <= 3 ? <><a className="btn btn-scarlet" href="tel:+16178999774">Last-minute availability — Contact Dean →</a><p>Subject to availability and cruise line booking deadlines.</p></> : <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>}
+              </div>
               </article>
             ))}
           </div>
