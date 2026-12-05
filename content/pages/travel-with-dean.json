@@ -22,6 +22,22 @@
             "departureDate": "2026-12-30",
             "nights": 5,
             "href": "/plan/?interest=travel-with-dean&voyage=New%20Year's%20in%20the%20Caribbean%202026-12-30"
+          },
+          {
+            "name": "Alaska: Hubbard, Inside Passage & Juneau",
+            "dates": "May 1–11, 2028",
+            "route": "Brilliant Lady",
+            "departureDate": "2028-05-01",
+            "nights": 10,
+            "href": "/plan/?interest=travel-with-dean&voyage=Alaska%3A%20Hubbard%2C%20Inside%20Passage%20%26%20Juneau%202028-05-01"
+          },
+          {
+            "name": "Scandinavia & Stockholm Overnight",
+            "dates": "July 19–31, 2028",
+            "route": "Valiant Lady",
+            "departureDate": "2028-07-19",
+            "nights": 12,
+            "href": "/plan/?interest=travel-with-dean&voyage=Scandinavia%20%26%20Stockholm%20Overnight%202028-07-19"
           }
         ]
       }
