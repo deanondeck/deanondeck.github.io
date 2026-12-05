@@ -21,7 +21,6 @@ const PRIORITY: Record<string, Tuning> = {
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = loadSite();
   const base = site.seo.url.replace(/\/$/, "");
-  const now = new Date();
 
   return loadPages().map((page) => {
     const tuning: Tuning = PRIORITY[page.slug] ?? {
@@ -30,8 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
     const path = pathForSlug(page.slug);
     return {
-      url: path === "/" ? base : `${base}${path}`,
-      lastModified: now,
+      url: path === "/" ? `${base}/` : `${base}${path.replace(/\/$/, "")}/`,
       changeFrequency: tuning.changeFrequency,
       priority: tuning.priority,
     };
