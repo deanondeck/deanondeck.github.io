@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Atlantis Events | Dean On Deck Cruise Travel",
+    "description": "Explore LGBTQ+ full-ship charter experiences and confirm advisor booking eligibility.",
+    "ogTitle": "Atlantis Events — Pride at Sea and Beyond",
+    "ogDescription": "Explore LGBTQ+ full-ship charter experiences and confirm advisor booking eligibility.",
+    "ogType": "website",
+    "inNav": false
+  },
+  "sections": [
+    {
+      "id": "planVoyage",
+      "type": "planVoyage",
+      "content": {
+        "eyebrow": "Pride at Sea and Beyond",
+        "heading": "Atlantis Events",
+        "lede": "Explore LGBTQ+ full-ship charter experiences and confirm advisor booking eligibility.",
+        "image": "port-sail",
+        "cabins": [
+          {
+            "value": "Insider Cabin",
+            "tag": "The base",
+            "desc": "The most affordable way aboard — a smart, modern room without a window."
+          },
+          {
+            "value": "Sea View Room",
+            "tag": "Porthole",
+            "desc": "A comfy cabin with an ocean view and a window seat made for gazing."
+          },
+          {
+            "value": "Sea Terrace",
+            "tag": "The balcony",
+            "desc": "The signature Virgin cabin — private balcony, rainshower, and the famous red hammock."
+          },
+          {
+            "value": "RockStar Quarters",
+            "tag": "The suite",
+            "desc": "Tom Dixon–designed suites with a stocked bar, marble bathroom, and Richard's Rooftop access."
+          }
+        ],
+        "fares": [
+          {
+            "value": "Base Fare",
+            "tag": "Lock it in",
+            "desc": "Lowest price, non-refundable. Basic Wi-Fi and dining reservations 15 days out — for confident planners."
+          },
+          {
+            "value": "Essential Fare",
+            "tag": "The standard",
+            "desc": "Virgin's classic inclusive model. Date changes allowed, classic Wi-Fi, dining opens 45 days out."
+          },
+          {
+            "value": "Premium Fare",
+            "tag": "Best perks",
+            "desc": "Premium Wi-Fi for two devices, a $15 daily bar tab, and the earliest dining access at 60 days."
+          },
+          {
+            "value": "Not sure yet",
+            "tag": "Ask Dean",
+            "desc": "I'll walk you through the tiers and match one to how you actually travel."
+          }
+        ],
+        "gratuities": [
+          {
+            "value": "Prepay",
+            "tag": "$20 / sailor / night",
+            "desc": "Save $2 a night, cover every crew member up front, and step off with no surprises on the final bill."
+          },
+          {
+            "value": "Pay on board",
+            "tag": "$22 / sailor / night",
+            "desc": "Settle gratuities on the ship instead."
+          }
+        ],
+        "aside": {
+          "log": "Good to know",
+          "notes": [
+            {
+              "strong": "Personal planning.",
+              "text": "Dean will help you explore available options and confirm booking eligibility."
+            },
+            {
+              "strong": "No reservation yet.",
+              "text": "Availability, fares and supplier terms must be confirmed before booking."
+            }
+          ],
+          "note": "Prefer a conversation? Call, text or email Dean.",
+          "lines": [
+            {
+              "k": "Call / Text",
+              "label": "(617) 899-9774",
+              "href": "tel:+16178999774"
+            },
+            {
+              "k": "Email",
+              "label": "deanondeck1@gmail.com",
+              "href": "mailto:deanondeck1@gmail.com"
+            },
+            {
+              "k": "Instagram",
+              "label": "@dean__on__deck",
+              "href": "https://instagram.com/dean__on__deck",
+              "external": true
+            }
+          ]
+        },
+        "fixedLine": "Atlantis Events",
+        "priorityAccess": false
+      }
+    }
+  ]
+}

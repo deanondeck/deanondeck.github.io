@@ -18,10 +18,8 @@ function readJson<T>(file: string): T {
 
 /** All page slugs, "index" first if present. A slug is the filename sans .json. */
 export function listPageSlugs(): string[] {
-  const files = fs
-    .readdirSync(PAGES_DIR)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => f.slice(0, -".json".length));
+  const walk = (dir: string, prefix = ""): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(path.join(dir, entry.name), `${prefix}${entry.name}/`) : entry.isFile() && entry.name.endsWith(".json") ? [`${prefix}${entry.name.slice(0, -5)}`] : []);
+  const files = walk(PAGES_DIR);
   // Keep "index" first for stable ordering; the rest alphabetical.
   return files.sort((a, b) =>
     a === "index" ? -1 : b === "index" ? 1 : a.localeCompare(b),

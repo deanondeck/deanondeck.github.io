@@ -6,6 +6,8 @@ import { renderInline } from "@/lib/cms/markdown";
 import type { SectionProps } from "@/lib/cms/types";
 
 type PlanContent = {
+  fixedLine?: string;
+  priorityAccess?: boolean;
   eyebrow: string;
   heading: string;
   lede: string;
@@ -19,13 +21,14 @@ type PlanContent = {
 
 export default function PlanVoyage({ id, content, site }: SectionProps) {
   const c = content as PlanContent;
-  const [line, setLine] = useState("");
+  const [line, setLine] = useState(c.fixedLine ?? "");
   const [extras, setExtras] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
+    if (c.fixedLine) return;
     const selected = query.get("line");
     if (query.get("interest") === "travel-with-dean") {
       setExtras("I’m interested in joining Dean on a future voyage. Please share upcoming sailing options.");
@@ -38,18 +41,29 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
     if (selected && ["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].includes(selected)) {
       setLine(selected);
     }
-  }, [site.cruiseLines]);
+  }, [site.cruiseLines, c.fixedLine]);
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus("submitting");
     setError("");
-    const result = await submitForm("Plan a voyage", Object.fromEntries(new FormData(form)));
+    const data = Object.fromEntries(new FormData(form));
+    if (c.fixedLine) {
+      data.cruiseLine = c.fixedLine;
+      data.inquiryType = c.priorityAccess ? "Priority access" : "Cabin inquiry";
+      data.landingPage = window.location.pathname;
+      const query = new URLSearchParams(window.location.search);
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+        const value = query.get(key);
+        if (value) data[key] = value.slice(0, 200);
+      }
+    }
+    const result = await submitForm("Plan a voyage", data);
     if (result.ok) {
       setStatus("success");
       form.reset();
-      setLine("");
+      setLine(c.fixedLine ?? "");
       setExtras("");
     } else {
       setError(result.error);
@@ -85,7 +99,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
               </div>
               <div className="field">
                 <label htmlFor="p-line">Cruise line</label>
-                <select id="p-line" name="cruiseLine" value={line} onChange={(e) => setLine(e.target.value)} required>
+                <select id="p-line" name="cruiseLine" value={line} disabled={Boolean(c.fixedLine)} onChange={(e) => setLine(e.target.value)} required>
                   <option value="">Choose a line</option>
                   {["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].map(name => <option key={name} value={name}>{name}</option>)}
                 </select>
@@ -118,14 +132,15 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             )}
             <div className="field">
               <label htmlFor="p-sailing">Destination, dates or sailing you have in mind</label>
-              <textarea id="p-sailing" name="sailing" placeholder="A Caribbean getaway, Alaska, the Mediterranean—or help me choose…" required />
+              <textarea id="p-sailing" name="sailing" placeholder="A Caribbean getaway, Alaska, the Mediterranean—or help me choose…" required={!c.priorityAccess} />
             </div>
             <div className="field">
               <label htmlFor="p-extras">What would you like help with? (optional)</label>
               <textarea id="p-extras" name="extras" value={extras} onChange={(e) => setExtras(e.target.value)} placeholder="Cabin preferences, group size, a special occasion, or an existing booking question" />
             </div>
+            {c.fixedLine && <p className="plan-note">This is an inquiry, not a confirmed reservation or cabin hold. Please do not include dates of birth, passport or payment details. Dean will contact you about your request.</p>}
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
-              {status === "submitting" ? "Sending…" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
+              {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? "Request a Cabin" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
             </button>
             {status === "success" && <p className="form-status is-success" role="status">Your details have been received. Dean will be in touch.</p>}
             {status === "error" && <p className="form-status is-error" role="alert">{error} You can also call (617) 899-9774 or email deanondeck1@gmail.com.</p>}
