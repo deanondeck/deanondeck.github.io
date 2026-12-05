@@ -39,6 +39,7 @@ export function generateMetadata(): Metadata {
     title: site.seo.title,
     description: site.seo.description,
     keywords: site.seo.keywords,
+    robots: { index: new URL(site.seo.url).hostname !== "deanondeck.github.io", follow: true },
     alternates: { canonical: "/" },
     openGraph: {
       title: site.seo.ogTitle,
@@ -51,7 +52,7 @@ export function generateMetadata(): Metadata {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: "Dean on Deck — Virgin Voyages at sea",
+          alt: "Dean On Deck Cruise Travel",
         },
       ],
     },
