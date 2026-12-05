@@ -39,7 +39,7 @@ export function loadPages(): LoadedPage[] {
 
 /** The URL path for a slug: "index" → "/", else "/<slug>". */
 export function pathForSlug(slug: string): string {
-  return slug === "index" ? "/" : `/${slug}`;
+  return slug === "index" ? "/" : `/${slug}/`;
 }
 
 /** Route params for the optional catch-all: "index" → [], else ["<slug>"]. */
