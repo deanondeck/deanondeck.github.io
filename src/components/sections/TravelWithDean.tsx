@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { renderInline } from "@/lib/cms/markdown";
 import type { SectionProps } from "@/lib/cms/types";
 
@@ -8,11 +11,23 @@ type TravelContent = {
   emptyMessage: string;
   ctaLabel: string;
   ctaHref: string;
-  voyages: { name: string; dates: string; route: string; href: string }[];
+  voyages: { name: string; dates: string; route: string; href: string; departureDate?: string; bookingHref?: string }[];
 };
 
 export default function TravelWithDean({ id, content }: SectionProps) {
   const c = content as TravelContent;
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => {
+    const refresh = () => setToday(new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
+    refresh();
+    const timer = setInterval(refresh, 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const voyages = today ? c.voyages.filter(v => {
+    if (!v.departureDate || !/^\d{4}-\d{2}-\d{2}$/.test(v.departureDate)) return false;
+    const days = (Date.parse(v.departureDate) - Date.parse(today)) / 86400000;
+    return days > 3;
+  }).sort((a,b) => a.departureDate!.localeCompare(b.departureDate!)) : [];
   return (
     <section className="band band--shell2 travel-together" data-cms-id={id}>
       <div className="wrap">
@@ -21,14 +36,15 @@ export default function TravelWithDean({ id, content }: SectionProps) {
           <h1 className="display h-lg" data-cms-field="heading">{renderInline(c.heading)}</h1>
           <p className="lede" data-cms-field="lede">{c.lede}</p>
         </div>
-        {c.voyages.length ? (
+        {voyages.length ? (
           <div className="travel-voyages" data-cms-field="voyages">
-            {c.voyages.map((v) => (
+            {voyages.map((v) => (
               <article className="line-card" key={`${v.name}-${v.dates}`}>
                 <span className="k">{v.dates}</span>
                 <h2>{v.name}</h2>
                 <p>{v.route}</p>
-                <a className="cl-alt" href={v.href}>Ask about this sailing →</a>
+                {v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref}>Let’s Go Book! →</a>}
+                <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>
               </article>
             ))}
           </div>
