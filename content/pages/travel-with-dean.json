@@ -21,7 +21,9 @@
             "route": "Scarlet Lady",
             "departureDate": "2026-12-30",
             "nights": 5,
-            "href": "/plan/?interest=travel-with-dean&voyage=Dominican%20Republic%20%26%20Bimini%20New%20Year's%202026-12-30"
+            "href": "/plan/?interest=travel-with-dean&voyage=Dominican%20Republic%20%26%20Bimini%20New%20Year's%202026-12-30",
+            "image": "/img/port-caribbean.jpg",
+            "imageAlt": "Caribbean coastal scenery"
           },
           {
             "name": "Mexico & Bimini Beach Club",
@@ -29,7 +31,9 @@
             "route": "Scarlet Lady",
             "departureDate": "2027-01-04",
             "nights": 5,
-            "href": "/plan/?interest=travel-with-dean&voyage=Mexico%20%26%20Bimini%20Beach%20Club%202027-01-04"
+            "href": "/plan/?interest=travel-with-dean&voyage=Mexico%20%26%20Bimini%20Beach%20Club%202027-01-04",
+            "image": "/img/port-tropical.jpg",
+            "imageAlt": "Tropical coastal scenery"
           },
           {
             "name": "Sisters at Sea",
@@ -37,7 +41,9 @@
             "route": "Valiant Lady",
             "departureDate": "2027-02-13",
             "href": "/plan/?interest=travel-with-dean&voyage=Sisters%20at%20Sea%202027-02-13",
-            "nights": 7
+            "nights": 7,
+            "image": "/img/port-caribbean.jpg",
+            "imageAlt": "Representative Caribbean scenery"
           },
           {
             "name": "Key West & Bimini Beach Club",
@@ -45,7 +51,9 @@
             "route": "Brilliant Lady",
             "departureDate": "2027-03-04",
             "nights": 4,
-            "href": "/plan/?interest=travel-with-dean&voyage=Key%20West%20%26%20Bimini%20Beach%20Club%202027-03-04"
+            "href": "/plan/?interest=travel-with-dean&voyage=Key%20West%20%26%20Bimini%20Beach%20Club%202027-03-04",
+            "image": "/img/port-tropical.jpg",
+            "imageAlt": "Representative tropical coast"
           },
           {
             "name": "Pacific Coastal: LA to Vancouver",
@@ -53,7 +61,9 @@
             "route": "Brilliant Lady",
             "departureDate": "2027-05-02",
             "nights": 9,
-            "href": "/plan/?interest=travel-with-dean&voyage=Pacific%20Coastal%3A%20LA%20to%20Vancouver%202027-05-02"
+            "href": "/plan/?interest=travel-with-dean&voyage=Pacific%20Coastal%3A%20LA%20to%20Vancouver%202027-05-02",
+            "image": "/img/deck/seattle-falls.jpg",
+            "imageAlt": "Pacific Northwest waterfall"
           },
           {
             "name": "Italy & French Riviera",
@@ -61,7 +71,9 @@
             "route": "Resilient Lady",
             "departureDate": "2027-09-02",
             "nights": 10,
-            "href": "/plan/?interest=travel-with-dean&voyage=Italy%20%26%20French%20Riviera%202027-09-02"
+            "href": "/plan/?interest=travel-with-dean&voyage=Italy%20%26%20French%20Riviera%202027-09-02",
+            "image": "/img/port-italy.jpg",
+            "imageAlt": "Italian coastal scenery"
           },
           {
             "name": "Red Hot Sailing Club Voyage from Miami",
@@ -69,7 +81,9 @@
             "route": "Valiant Lady",
             "departureDate": "2027-11-08",
             "nights": 5,
-            "href": "/plan/?interest=travel-with-dean&voyage=Red%20Hot%20Sailing%20Club%20Voyage%20from%20Miami%202027-11-08"
+            "href": "/plan/?interest=travel-with-dean&voyage=Red%20Hot%20Sailing%20Club%20Voyage%20from%20Miami%202027-11-08",
+            "image": "/img/deck/scarlet-night.jpg",
+            "imageAlt": "Scarlet Night aboard Virgin Voyages"
           },
           {
             "name": "Alaska: Hubbard, Inside Passage & Juneau",
@@ -77,7 +91,9 @@
             "route": "Brilliant Lady",
             "departureDate": "2028-05-01",
             "nights": 10,
-            "href": "/plan/?interest=travel-with-dean&voyage=Alaska%3A%20Hubbard%2C%20Inside%20Passage%20%26%20Juneau%202028-05-01"
+            "href": "/plan/?interest=travel-with-dean&voyage=Alaska%3A%20Hubbard%2C%20Inside%20Passage%20%26%20Juneau%202028-05-01",
+            "image": "/img/deck/sitka.jpg",
+            "imageAlt": "Sitka, Alaska"
           },
           {
             "name": "Scandinavia & Stockholm Overnight",
@@ -85,7 +101,9 @@
             "route": "Valiant Lady",
             "departureDate": "2028-07-19",
             "nights": 12,
-            "href": "/plan/?interest=travel-with-dean&voyage=Scandinavia%20%26%20Stockholm%20Overnight%202028-07-19"
+            "href": "/plan/?interest=travel-with-dean&voyage=Scandinavia%20%26%20Stockholm%20Overnight%202028-07-19",
+            "image": "/img/voyages/culture-amsterdam.jpg",
+            "imageAlt": "Representative Northern European canal scenery"
           },
           {
             "name": "Arctic Circle & Norwegian Fjords",
@@ -93,7 +111,9 @@
             "route": "Valiant Lady",
             "departureDate": "2028-08-14",
             "nights": 11,
-            "href": "/plan/?interest=travel-with-dean&voyage=Arctic%20Circle%20%26%20Norwegian%20Fjords%202028-08-14"
+            "href": "/plan/?interest=travel-with-dean&voyage=Arctic%20Circle%20%26%20Norwegian%20Fjords%202028-08-14",
+            "image": "/img/voyages/wellness-iceland.jpg",
+            "imageAlt": "Representative Nordic coastal scenery"
           }
         ]
       }
