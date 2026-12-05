@@ -42,12 +42,18 @@ export async function generateMetadata({
   const { meta } = page;
 
   const description = meta.description ?? site.seo.description;
-  const canonical = pathForSlug(key);
+  const canonical = key === "index" ? "/" : `${pathForSlug(key).replace(/\/$/, "")}/`;
 
   return {
     title: meta.title,
     description,
     alternates: { canonical },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.ogTitle ?? meta.title,
+      description: meta.ogDescription ?? description,
+      images: [meta.ogImage ?? site.seo.ogImage],
+    },
     openGraph: {
       title: meta.ogTitle ?? meta.title,
       description: meta.ogDescription ?? description,
@@ -59,7 +65,7 @@ export async function generateMetadata({
           url: meta.ogImage ?? site.seo.ogImage,
           width: 1200,
           height: 630,
-          alt: "Dean on Deck — Virgin Voyages at sea",
+          alt: "Dean On Deck Cruise Travel",
         },
       ],
     },
