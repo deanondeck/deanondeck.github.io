@@ -26,7 +26,7 @@ export default function TravelWithDean({ id, content }: SectionProps) {
   const voyages = today ? c.voyages.filter(v => {
     if (!v.departureDate || !/^\d{4}-\d{2}-\d{2}$/.test(v.departureDate)) return false;
     const days = (Date.parse(v.departureDate) - Date.parse(today)) / 86400000;
-    return days > 3;
+    return days >= 0;
   }).sort((a,b) => a.departureDate!.localeCompare(b.departureDate!)) : [];
   return (
     <section className="band band--shell2 travel-together" data-cms-id={id}>
@@ -43,13 +43,15 @@ export default function TravelWithDean({ id, content }: SectionProps) {
                 <span className="k">{v.dates}</span>
                 <h2>{v.name}</h2>
                 <p>{v.route}</p>
-                {v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref}>Let’s Go Book! →</a>}
-                <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>
+                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref}>Let’s Go Book! →</a>}
+                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 <= 3 ? <><a className="btn btn-scarlet" href="tel:+16178999774">Last-minute availability — Contact Dean →</a><p>Subject to availability and cruise line booking deadlines.</p></> : <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>}
               </article>
             ))}
           </div>
         ) : <p className="travel-note" data-cms-field="emptyMessage">{c.emptyMessage}</p>}
         <div className="travel-cta">
+          <p>Feeling spontaneous? Contact me directly for last-minute availability, subject to cruise line booking deadlines.</p>
+          <a className="cl-alt" href="tel:+16178999774">Contact Dean →</a>
           <a className="btn btn-scarlet" href={c.ctaHref} data-cms-field="ctaLabel">{c.ctaLabel} →</a>
         </div>
       </div>
