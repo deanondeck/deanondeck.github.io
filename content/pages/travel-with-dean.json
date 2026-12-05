@@ -14,7 +14,16 @@
         "emptyMessage": "My upcoming sailings will be shared here as plans are confirmed. In the meantime, let me know you’re interested and ask about future options.",
         "ctaLabel": "Ask about sailing with Dean",
         "ctaHref": "/plan/?interest=travel-with-dean",
-        "voyages": []
+        "voyages": [
+          {
+            "name": "New Year's in the Caribbean",
+            "dates": "Dec 30, 2026 – Jan 4, 2027",
+            "route": "Scarlet Lady",
+            "departureDate": "2026-12-30",
+            "nights": 5,
+            "href": "/plan/?interest=travel-with-dean&voyage=New%20Year's%20in%20the%20Caribbean%202026-12-30"
+          }
+        ]
       }
     }
   ]
