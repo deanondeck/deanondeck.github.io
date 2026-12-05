@@ -18,7 +18,7 @@ export default function TravelWithDean({ id, content }: SectionProps) {
   const c = content as TravelContent;
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
-    const refresh = () => setToday(new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
+    const refresh = () => { const parts = new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()); const get = (type: string) => parts.find(p => p.type === type)?.value; setToday(`${get("year")}-${get("month")}-${get("day")}`); };
     refresh();
     const timer = setInterval(refresh, 60000);
     return () => clearInterval(timer);
@@ -28,6 +28,7 @@ export default function TravelWithDean({ id, content }: SectionProps) {
     const days = (Date.parse(v.departureDate) - Date.parse(today)) / 86400000;
     return days >= 0;
   }).sort((a,b) => a.departureDate!.localeCompare(b.departureDate!)) : [];
+  const years = Array.from(new Set(voyages.map(v => v.departureDate!.slice(0,4))));
   return (
     <section className="band band--shell2 travel-together" data-cms-id={id}>
       <div className="wrap">
@@ -36,9 +37,12 @@ export default function TravelWithDean({ id, content }: SectionProps) {
           <h1 className="display h-lg" data-cms-field="heading">{renderInline(c.heading)}</h1>
           <p className="lede" data-cms-field="lede">{c.lede}</p>
         </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 340px),1fr))",gap:"2rem",alignItems:"start"}}>
+        <div>
         {voyages.length ? (
           <div className="travel-voyages" data-cms-field="voyages">
-            {voyages.map((v) => (
+            {years.map((year,index) => <details key={year} open={index === 0} style={{marginBottom:"1rem"}}><summary style={{cursor:"pointer",fontSize:"1.25rem",fontWeight:600,padding:"0.75rem"}}>{year}</summary>
+            {voyages.filter(v => v.departureDate!.startsWith(year)).map((v) => (
               <article className="line-card" key={`${v.name}-${v.dates}`} style={{display:"flex",gap:"1rem",alignItems:"flex-start"}}>
                 {v.image && <div style={{flex:"0 0 32%",maxWidth:160}}><img src={v.image} alt={v.imageAlt || v.name} loading="lazy" style={{width:"100%",aspectRatio:"3 / 4",objectFit:"cover",borderRadius:8}} /></div>}
                 <div style={{flex:1,minWidth:0}}> 
@@ -50,13 +54,19 @@ export default function TravelWithDean({ id, content }: SectionProps) {
                 {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 <= 3 ? <><a className="btn btn-scarlet" href="tel:+16178999774">Last-minute availability — Contact Dean →</a><p>Subject to availability and cruise line booking deadlines.</p></> : <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>}
               </div>
               </article>
-            ))}
+            ))}</details>)}
           </div>
         ) : <p className="travel-note" data-cms-field="emptyMessage">{c.emptyMessage}</p>}
         <div className="travel-cta">
           <p>Feeling spontaneous? Contact me directly for last-minute availability, subject to cruise line booking deadlines.</p>
           <a className="cl-alt" href="tel:+16178999774">Contact Dean →</a>
           <a className="btn btn-scarlet" href={c.ctaHref} data-cms-field="ctaLabel">{c.ctaLabel} →</a>
+        </div>
+        </div>
+        <aside style={{display:"grid",gap:"1.5rem"}}>
+          <article className="line-card"><h2>The On Deck Edit</h2><p>Monthly cruise inspiration, selected offers and upcoming adventures.</p><a className="cl-alt" href="/plan/?interest=newsletter">Ask about The On Deck Edit →</a></article>
+          <article className="line-card"><h2>Where Should We Sail Next?</h2><p>Have a dream destination? Interested in a birthday celebration at sea or a future group adventure? Share your ideas with me.</p><a className="btn btn-scarlet" href="/plan/?interest=group-adventure">Help Plan Our Next Adventure →</a></article>
+        </aside>
         </div>
       </div>
     </section>
