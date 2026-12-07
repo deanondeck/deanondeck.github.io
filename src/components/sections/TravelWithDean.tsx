@@ -37,7 +37,8 @@ export default function TravelWithDean({ id, content }: SectionProps) {
           <h1 className="display h-lg" data-cms-field="heading">{renderInline(c.heading)}</h1>
           <p className="lede" data-cms-field="lede">{c.lede}</p>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 340px),1fr))",gap:"2rem",alignItems:"start"}}>
+        <div className="travel-editorial-grid">
+        <style>{`.travel-editorial-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; } @media (min-width: 900px) { .travel-editorial-grid { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); } }`}</style>
         <div>
         {voyages.length ? (
           <div className="travel-voyages" data-cms-field="voyages">
