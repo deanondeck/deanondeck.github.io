@@ -48,7 +48,6 @@ export async function generateMetadata({
     title: meta.title,
     description,
     alternates: { canonical },
-    twitter: { card: "summary_large_image", title: meta.ogTitle ?? meta.title, description: meta.ogDescription ?? description, images: [meta.ogImage ?? site.seo.ogImage] },
     twitter: {
       card: "summary_large_image",
       title: meta.ogTitle ?? meta.title,
