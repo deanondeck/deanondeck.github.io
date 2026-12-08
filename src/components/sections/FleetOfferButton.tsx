@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type FleetLineId = "virgin" | "silversea" | "royal-caribbean" | "celebrity" | "atlantis" | "brand-g";
+type FleetLineId = "virgin" | "silversea" | "royal-caribbean" | "celebrity" | "atlantis" | "brand-g" | "tryst" | "vacaya";
 
 type OfferButtonProps = {
   cruiseLine: string;
@@ -45,6 +45,18 @@ const destinations: Record<FleetLineId, {
     deanHref: "/plan/?line=Brand%20g%20Vacations",
     note: "Booking directly? Tell Brand g that Dean Satterfield of On Deck Agency (Dean On Deck Cruise Travel) is your travel advisor. Dean can also email Brand g to have your reservation associated with his agency.",
   },
+  tryst: {
+    offerHref: "https://trystcruises.com/",
+    offerLabel: "Browse Tryst sailings",
+    deanHref: "/pride-at-sea/tryst-cruises/",
+    note: "Explore published voyages and contact Dean before reserving to confirm advisor booking options. Booking dates and availability are subject to Tryst confirmation.",
+  },
+  vacaya: {
+    offerHref: "https://www.myvacaya.com/",
+    offerLabel: "Browse VACAYA vacations",
+    deanHref: "/pride-at-sea/vacaya/",
+    note: "Explore cruises, resorts and tours. Contact Dean before booking to confirm advisor eligibility and agency attribution.",
+  },
   atlantis: {
     offerHref: "https://res.atlantisevents.com/Booking/Trip/List",
     offerLabel: "Browse current Atlantis sailings",
@@ -60,6 +72,7 @@ export default function FleetOfferButton({ cruiseLine, lineId }: OfferButtonProp
   if (!config) return null;
   const isAtlantis = lineId === "atlantis";
   const isBrandG = lineId === "brand-g";
+  const isNewPride = lineId === "tryst" || lineId === "vacaya";
 
   return (
     <>
@@ -72,7 +85,7 @@ export default function FleetOfferButton({ cruiseLine, lineId }: OfferButtonProp
       >
         <span className="fleet-offer-trigger-mark" aria-hidden="true">✦</span>
         <span className="fleet-offer-trigger-copy">
-          <strong>{isAtlantis || isBrandG ? "Sailings & offers" : "Current offers"}</strong>
+          <strong>{isAtlantis || isBrandG || isNewPride ? "Sailings & offers" : "Current offers"}</strong>
           <small>The On Deck Offer Desk</small>
         </span>
         <span className="fleet-offer-trigger-arrow" aria-hidden="true">↗</span>
@@ -97,11 +110,11 @@ export default function FleetOfferButton({ cruiseLine, lineId }: OfferButtonProp
               aria-label="Close offers"
               onClick={() => dialogRef.current?.close()}
             >×</button>
-            <h3 id={`fleet-offer-title-${lineId}`}>{isAtlantis ? "Explore Atlantis sailings" : isBrandG ? "Explore Brand g journeys" : `Latest ${cruiseLine} offers`}</h3>
+            <h3 id={`fleet-offer-title-${lineId}`}>{isAtlantis ? "Explore Atlantis sailings" : isBrandG ? "Explore Brand g journeys" : isNewPride ? `Explore ${cruiseLine}` : `Latest ${cruiseLine} offers`}</h3>
             <p>
               {isAtlantis
                 ? "Browse published sailings and itineraries from Atlantis Events."
-                : isBrandG ? "Browse published Brand g river, ocean, and land journeys." : `Check ${cruiseLine}’s live offers and eligible sailings.`}
+                : isBrandG ? "Browse published Brand g river, ocean, and land journeys." : isNewPride ? `Browse published ${cruiseLine} experiences and upcoming departures.` : `Check ${cruiseLine}’s live offers and eligible sailings.`}
             </p>
           </header>
 
@@ -125,6 +138,11 @@ export default function FleetOfferButton({ cruiseLine, lineId }: OfferButtonProp
                 <a className="fleet-offer-live-link" href={config.deanHref}>
                   Ask Dean about a sailing <span aria-hidden="true">→</span>
                 </a>
+              </>
+            ) : isNewPride ? (
+              <>
+                <a className="btn btn-ink" href={config.offerHref} target="_blank" rel="noopener noreferrer">{config.offerLabel} <span className="arrow">↗</span></a>
+                <a className="fleet-offer-live-link" href={config.deanHref}>Ask Dean about a sailing <span aria-hidden="true">→</span></a>
               </>
             ) : isBrandG ? (
               <a className="btn btn-ink" href={config.offerHref} target="_blank" rel="noopener noreferrer">
