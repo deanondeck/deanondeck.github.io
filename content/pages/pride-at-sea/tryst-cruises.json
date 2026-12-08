@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Tryst Cruises | Dean On Deck Cruise Travel",
-    "description": "Register your interest in upcoming Tryst voyages and receive updates from Dean as booking information becomes available.",
+    "description": "Explore upcoming Tryst voyages and ask Dean about booking options.",
     "ogTitle": "Tryst Cruises — Pride at Sea and Beyond",
-    "ogDescription": "Register your interest in upcoming Tryst voyages and receive updates from Dean as booking information becomes available.",
+    "ogDescription": "Explore upcoming Tryst voyages and ask Dean about booking options.",
     "ogType": "website",
     "inNav": false
   },
@@ -14,7 +14,7 @@
       "content": {
         "eyebrow": "Pride at Sea and Beyond",
         "heading": "Tryst Cruises",
-        "lede": "Register your interest in upcoming Tryst voyages and receive updates from Dean as booking information becomes available.",
+        "lede": "Explore upcoming Tryst voyages and ask Dean about booking options.",
         "image": "port-sail",
         "cabins": [
           {
@@ -105,7 +105,7 @@
           ]
         },
         "fixedLine": "Tryst Cruises",
-        "priorityAccess": true
+        "priorityAccess": false
       }
     }
   ]
