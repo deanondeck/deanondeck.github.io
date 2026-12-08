@@ -36,6 +36,7 @@ export function generateMetadata(): Metadata {
   const ogImageUrl = `${site.seo.url}${site.seo.ogImage}`;
   return {
     metadataBase: new URL(site.seo.url),
+    verification: { other: { "msvalidate.01": "75A6C563882ADCE2996BC80DA6CB663B" } },
     title: site.seo.title,
     description: site.seo.description,
     keywords: site.seo.keywords,
