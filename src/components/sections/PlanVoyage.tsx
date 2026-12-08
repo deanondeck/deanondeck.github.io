@@ -5,6 +5,19 @@ import { submitForm } from "@/lib/forms";
 import { renderInline } from "@/lib/cms/markdown";
 import type { SectionProps } from "@/lib/cms/types";
 
+const hostedVoyages: Record<string, string> = {
+  "Dominican Republic & Bimini New Year's 2026-12-30": "Dominican Republic & Bimini New Year's — Scarlet Lady — Dec 30, 2026 – Jan 4, 2027 — 5 nights",
+  "Mexico & Bimini Beach Club 2027-01-04": "Mexico & Bimini Beach Club — Scarlet Lady — Jan 4–9, 2027 — 5 nights",
+  "Sisters at Sea 2027-02-13": "Sisters at Sea — Valiant Lady — February 13–20, 2027 — 7 nights",
+  "Key West & Bimini Beach Club 2027-03-04": "Key West & Bimini Beach Club — Brilliant Lady — March 4–8, 2027 — 4 nights",
+  "Pacific Coastal: LA to Vancouver 2027-05-02": "Pacific Coastal: LA to Vancouver — Brilliant Lady — May 2–11, 2027 — 9 nights",
+  "Italy & French Riviera 2027-09-02": "Italy & French Riviera — Resilient Lady — September 2–12, 2027 — 10 nights",
+  "Red Hot Sailing Club Voyage from Miami 2027-11-08": "Red Hot Sailing Club Voyage from Miami — Valiant Lady — November 8–13, 2027 — 5 nights",
+  "Alaska: Hubbard, Inside Passage & Juneau 2028-05-01": "Alaska: Hubbard, Inside Passage & Juneau — Brilliant Lady — May 1–11, 2028 — 10 nights",
+  "Scandinavia & Stockholm Overnight 2028-07-19": "Scandinavia & Stockholm Overnight — Valiant Lady — July 19–31, 2028 — 12 nights",
+  "Arctic Circle & Norwegian Fjords 2028-08-14": "Arctic Circle & Norwegian Fjords — Valiant Lady — August 14–25, 2028 — 11 nights"
+};
+
 type PlanContent = {
   fixedLine?: string;
   priorityAccess?: boolean;
@@ -23,6 +36,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
   const c = content as PlanContent;
   const [line, setLine] = useState(c.fixedLine ?? "");
   const [extras, setExtras] = useState("");
+  const [sailing, setSailing] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -32,7 +46,15 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
     const selected = query.get("line");
     if (query.get("interest") === "travel-with-dean") {
       setExtras("I’m interested in joining Dean on a future voyage. Please share upcoming sailing options.");
-      setLine("Not sure yet");
+      const voyage = query.get("voyage");
+      const details = voyage && Object.prototype.hasOwnProperty.call(hostedVoyages, voyage) ? hostedVoyages[voyage] : "";
+      if (details) {
+        setSailing(details);
+        setExtras("I’m interested in sailing with Dean on this voyage.");
+        setLine("Virgin Voyages");
+      } else {
+        setLine("Not sure yet");
+      }
     }
     const suite = query.get("suite");
     if (suite && selected === "Celebrity Cruises") {
@@ -65,6 +87,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
       form.reset();
       setLine(c.fixedLine ?? "");
       setExtras("");
+      setSailing("");
     } else {
       setError(result.error);
       setStatus("error");
@@ -132,7 +155,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             )}
             <div className="field">
               <label htmlFor="p-sailing">Destination, dates or sailing you have in mind</label>
-              <textarea id="p-sailing" name="sailing" placeholder="A Caribbean getaway, Alaska, the Mediterranean—or help me choose…" required={!c.priorityAccess} />
+              <textarea id="p-sailing" name="sailing" value={sailing} onChange={(e) => setSailing(e.target.value)} placeholder="A Caribbean getaway, Alaska, the Mediterranean—or help me choose…" required={!c.priorityAccess} />
             </div>
             <div className="field">
               <label htmlFor="p-extras">What would you like help with? (optional)</label>
