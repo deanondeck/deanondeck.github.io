@@ -160,8 +160,9 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             <div className="field">
               <label htmlFor="p-extras">What would you like help with? (optional)</label>
               <textarea id="p-extras" name="extras" value={extras} onChange={(e) => setExtras(e.target.value)} placeholder="Cabin preferences, group size, a special occasion, or an existing booking question" />
+              <small>For your privacy, please do not include sensitive personal or payment information.</small>
             </div>
-            {c.fixedLine && <p className="plan-note">This is an inquiry, not a confirmed reservation or cabin hold. Please do not include dates of birth, passport or payment details. Dean will contact you about your request.</p>}
+            {c.fixedLine && <p className="plan-note">Tell me a little about the cruise you're looking for, and I'll personally help you explore your options. This inquiry does not reserve a cabin.</p>}
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
               {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? "Request a Cabin" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
             </button>
