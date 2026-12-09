@@ -129,7 +129,7 @@
       "content": {
         "eyebrow": "Your First Mate",
         "heading": "Ahoy, I'm Dean.",
-        "body": "I’m Dean Satterfield, with a passion for cruising and helping others discover the joy of being at sea.\n\nWhether you’re planning your first cruise or your next adventure, I’m here to help with the details so you can enjoy every moment.",
+        "body": "I’m Dean Satterfield, an independent cruise travel advisor and Virgin Voyages First Mate. I help travelers in Massachusetts, Florida and across the United States plan adults-only cruises, LGBTQ+ vacations, luxury voyages and family cruises, drawing on firsthand sailing experience.\n\nWhether you’re planning your first cruise or your next adventure, I’m here to help with the details so you can enjoy every moment.",
         "signature": "— Dean",
         "ctaLabel": "Get to know Dean →",
         "ctaHref": "/about/",
@@ -263,6 +263,33 @@
               {
                 "h": "Booked with another cruise line?",
                 "text": "Transfer rules vary by supplier, booking date and payment status. Contact me before making changes, and I’ll help you check eligibility."
+              }
+            ]
+          },
+          {
+            "q": "Which cruise lines does Dean specialize in?",
+            "body": [
+              {
+                "h": "Virgin Voyages and beyond",
+                "text": "Virgin Voyages is my specialty. I also help travelers explore Silversea, Royal Caribbean, Celebrity Cruises and LGBTQ+ travel experiences, including Atlantis Events, Brand g Vacations, VACAYA and Tryst Cruises. Contact me to confirm the booking options for your preferred voyage."
+              }
+            ]
+          },
+          {
+            "q": "Can Dean help me find an adults-only or LGBTQ+ cruise?",
+            "body": [
+              {
+                "h": "Find the right experience for you",
+                "text": "Virgin Voyages welcomes adults aged 18 and older. I can also help you compare LGBTQ+-friendly mainstream cruises with dedicated LGBTQ+ travel experiences through Pride at Sea and Beyond, whether you travel solo, as a couple or with friends."
+              }
+            ]
+          },
+          {
+            "q": "Can I join Dean on an upcoming cruise?",
+            "body": [
+              {
+                "h": "Come Sail with Dean",
+                "text": "Yes. The Travel With Me page lists my upcoming voyages, with links to current supplier pricing where available and an option to ask me about each sailing. Prices and availability can change until your vacation is deposited."
               }
             ]
           }
