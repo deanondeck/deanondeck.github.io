@@ -1,0 +1,39 @@
+name: IndexNow after successful deployment
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live key and submit canonical sitemap URLs
+        env:
+          INDEXNOW_KEY: c8e47f219b6d43a0a5f2e8197c604bd3
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          host = 'deanondeck.com'
+          base = 'https://' + host
+          key = os.environ['INDEXNOW_KEY']
+          location = base + '/' + key + '.txt'
+          with urllib.request.urlopen(location, timeout=30) as response:
+              assert response.read().decode().strip() == key, 'Live verification key mismatch'
+          with urllib.request.urlopen(base + '/sitemap.xml', timeout=30) as response:
+              root = ET.fromstring(response.read())
+          urls = sorted(set(e.text.strip() for e in root.findall('{*}url/{*}loc') if e.text and urllib.parse.urlsplit(e.text.strip()).netloc == host and urllib.parse.urlsplit(e.text.strip()).scheme == 'https'))
+          assert 0 < len(urls) <= 10000, 'Unexpected sitemap URL count'
+          payload = json.dumps({'host':host,'key':key,'keyLocation':location,'urlList':urls}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'}, method='POST')
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print(f'IndexNow HTTP {response.status}; submitted {len(urls)} canonical URLs')
+              assert response.status in (200,202), 'Unexpected IndexNow response'
+          PY
