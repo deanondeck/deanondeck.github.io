@@ -21,13 +21,17 @@ export default function StructuredData() {
         image: new URL(site.seo.ogImage, base).href,
         founder: { "@id": person },
         sameAs: [site.social.instagram, site.social.facebook, site.social.tiktok].filter(Boolean),
-        knowsAbout: ["Cruise travel", "Virgin Voyages", "Luxury cruises", "Family cruises", "LGBTQ+ cruises"]
+        telephone: "+1-617-899-9774",
+        email: "deanondeck1@gmail.com",
+        areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "State", name: "Massachusetts" }, { "@type": "State", name: "Florida" }],
+        knowsAbout: ["Cruise travel", "Virgin Voyages", "Adults-only cruises", "Luxury cruises", "Family cruises", "LGBTQ+ cruises", "Silversea", "Royal Caribbean", "Celebrity Cruises", "Atlantis Events", "Brand g Vacations", "VACAYA", "Tryst Cruises"]
       },
       {
         "@type": "Person",
         "@id": person,
         name: "Dean Satterfield",
         jobTitle: "Cruise Travel Advisor",
+        knowsAbout: ["Virgin Voyages", "Cruise planning", "Adults-only cruises", "LGBTQ+ cruises"],
         worksFor: { "@id": agency },
         url: base + "/about/"
       },
