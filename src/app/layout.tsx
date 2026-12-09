@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Noto_Serif, Corinthia, Montserrat, Oswald, Cormorant_Garamond } from "next/font/google";
 import StructuredData from "@/components/StructuredData";
 import { loadSite } from "@/lib/cms/loader";
@@ -77,6 +78,13 @@ export default function RootLayout({
       className={`${notoSerif.variable} ${corinthia.variable} ${virginType.variable} ${brandType.variable} ${silverseaType.variable} antialiased`}
     >
       <body>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-CM4FE769SL" strategy="afterInteractive" />
+        <Script id="ga4-init" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-CM4FE769SL');
+        `}</Script>
         <StructuredData />
         {children}
       </body>
