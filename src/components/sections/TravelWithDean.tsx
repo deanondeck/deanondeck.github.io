@@ -51,7 +51,7 @@ export default function TravelWithDean({ id, content }: SectionProps) {
                 <h2>{v.name}</h2>
                 {v.nights && <p style={{fontWeight:600}}>{v.nights} {v.nights === 1 ? "night" : "nights"}</p>}
                 <p>{v.route}</p>
-                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref}>Let’s Go Book! →</a>}
+                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref} target="_blank" rel="noopener noreferrer">View Live Prices &amp; Book →</a>}
                 {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 <= 3 ? <><a className="btn btn-scarlet" href="tel:+16178999774">Last-minute availability — Contact Dean →</a><p>Subject to availability and cruise line booking deadlines.</p></> : <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>}
               </div>
               </article>
