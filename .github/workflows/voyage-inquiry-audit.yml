@@ -1,0 +1,43 @@
+name: Voyage inquiry browser audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voyage-inquiry-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify all hosted voyage inquiry prefills without submitting
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          voyages=json.load(open('content/pages/travel-with-dean.json'))['sections'][0]['content']['voyages']
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page()
+              page.goto('https://deanondeck.com/travel-with-dean/')
+              page.locator('a[href*="voyage="]').first.wait_for(state='attached')
+              links=page.locator('a[href*="voyage="]').evaluate_all('(els)=>els.map(e=>e.getAttribute("href"))')
+              assert len(links)==len(voyages)==10, links
+              for v in voyages:
+                  assert v['href'] in links, v['name']
+                  page.goto('https://deanondeck.com'+v['href'])
+                  page.wait_for_function("document.querySelector('#p-line')?.value === 'Virgin Voyages'")
+                  expected=f"{v['name']} — {v['route']} — {v['dates']} — {v['nights']} nights"
+                  assert page.locator('#p-sailing').input_value()==expected, v['name']
+                  assert page.locator('#p-extras').input_value()=="I’m interested in sailing with Dean on this voyage."
+                  assert page.locator('#p-experience').is_visible()
+                  print('PASS',expected)
+              page.goto('https://deanondeck.com/plan/?interest=travel-with-dean')
+              page.wait_for_function("document.querySelector('#p-line')?.value === 'Not sure yet'")
+              assert page.locator('#p-sailing').input_value()==''
+              print('PASS general hosted voyage inquiry')
+              browser.close()
+          PY
