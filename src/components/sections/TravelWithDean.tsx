@@ -46,12 +46,12 @@ export default function TravelWithDean({ id, content }: SectionProps) {
             {voyages.filter(v => v.departureDate!.startsWith(year)).map((v) => (
               <article className="line-card" key={`${v.name}-${v.dates}`}>
                 {v.image && <div style={{width:"100%"}}><img src={v.image} alt={v.imageAlt || v.name} loading="lazy" /></div>}
-                <div style={{flex:1,minWidth:0}}> 
+                <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column"}}> 
                 <span className="k">{v.dates}</span>
                 <h2>{v.name}</h2>
                 {v.nights && <p style={{fontWeight:600}}>{v.nights} {v.nights === 1 ? "night" : "nights"}</p>}
-                <p>{v.route}</p>
-                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref} style={{display:"flex",justifyContent:"center",alignItems:"center",boxSizing:"border-box",width:"100%",maxWidth:"100%",whiteSpace:"normal",textAlign:"center",paddingInline:"0.75rem",fontSize:"0.8rem",letterSpacing:"0.08em",marginTop:"0.5rem",marginBottom:"0.5rem"}} target="_blank" rel="noopener noreferrer">View Live Prices &amp; Book →</a>}
+                <p style={{marginBottom:"auto"}}>{v.route}</p>
+                {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 > 3 && v.bookingHref && <a className="btn btn-scarlet" href={v.bookingHref} style={{display:"flex",justifyContent:"center",alignItems:"center",boxSizing:"border-box",width:"85%",maxWidth:"100%",minHeight:"44px",height:"auto",whiteSpace:"normal",textAlign:"center",padding:"0.55rem 0.5rem",fontSize:"0.72rem",fontWeight:600,letterSpacing:"0.04em",marginTop:"0.5rem",marginBottom:"0.5rem"}} target="_blank" rel="noopener noreferrer">View Live Prices &amp; Book →</a>}
                 {(Date.parse(v.departureDate!) - Date.parse(today!)) / 86400000 <= 3 ? <><a className="btn btn-scarlet" href="tel:+16178999774">Last-minute availability — Contact Dean →</a><p>Subject to availability and cruise line booking deadlines.</p></> : <a className="cl-alt" href={v.href}>Ask Dean about this voyage →</a>}
               </div>
               </article>
