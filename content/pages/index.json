@@ -292,6 +292,24 @@
                 "text": "Yes. The Come Sail with Me page lists my upcoming voyages, with links to current supplier pricing where available and an option to ask me about each sailing. Prices and availability can change until your vacation is deposited."
               }
             ]
+          },
+          {
+            "q": "Which cruise line is right for my vacation?",
+            "body": [
+              {
+                "h": "Compare the experience, not just the fare",
+                "text": "Virgin Voyages specializes in adults-only cruising; Silversea offers ultra-luxury all-suite and expedition voyages; Royal Caribbean welcomes families and groups; Celebrity Cruises offers modern luxury. Dean can help compare ships, accommodations and fare inclusions."
+              }
+            ]
+          },
+          {
+            "q": "How do I book a Pride at Sea and Beyond vacation?",
+            "body": [
+              {
+                "h": "Start with a supplier-specific inquiry",
+                "text": "Explore Atlantis Events, Brand g Vacations, Tryst Cruises and VACAYA through Pride at Sea and Beyond. Contact Dean before booking to confirm supplier eligibility, available accommodations and the correct reservation process. An inquiry is not a confirmed reservation."
+              }
+            ]
           }
         ]
       }
