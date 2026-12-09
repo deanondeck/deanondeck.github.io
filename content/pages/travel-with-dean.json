@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Come Sail with Dean | Dean On Deck",
+    "title": "Come Sail with Me | Dean On Deck",
     "description": "Interested in joining Dean on a future voyage? Explore his upcoming sailing plans as they are confirmed and ask about traveling together."
   },
   "sections": [
@@ -9,7 +9,7 @@
       "type": "travelWithDean",
       "content": {
         "eyebrow": "Make memories together",
-        "heading": "Come Sail *with Dean.*",
+        "heading": "Come Sail *with Me.*",
         "lede": "Join me on one of my many adventures around the world. From the turquoise waters of the Caribbean to the breathtaking Norwegian fjords, discover incredible destinations and experience the joy of cruising alongside me.",
         "emptyMessage": "My upcoming sailings will be shared here as plans are confirmed. In the meantime, let me know you’re interested and ask about future options.",
         "ctaLabel": "Ask about sailing with Dean",
