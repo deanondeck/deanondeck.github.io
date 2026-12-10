@@ -35,6 +35,7 @@ const corinthia = Corinthia({
 export function generateMetadata(): Metadata {
   const site = loadSite();
   const ogImageUrl = `${site.seo.url}${site.seo.ogImage}`;
+  const ogImageAlt = "Dean On Deck Cruise Travel sharing card with Dean’s illustrated portrait, sunset ocean, red hammock, and signature brand messaging.";
   return {
     metadataBase: new URL(site.seo.url),
     verification: { other: { "msvalidate.01": "75A6C563882ADCE2996BC80DA6CB663B" } },
@@ -54,7 +55,7 @@ export function generateMetadata(): Metadata {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: "Dean On Deck Cruise Travel",
+          alt: ogImageAlt,
         },
       ],
     },
@@ -62,7 +63,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title: site.seo.ogTitle,
       description: site.seo.ogDescription,
-      images: [ogImageUrl],
+      images: [{ url: ogImageUrl, alt: ogImageAlt, width: 1200, height: 630, type: "image/png" }],
     },
   };
 }

@@ -42,6 +42,10 @@ export async function generateMetadata({
   const { meta } = page;
 
   const description = meta.description ?? site.seo.description;
+  const ogImage = meta.ogImage ?? site.seo.ogImage;
+  const ogImageAlt = ogImage.includes("Dean_On_Deck_Sharing_Card(1).png")
+    ? "Dean On Deck Cruise Travel sharing card with Dean’s illustrated portrait, sunset ocean, red hammock, and signature brand messaging."
+    : "Dean On Deck Cruise Travel";
   const canonical = key === "index" ? "/" : `${pathForSlug(key).replace(/\/$/, "")}/`;
 
   return {
@@ -52,7 +56,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: meta.ogTitle ?? meta.title,
       description: meta.ogDescription ?? description,
-      images: [meta.ogImage ?? site.seo.ogImage],
+      images: [{ url: ogImage, alt: ogImageAlt, width: 1200, height: 630, type: "image/png" }],
     },
     openGraph: {
       title: meta.ogTitle ?? meta.title,
@@ -62,10 +66,10 @@ export async function generateMetadata({
       type: (meta.ogType as "website") ?? "website",
       images: [
         {
-          url: meta.ogImage ?? site.seo.ogImage,
+          url: ogImage,
           width: 1200,
           height: 630,
-          alt: "Dean On Deck Cruise Travel",
+          alt: ogImageAlt,
         },
       ],
     },
