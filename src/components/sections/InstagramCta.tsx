@@ -2,9 +2,6 @@ import { img } from "@/lib/media";
 import type { SectionProps } from "@/lib/cms/types";
 
 type InstagramCtaContent = {
-  image: string;
-  imageAlt: string;
-  stamp: string;
   script: string;
   heading: string;
   body: string;
@@ -12,21 +9,47 @@ type InstagramCtaContent = {
   ctaHref: string;
 };
 
-/* The old site's "Follow the journey 🌊" Instagram band, anchored by
-   Dean's shot from the scarlet balcony hammock. */
+const instagramPosts = [
+  {
+    image: "instagram/2026-12-10-southern-caribbean.webp",
+    alt: "Virgin Voyages Southern Caribbean sailings for 2028–2029",
+    href: "https://www.instagram.com/dean__on__deck/p/DgyK-n6peH_/",
+    label: "December 10 Southern Caribbean post",
+  },
+  {
+    image: "instagram/2026-12-07-wave-sale.png",
+    alt: "Virgin Voyages WAVE 2027 Sale post",
+    href: "https://www.instagram.com/dean__on__deck/p/DgqTUv9JBTT/",
+    label: "December 7 WAVE 2027 Sale post",
+  },
+  {
+    image: "instagram/2026-12-01-beach-post.png",
+    alt: "Dean On Deck Virgin Voyages Hawaii post",
+    href: "https://www.instagram.com/dean__on__deck/p/Dga9jR9kT_j/",
+    label: "December 1 Hawaii post",
+  },
+];
+
+/* The old site's "Follow the journey 🌊" Instagram band, now showing three
+   recent existing posts linked to their original Instagram permalinks. */
 export default function InstagramCta({ id, content }: SectionProps) {
   const c = content as InstagramCtaContent;
   return (
     <section className="band band--black insta" data-cms-id={id}>
       <div className="wrap insta-grid reveal">
-        <div className="insta-photo">
-          <img
-            src={img(c.image)}
-            alt={c.imageAlt}
-            loading="lazy"
-            data-cms-field="image"
-          />
-          <span className="stamp" data-cms-field="stamp">{c.stamp}</span>
+        <div className="insta-feed" aria-label="Recent Instagram posts">
+          {instagramPosts.map((post) => (
+            <a
+              className="insta-feed-post"
+              href={post.href}
+              key={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={post.label}
+            >
+              <img src={img(post.image)} alt={post.alt} loading="lazy" />
+            </a>
+          ))}
         </div>
         <div className="insta-body">
           <span className="script" data-cms-field="script">{c.script}</span>
