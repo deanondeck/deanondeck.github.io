@@ -3980,3 +3980,18 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
   .insta-grid { grid-template-columns: 1fr; }
   .insta-feed { gap: clamp(0.5rem, 2vw, 1rem); }
 }
+
+
+/* Keep the existing Pride footer heading readable on narrow screens. */
+@media (max-width: 600px) {
+  .foot nav h4 {
+    gap: 8px;
+    font-size: clamp(13px, 3.9vw, 16px);
+    letter-spacing: 0.08em;
+  }
+  .foot nav h4::before,
+  .foot nav h4::after {
+    flex-basis: 18px;
+    width: 18px;
+  }
+}
