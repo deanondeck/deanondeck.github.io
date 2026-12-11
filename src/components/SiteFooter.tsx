@@ -31,7 +31,8 @@ export default function SiteFooter({
         .foot .footer-credential { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;text-align:center;color:#fff;font:12px/1.3 Arial,sans-serif; }
         .foot .footer-credential img { display:block;width:100%;height:42px;max-height:42px;object-fit:contain;margin-block:21px; }
         .foot .footer-credential--virgin img { width:84px;height:84px;max-height:84px;margin-block:0;max-width:100%; }
-        .foot .footer-credential:nth-child(2) img { transform:translateY(-7px); }
+        .foot .footer-credential:nth-child(2) img { transform:translateY(-11px); }
+        .foot .footer-credential:nth-child(3) img { transform:translateY(-4px); }
         .foot .footer-credential span { display:block; }
         @media(min-width:1101px) {
           .foot .foot-top {grid-template-columns:42% 29% 29%;}
