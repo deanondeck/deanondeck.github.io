@@ -10,26 +10,17 @@ type InstagramCtaContent = {
   ctaHref: string;
 };
 
-const instagramPosts = [
-  {
-    image: "instagram/2026-12-10-southern-caribbean.webp",
-    alt: "Virgin Voyages Southern Caribbean sailings for 2028–2029",
-    href: "https://www.instagram.com/dean__on__deck/p/DgyK-n6peH_/",
-    label: "December 10 Southern Caribbean post",
-  },
-  {
-    image: "instagram/2026-12-09-hammock-post.jpg",
-    alt: "Dean relaxing in a red hammock on a cruise ship",
-    href: "https://www.instagram.com/p/DgwDznuCPGr/",
-    label: "December 9 website launch post",
-  },
-  {
-    image: "instagram/2026-12-07-wave-sale.jpg",
-    alt: "Virgin Voyages WAVE 2027 Sale post",
-    href: "https://www.instagram.com/dean__on__deck/p/DgqTUv9JBTT/",
-    label: "December 7 WAVE 2027 Sale post",
-  },
-];
+import instagramFeed from "@/data/instagram-feed.json";
+
+type InstagramPost = {
+  id: string;
+  image: string;
+  alt: string;
+  href: string;
+  label: string;
+};
+
+const instagramPosts = instagramFeed.posts as InstagramPost[];
 
 /* The old site's "Follow the journey 🌊" Instagram band, now showing three
    recent existing posts linked to their original Instagram permalinks. */
@@ -47,9 +38,9 @@ export default function InstagramCta({ id, content }: SectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={post.label}
-              style={{ "--insta-image": `url("${img(post.image)}?v=20261211a")` } as CSSProperties}
+              style={{ "--insta-image": `url("${img(post.image)}?v=${post.id}")` } as CSSProperties}
             >
-              <img src={`${img(post.image)}?v=20261211a`} alt={post.alt} loading="eager" decoding="async" />
+              <img src={`${img(post.image)}?v=${post.id}`} alt={post.alt} loading="eager" decoding="async" />
             </a>
           ))}
         </div>
