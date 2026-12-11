@@ -3954,10 +3954,10 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
 
 
 /* Instagram feed thumbnails replace the former duplicated hammock photo. */
-.insta-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.insta-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap:clamp(1.25rem,3vw,2.5rem); }
 .insta-feed {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.3vw, 1rem);
 }
 .insta-feed-post {
