@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 
@@ -74,8 +74,7 @@ const extensionByType = new Map([
 
 const staged = [];
 let totalBytes = 0;
-const stageDir = await mkdir(path.join(os.tmpdir(), "dean-instagram-sync"), { recursive: true })
-  .then(() => path.join(os.tmpdir(), "dean-instagram-sync"));
+const stageDir = await mkdtemp(path.join(os.tmpdir(), "dean-instagram-sync-"));
 
 try {
   for (const [index, post] of posts.entries()) {
