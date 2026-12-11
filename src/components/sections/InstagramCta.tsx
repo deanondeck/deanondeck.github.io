@@ -1,6 +1,7 @@
 import { img } from "@/lib/media";
 import type { CSSProperties } from "react";
 import type { SectionProps } from "@/lib/cms/types";
+import instagramFeed from "@/data/instagram-feed.json";
 
 type InstagramCtaContent = {
   script: string;
@@ -9,8 +10,6 @@ type InstagramCtaContent = {
   ctaLabel: string;
   ctaHref: string;
 };
-
-import instagramFeed from "@/data/instagram-feed.json";
 
 type InstagramPost = {
   id: string;
