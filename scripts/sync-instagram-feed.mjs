@@ -112,7 +112,7 @@ try {
     const fileName = `auto-${index + 1}.${extension}`;
     const stagedPath = path.join(stageDir, fileName);
     await writeFile(stagedPath, bytes);
-    const caption = String(post.caption || "").replace(/\\s+/g, " ").trim();
+    const caption = String(post.caption || "").replace(/\s+/g, " ").trim();
     const postDate = new Intl.DateTimeFormat("en-US", {
       month: "long",
       day: "numeric",
@@ -137,7 +137,7 @@ try {
   const destinationDir = path.join(process.cwd(), "public", "img", "instagram");
   await mkdir(destinationDir, { recursive: true });
   for (const file of await readdir(destinationDir)) {
-    if (/^auto-\\d+\\.(jpg|png|webp)$/.test(file)) {
+    if (/^auto-\d+\.(jpg|png|webp)$/.test(file)) {
       await rm(path.join(destinationDir, file), { force: true });
     }
   }
