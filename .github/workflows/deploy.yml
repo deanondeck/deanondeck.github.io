@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -15,21 +17,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  instagram-gate:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.check.outputs.should_deploy }}
+    steps:
+      - id: check
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && -z "$INSTAGRAM_ACCESS_TOKEN" ]]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Scheduled Instagram deployment is waiting for the repository token."
+          else
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: instagram-gate
+    if: needs.instagram-gate.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.detect_changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+      - name: Sync latest Instagram posts
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node scripts/sync-instagram-feed.mjs
+      - id: detect_changes
+        name: Check whether the feed changed
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ -z "$(git status --porcelain -- src/data/instagram-feed.json public/img/instagram/)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The latest three Instagram posts are already deployed."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: pnpm/action-setup@v4
+        if: steps.detect_changes.outputs.changed == 'true'
         with:
           version: 10
       - uses: actions/setup-node@v4
+        if: steps.detect_changes.outputs.changed == 'true'
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        if: steps.detect_changes.outputs.changed == 'true'
       # Google Fonts downloads can fail transiently during next/font builds.
       # Retry the unchanged build; do not replace the approved site fonts.
       - name: Build site (retry transient font download errors)
+        if: steps.detect_changes.outputs.changed == 'true'
         shell: bash
         run: |
           for attempt in 1 2 3; do
@@ -44,12 +86,15 @@ jobs:
             sleep 20
           done
       - uses: actions/configure-pages@v5
+        if: steps.detect_changes.outputs.changed == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.detect_changes.outputs.changed == 'true'
         with:
           path: ./out
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
