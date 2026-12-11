@@ -147,7 +147,7 @@ try {
 
   const feedPath = path.join(process.cwd(), "src", "data", "instagram-feed.json");
   const feed = { posts: staged.map((item) => item.feedItem) };
-  await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\\n`, "utf8");
+  await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`, "utf8");
   console.log(`Instagram sync completed: ${staged.length} posts, ${totalBytes} bytes of media.`);
 } finally {
   await rm(stageDir, { recursive: true, force: true });
