@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Cruise Travel Advisor | Dean On Deck Cruise Travel",
-    "description": "Plan Virgin Voyages, adults-only, gay and LGBTQ+ cruises, luxury cruises and family vacations with Dean On Deck Cruise Travel. Personalized planning at no additional fee.",
+    "description": "Virgin Voyages travel advisor for adults-only, luxury, expedition, family, gay and LGBTQ+ cruises. Personalized planning with Dean On Deck.",
     "ogTitle": "Dean On Deck Cruise Travel | Your First Mate",
     "ogDescription": "Personalized cruise planning backed by firsthand sailing experience. Explore adults-only, LGBTQ+, luxury and family cruises.",
     "ogType": "website",
     "inNav": false,
-    "ogImage": "/img/ship-beach.jpg"
+    "ogImage": "/img/og/Dean_On_Deck_Sharing_Card(1).png"
   },
   "sections": [
     {
@@ -633,16 +633,13 @@
       "id": "instagramCta",
       "type": "instagramCta",
       "content": {
-        "image": "dean-hero",
-        "imageAlt": "Dean relaxing in the red rope hammock on his Virgin Voyages balcony",
-        "stamp": "The balcony hammock · at sea",
         "script": "Follow the journey",
         "heading": "Life at sea, on the feed.",
         "body": "Cruise moments, the latest deals, and life at sea with Dean on Deck — new ports every week.",
         "ctaLabel": "@dean__on__deck",
         "ctaHref": "https://instagram.com/dean__on__deck"
       },
-      "hidden": true
+      "hidden": false
     }
   ]
 }

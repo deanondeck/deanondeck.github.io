@@ -3951,3 +3951,32 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
   .fleet-offer-dialog.fleet-offer-atlantis { max-height: calc(100dvh - 1rem); overflow-y: auto; }
   .fleet-offer-atlantis .fleet-offer-content { gap: .5rem; padding: .85rem 1rem; }
 }
+
+
+/* Instagram feed thumbnails replace the former duplicated hammock photo. */
+.insta-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.insta-feed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.3vw, 1rem);
+}
+.insta-feed-post {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 24px 48px -32px rgba(0,0,0,0.75);
+}
+.insta-feed-post img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.insta-feed-post:hover img { transform: scale(1.04); }
+@media (max-width: 980px) {
+  .insta-grid { grid-template-columns: 1fr; }
+  .insta-feed { gap: clamp(0.5rem, 2vw, 1rem); }
+}
