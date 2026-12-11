@@ -47,7 +47,7 @@ export default function InstagramCta({ id, content }: SectionProps) {
               rel="noopener noreferrer"
               aria-label={post.label}
             >
-              <img src={img(post.image)} alt={post.alt} loading="lazy" />
+              <img src={`${img(post.image)}?v=20261210b`} alt={post.alt} loading="eager" decoding="async" />
             </a>
           ))}
         </div>
