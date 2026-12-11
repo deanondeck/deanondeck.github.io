@@ -28,9 +28,9 @@ export default function SiteFooter({
         .foot .footer-wave svg { flex-shrink:0; }
         .foot .foot-bottom,.foot .foot-bottom .disc { color:#fff; }
         .foot .footer-credentials { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:380px;margin-top:16px;align-items:stretch; }
-        .foot .footer-credential { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-width:0;text-align:center;color:#fff;font:12px/1.3 Arial,sans-serif; }
-        .foot .footer-credential img { display:block;width:100%;height:42px;max-height:42px;object-fit:contain;margin-block:21px 14px; }
-        .foot .footer-credential--virgin img { width:84px;height:84px;max-height:84px;margin-block:0 -7px;max-width:100%; }
+        .foot .footer-credential { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;text-align:center;color:#fff;font:12px/1.3 Arial,sans-serif; }
+        .foot .footer-credential img { display:block;width:100%;height:42px;max-height:42px;object-fit:contain;margin-block:21px; }
+        .foot .footer-credential--virgin img { width:84px;height:84px;max-height:84px;margin-block:0;max-width:100%; }
         .foot .footer-credential:nth-child(2) img { transform:translateY(-11px); }
         .foot .footer-credential:nth-child(3) img { transform:translateY(-4px); }
         .foot .footer-credential span { display:block; }
