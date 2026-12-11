@@ -16,17 +16,12 @@ const instagramPosts = [
     href: "https://www.instagram.com/dean__on__deck/p/DgyK-n6peH_/",
     label: "December 10 Southern Caribbean post",
   },
+
   {
-    image: "instagram/2026-12-07-wave-sale.jpg",
+    image: "instagram/2026-12-01-beach-post.jpg",
     alt: "Virgin Voyages WAVE 2027 Sale post",
     href: "https://www.instagram.com/dean__on__deck/p/DgqTUv9JBTT/",
     label: "December 7 WAVE 2027 Sale post",
-  },
-  {
-    image: "instagram/2026-12-01-beach-post.jpg",
-    alt: "Dean On Deck Virgin Voyages Hawaii post",
-    href: "https://www.instagram.com/dean__on__deck/p/Dga9jR9kT_j/",
-    label: "December 1 Hawaii post",
   },
 ];
 
