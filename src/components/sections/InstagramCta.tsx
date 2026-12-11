@@ -16,18 +16,17 @@ const instagramPosts = [
     href: "https://www.instagram.com/dean__on__deck/p/DgyK-n6peH_/",
     label: "December 10 Southern Caribbean post",
   },
-
   {
-    image: "",
-    alt: "Virgin Voyages hammock sea day",
-    href: "https://www.instagram.com/p/DgwDznuCPGr/",
-    label: "December 9 Virgin Voyages hammock post",
-  },
-  {
-    image: "instagram/2026-12-01-beach-post.jpg",
+    image: "instagram/2026-12-07-wave-sale.jpg",
     alt: "Virgin Voyages WAVE 2027 Sale post",
     href: "https://www.instagram.com/dean__on__deck/p/DgqTUv9JBTT/",
     label: "December 7 WAVE 2027 Sale post",
+  },
+  {
+    image: "instagram/2026-12-01-beach-post.jpg",
+    alt: "Dean On Deck Virgin Voyages Hawaii post",
+    href: "https://www.instagram.com/dean__on__deck/p/Dga9jR9kT_j/",
+    label: "December 1 Hawaii post",
   },
 ];
 
@@ -38,13 +37,8 @@ export default function InstagramCta({ id, content }: SectionProps) {
   return (
     <section className="band band--black insta" data-cms-id={id}>
       <div className="wrap insta-grid reveal">
-        <div className="insta-feed" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }} aria-label="Recent Instagram posts">
-          {instagramPosts.map((post) => !post.image ? (
-            <div key={post.href} style={{ minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <iframe src="https://www.instagram.com/p/DgwDznuCPGr/embed/" title={post.label} loading="lazy" style={{ width: "100%", height: "280px", border: 0, background: "#fff" }} />
-              <a href={post.href} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textAlign: "center", fontSize: "12px", padding: "6px" }}>View post on Instagram ↗</a>
-            </div>
-          ) : (
+        <div className="insta-feed" aria-label="Recent Instagram posts">
+          {instagramPosts.map((post) => (
             <a
               className="insta-feed-post"
               href={post.href}
