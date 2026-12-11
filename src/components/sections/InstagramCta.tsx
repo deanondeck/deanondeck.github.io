@@ -1,4 +1,5 @@
 import { img } from "@/lib/media";
+import type React from "react";
 import type { SectionProps } from "@/lib/cms/types";
 
 type InstagramCtaContent = {
@@ -46,6 +47,7 @@ export default function InstagramCta({ id, content }: SectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={post.label}
+              style={{ "--insta-image": `url("${img(post.image)}?v=20261211a")` } as React.CSSProperties}
             >
               <img src={`${img(post.image)}?v=20261211a`} alt={post.alt} loading="eager" decoding="async" />
             </a>
