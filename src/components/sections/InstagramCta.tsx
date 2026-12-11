@@ -17,16 +17,16 @@ const instagramPosts = [
     label: "December 10 Southern Caribbean post",
   },
   {
+    image: "instagram/2026-12-09-hammock-post.jpg",
+    alt: "Dean relaxing in a red hammock on a cruise ship",
+    href: "https://www.instagram.com/p/DgwDznuCPGr/",
+    label: "December 9 website launch post",
+  },
+  {
     image: "instagram/2026-12-07-wave-sale.jpg",
     alt: "Virgin Voyages WAVE 2027 Sale post",
     href: "https://www.instagram.com/dean__on__deck/p/DgqTUv9JBTT/",
     label: "December 7 WAVE 2027 Sale post",
-  },
-  {
-    image: "instagram/2026-12-01-beach-post.jpg",
-    alt: "Dean On Deck Virgin Voyages Hawaii post",
-    href: "https://www.instagram.com/dean__on__deck/p/Dga9jR9kT_j/",
-    label: "December 1 Hawaii post",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function InstagramCta({ id, content }: SectionProps) {
               rel="noopener noreferrer"
               aria-label={post.label}
             >
-              <img src={`${img(post.image)}?v=20261210b`} alt={post.alt} loading="eager" decoding="async" />
+              <img src={`${img(post.image)}?v=20261211a`} alt={post.alt} loading="eager" decoding="async" />
             </a>
           ))}
         </div>
