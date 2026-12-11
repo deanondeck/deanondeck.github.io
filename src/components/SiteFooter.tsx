@@ -27,10 +27,11 @@ export default function SiteFooter({
         .foot .footer-wave::before,.foot .footer-wave::after {content:"";height:3px;background:#e8b341;flex:1;min-width:0;}
         .foot .footer-wave svg { flex-shrink:0; }
         .foot .foot-bottom,.foot .foot-bottom .disc { color:#fff; }
-        .foot .footer-credentials { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:290px;margin-top:15px;align-items:center; }
-        .foot .footer-credential { display:flex;align-items:center;justify-content:center;height:44px;min-width:0; }
-        .foot .footer-credential img { display:block;width:100%;height:100%;max-height:42px;object-fit:contain; }
-        .foot .footer-credential--pending { border:1px dashed rgba(232,182,78,.42);border-radius:4px;padding:3px;color:rgba(255,255,255,.62);font:8px/1.2 Arial,sans-serif;text-align:center; }
+        .foot .footer-credentials { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:380px;margin-top:16px;align-items:stretch; }
+        .foot .footer-credential { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;text-align:center;color:#fff;font:9px/1.25 Arial,sans-serif; }
+        .foot .footer-credential img { display:block;width:100%;height:42px;max-height:42px;object-fit:contain; }
+        .foot .footer-credential--virgin img { width:42px;height:42px;max-height:42px; }
+        .foot .footer-credential span { display:block; }
         @media(min-width:1101px) {
           .foot .foot-top {grid-template-columns:42% 29% 29%;}
           .foot .footer-brand-col {padding-right:34px;}
@@ -45,8 +46,8 @@ export default function SiteFooter({
         @media(max-width:700px) {
           .foot .footer-links-col,.foot .footer-fleet-col {border-left:0;padding-left:0;}
           .foot .footer-wave svg {max-width:80px;}
-          .foot .footer-credentials { max-width:270px;gap:5px; }
-          .foot .footer-credential { height:40px; }
+          .foot .footer-credentials { max-width:100%;gap:7px; }
+          .foot .footer-credential { font-size:8px; }
         }
       `}</style>
       <div className="wrap">
@@ -61,4 +62,79 @@ export default function SiteFooter({
               <a href={social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="1
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14v-1c0-.6.4-1 1-1z" />
+                </svg>
+              </a>
+              <a href={social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 4c.3 2 1.6 3.4 3.5 3.6V10c-1.3 0-2.5-.4-3.5-1.1V15a5 5 0 11-5-5v2.6a2.4 2.4 0 102.4 2.4V4H16z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div className="footer-links-col">
+            <h4><span>Explore</span></h4>
+            <ul>
+              {footer.exploreLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={to(link.href)}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {link.label === "FAQs" ? "Know Before You Sail" : link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer-fleet-col">
+            <h4><span>The Fleet</span></h4>
+            <ul>
+              {footer.boatList.filter(item => item !== "Atlantis Events" && item !== "Brand g Vacations").map((item) => {
+                const cruise = site.cruiseLines.find((line) => line.name === item || (item === "Atlantis Events" && line.id === "atlantis"));
+                return (
+                  <li key={item}>
+                    {cruise ? <a href={to(`/cruises/#${cruise.id}`)}>{item}</a> : item}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="footer-credentials" aria-label="Professional travel credentials">
+              <div className="footer-credential footer-credential--virgin">
+                <img src="/img/credentials/virgin-gold-tier-first-mate.png" alt="Virgin Voyages Gold Tier First Mate knot badge" loading="lazy" />
+                <span>Virgin Voyages® Gold Tier First Mate</span>
+              </div>
+              <div className="footer-credential">
+                <img src="/img/credentials/clia-member-white.webp" alt="Cruise Lines International Association (CLIA) member logo" loading="lazy" />
+                <span>CLIA Member Agency</span>
+              </div>
+              <div className="footer-credential">
+                <img src="/img/credentials/ccra-true-white.webp" alt="CCRA TRUE Accredited Travel Agency logo" loading="lazy" />
+                <span>CCRA TRUE Accredited Travel Agency</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav aria-label="Pride at Sea and Beyond" style={{padding:"20px 0",textAlign:"center"}}>
+          <h4><a href="/cruises/#pride-at-sea-and-beyond">Pride at Sea and Beyond</a></h4>
+          <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"12px 24px",marginTop:12}}>
+            {["Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA"].map((name,i)=><a key={name} href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a>)}
+          </div>
+        </nav>
+        <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 170 34" role="presentation"><path d="M2 25C34 1 58 6 83 15s51 18 85-7C139 24 114 23 87 14S39 5 2 25Z" fill="currentColor"/><path d="M14 30C43 15 63 17 85 24s46 9 70-3C127 34 105 32 83 26S41 19 14 30Z" fill="currentColor"/></svg></div>
+        <div className="foot-bottom">
+          <span>© {new Date().getFullYear()} {seo.siteName}. All rights reserved.</span>
+          <span className="disc">Dean On Deck Cruise Travel is an independently operated travel advisory business offering personalized cruise planning and booking assistance with multiple travel suppliers. Supplier names and trademarks are property of their respective owners. VIRGIN and the Virgin Signature logo are trademarks of Virgin Enterprises Limited and are used under license.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
