@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RevealObserver from "@/components/RevealObserver";
+import ScrollToTop from "@/components/ScrollToTop";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { getSectionComponent } from "@/lib/sections/registry";
@@ -115,6 +116,7 @@ export default async function Page({
       </main>
       <SiteFooter subpage={isSubpage} site={site} />
       <RevealObserver />
+      <ScrollToTop />
     </>
   );
 }
