@@ -108,13 +108,13 @@ export default function Contact({ id, content }: SectionProps) {
 
             {status === "success" && (
               <p className="form-status is-success" role="status" aria-live="polite">
-                Thanks — your message is on its way to Dean. Expect a reply soon,
+                Thanks — your message was saved, and an email alert was sent to Dean. Expect a reply soon,
                 usually the same day.
               </p>
             )}
             {status === "error" && (
               <p className="form-status is-error" role="alert" aria-live="assertive">
-                {error}
+                {error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.
               </p>
             )}
           </form>

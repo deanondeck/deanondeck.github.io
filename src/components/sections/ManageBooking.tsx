@@ -103,13 +103,13 @@ export default function ManageBooking({ id, content }: SectionProps) {
 
             {status === "success" && (
               <p className="form-status is-success" role="status" aria-live="polite">
-                Got it — your handover request is in. I&apos;ll confirm the
+                Got it — your handover request was saved, and an email alert was sent to Dean. I&apos;ll confirm the
                 transfer with Virgin and be in touch shortly.
               </p>
             )}
             {status === "error" && (
               <p className="form-status is-error" role="alert" aria-live="assertive">
-                {error}
+                {error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.
               </p>
             )}
           </form>

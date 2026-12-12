@@ -18,7 +18,7 @@ export const FORMS_ENDPOINT = `${API_BASE}/api/forms`;
 
 export type FormResult =
   | { ok: true; id: string; emailed: boolean }
-  | { ok: false; error: string };
+  | { ok: false; error: string; saved?: boolean };
 
 /* Submit one form. `formName` is required by the API (400 without it); the
    rest of the fields are the submission data, sent as loose top-level keys.
@@ -36,17 +36,23 @@ export async function submitForm(
 
     const out = await res.json().catch(() => null);
 
-    // ok:true is success even when emailed:false — the submission was saved,
-    // only the notification email failed.
     if (res.ok && out?.ok) {
-      return { ok: true, id: String(out.id), emailed: Boolean(out.emailed) };
+      const id = String(out.id);
+      if (!out.emailed) {
+        return {
+          ok: false,
+          saved: true,
+          error: "Your request was saved, but the email alert to Dean failed. Please use one of the direct contact options on this page to make sure he sees it.",
+        };
+      }
+      return { ok: true, id, emailed: true };
     }
 
     return {
       ok: false,
       error:
         (out && typeof out.error === "string" && out.error) ||
-        `Something went wrong (${res.status}). Please try again.`,
+        `Something went wrong (${res.status}). Please use one of the direct contact options on this page so Dean receives your inquiry.`,
     };
   } catch {
     return {
