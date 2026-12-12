@@ -98,7 +98,7 @@ function CoveragePanel() {
           <label htmlFor={`${prefix}-email`}>Email address<input id={`${prefix}-email`} name="email" type="email" autoComplete="email" value={data.email} onChange={e => update("email", e.target.value)} required /></label>
           <button className="sail-coverage" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Request Coverage Options"}<span aria-hidden="true">›</span></button>
         </fieldset>
-        {status === "success" && <p className="sail-result" role="status">Your request was saved and an email alert was sent to Dean. Dean will follow up with available options.</p>}
+        {status === "success" && <p className="sail-result" role="status">Your request was saved. We can’t confirm that Dean received the email alert. For a prompt reply, please <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.</p>}
         {status === "error" && <p className="sail-result is-error" role="alert">{error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a>, <a href="mailto:deanondeck1@gmail.com">email Dean</a>, or <a href="https://wa.me/16178999774" target="_blank" rel="noopener noreferrer">message on WhatsApp</a>.</p>}
       </form>
       <button className="sail-back" type="button" onClick={closeForm}>Back to overview</button>

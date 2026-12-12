@@ -166,7 +166,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
               {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? "Request a Cabin" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
             </button>
-            {status === "success" && <p className="form-status is-success" role="status">Your inquiry was saved and an email alert was sent to Dean. He will be in touch.</p>}
+            {status === "success" && <p className="form-status is-success" role="status">Your inquiry was saved. We can’t confirm that Dean received the email alert. For a prompt reply, please call or text (617) 899-9774 or email deanondeck1@gmail.com.</p>}
             {status === "error" && <p className="form-status is-error" role="alert">{error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.</p>}
           </form>
           <aside className="plan-aside reveal d2" data-cms-field="aside">
