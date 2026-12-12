@@ -108,8 +108,7 @@ export default function Contact({ id, content }: SectionProps) {
 
             {status === "success" && (
               <p className="form-status is-success" role="status" aria-live="polite">
-                Thanks — your message was saved, and an email alert was sent to Dean. Expect a reply soon,
-                usually the same day.
+                Thanks — your message was saved. We can’t confirm that Dean received the email alert. For a prompt reply, call or text (617) 899-9774 or email Dean.
               </p>
             )}
             {status === "error" && (
