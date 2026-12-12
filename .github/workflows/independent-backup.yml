@@ -1,8 +1,14 @@
 name: Independent website backup
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/independent-backup.yml'
+      - 'src/lib/forms.ts'
+      - 'src/components/sections/PlanVoyage.tsx'
+      - 'src/components/sections/Contact.tsx'
+      - 'src/components/sections/ManageBooking.tsx'
+      - 'src/components/sections/Faq.tsx'
   workflow_dispatch:
 permissions:
   contents: read
