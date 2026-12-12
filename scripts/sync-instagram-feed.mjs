@@ -9,6 +9,8 @@ if (!token) {
   process.exit(0);
 }
 
+const graphBase = "https://graph.facebook.com/v27.0";
+const targetUsername = (process.env.INSTAGRAM_USERNAME || "dean__on__deck").toLowerCase();
 const fields = [
   "id",
   "caption",
@@ -20,33 +22,60 @@ const fields = [
   "children{media_type,media_url,thumbnail_url}",
 ].join(",");
 
-const endpoint = new URL("https://graph.instagram.com/v27.0/me/media");
-endpoint.searchParams.set("fields", fields);
-endpoint.searchParams.set("limit", "12");
+async function graphGet(path, params = {}) {
+  const endpoint = new URL(`${graphBase}/${path}`);
+  for (const [key, value] of Object.entries(params)) {
+    endpoint.searchParams.set(key, value);
+  }
 
-const apiResponse = await fetch(endpoint, {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${token}`,
-  },
-  signal: AbortSignal.timeout(30000),
+  const response = await fetch(endpoint, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    signal: AbortSignal.timeout(30000),
+  });
+
+  const text = await response.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    throw new Error(`Meta Graph API returned HTTP ${response.status} with a non-JSON response.`);
+  }
+
+  if (!response.ok || body.error) {
+    const apiError = body.error || {};
+    const detail = String(apiError.message || "Request failed")
+      .replaceAll(token, "[redacted]")
+      .slice(0, 240);
+    throw new Error(`Meta Graph API returned HTTP ${response.status}: ${detail}`);
+  }
+
+  return body;
+}
+
+// Unified Login uses graph.facebook.com. Resolve the professional Instagram
+// account assigned to this business token before requesting its media.
+const assignedAccounts = await graphGet("me/assigned_instagram_accounts", {
+  fields: "id,username",
+  limit: "100",
 });
+const account = (Array.isArray(assignedAccounts.data) ? assignedAccounts.data : [])
+  .find((item) => String(item.username || "").toLowerCase() === targetUsername);
 
-const apiText = await apiResponse.text();
-let apiBody;
-try {
-  apiBody = JSON.parse(apiText);
-} catch {
-  throw new Error(`Instagram API returned HTTP ${apiResponse.status} with a non-JSON response.`);
-}
-if (!apiResponse.ok || apiBody.error) {
-  const apiError = apiBody.error || {};
-  const detail = String(apiError.message || "Request failed")
-    .replaceAll(token, "[redacted]")
-    .slice(0, 240);
-  throw new Error(`Instagram API returned HTTP ${apiResponse.status}: ${detail}`);
+if (!account?.id) {
+  const visibleAccounts = (Array.isArray(assignedAccounts.data) ? assignedAccounts.data : [])
+    .map((item) => item.username || item.id)
+    .filter(Boolean)
+    .join(", ");
+  throw new Error(`Meta token has no assigned Instagram account matching ${targetUsername}. Accounts returned: ${visibleAccounts || "none"}.`);
 }
 
+const apiBody = await graphGet(`${encodeURIComponent(account.id)}/media`, {
+  fields,
+  limit: "12",
+});
 const sourceFor = (post) => {
   if (post.media_type === "CAROUSEL_ALBUM") {
     const children = Array.isArray(post.children?.data) ? post.children.data : [];
