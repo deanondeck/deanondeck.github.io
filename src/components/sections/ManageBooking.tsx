@@ -103,8 +103,7 @@ export default function ManageBooking({ id, content }: SectionProps) {
 
             {status === "success" && (
               <p className="form-status is-success" role="status" aria-live="polite">
-                Got it — your handover request was saved, and an email alert was sent to Dean. I&apos;ll confirm the
-                transfer with Virgin and be in touch shortly.
+                Your handover request was saved. We can’t confirm that Dean received the email alert. Please call or text (617) 899-9774 or email Dean to make sure he sees the request.
               </p>
             )}
             {status === "error" && (
