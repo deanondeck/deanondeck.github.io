@@ -44,7 +44,7 @@ export async function generateMetadata({
 
   const description = meta.description ?? site.seo.description;
   const ogImage = meta.ogImage ?? site.seo.ogImage;
-  const ogImageAlt = ogImage.includes("Dean_On_Deck_Sharing_Card(1).png")
+  const ogImageAlt = ogImage.includes("dean-on-deck-sharing-card-2026-12.png")
     ? "Dean On Deck Cruise Travel sharing card with Dean’s illustrated portrait, sunset ocean, red hammock, and signature brand messaging."
     : "Dean On Deck Cruise Travel";
   const canonical = key === "index" ? "/" : `${pathForSlug(key).replace(/\/$/, "")}/`;
