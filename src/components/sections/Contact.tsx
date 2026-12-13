@@ -108,7 +108,7 @@ export default function Contact({ id, content }: SectionProps) {
 
             {status === "success" && (
               <p className="form-status is-success" role="status" aria-live="polite">
-                Thanks — your message was saved. We can’t confirm that Dean received the email alert. For a prompt reply, <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.
+                Thanks — your inquiry was submitted successfully, and an email notification was sent to Dean. For a quicker response, you can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="https://wa.me/16178999774" target="_blank" rel="noopener noreferrer">message Dean on WhatsApp</a>.
               </p>
             )}
             {status === "error" && (
