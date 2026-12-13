@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Information about Dean On Deck's private encrypted website backup tool.">
+  <title>Dean On Deck Backup Helper</title>
+  <style>
+    :root{color-scheme:light;--navy:#071833;--gold:#d8aa4e;--ink:#202a3a;--muted:#596579;--paper:#fbfaf7}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    header{background:var(--navy);color:#fff;padding:24px max(24px,calc((100vw - 900px)/2))}
+    header a{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em}
+    header span{display:block;color:#f2cc75;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}
+    main{max-width:900px;margin:0 auto;padding:52px 24px 80px}
+    h1,h2{color:var(--navy);line-height:1.25}
+    h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0}
+    h2{font-size:1.25rem;margin:2em 0 .5em}
+    p,li{max-width:75ch}
+    .eyebrow{color:#8d6720;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .notice{border-left:4px solid var(--gold);padding:14px 18px;background:#f3eee2}
+    a{color:#154c85}
+    footer{border-top:1px solid #ddd5c8;padding-top:20px;margin-top:44px;color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+  <header><a href="https://deanondeck.com/">DEAN ON DECK <span>Cruise Travel</span></a></header>
+  <main>
+    <p class="eyebrow">Private administrative tool</p>
+    <h1>Dean On Deck Backup Helper</h1>
+    <p>This private tool is used by Dean On Deck Cruise Travel's owner/admin to create encrypted backups of the website administration database and store them in a Google Drive folder selected by the owner.</p>
+    <p class="notice">The Backup Helper is not a customer service, booking, or public sign-up application. Google Drive access is limited to the files and folder selected for the backup workflow.</p>
+    <h2>Google Drive access</h2>
+    <p>The owner connects one Google Account and selects the backup destination through Google Picker. The helper uses the <code>drive.file</code> permission to upload encrypted backups and verify those uploaded files. The database dump is encrypted before it is uploaded.</p>
+    <h2>Privacy</h2>
+    <p>Read the <a href="/privacy-policy.html">Dean On Deck Backup Helper Privacy Policy</a> for details about Google data access, encrypted backup contents, storage, retention, and contact information.</p>
+    <footer>
+      <p>Dean On Deck Cruise Travel · <a href="https://deanondeck.com/">deanondeck.com</a></p>
+      <p><a href="/privacy-policy.html">Privacy Policy</a></p>
+    </footer>
+  </main>
+</body>
+</html>

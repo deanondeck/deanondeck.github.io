@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy information for the private Dean On Deck Backup Helper.">
+  <title>Privacy Policy | Dean On Deck Backup Helper</title>
+  <style>
+    :root{color-scheme:light;--navy:#071833;--gold:#d8aa4e;--ink:#202a3a;--muted:#596579;--paper:#fbfaf7}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    header{background:var(--navy);color:#fff;padding:24px max(24px,calc((100vw - 900px)/2))}
+    header a{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em}
+    header span{display:block;color:#f2cc75;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}
+    main{max-width:900px;margin:0 auto;padding:46px 24px 70px}
+    h1,h2{color:var(--navy);line-height:1.25}
+    h1{font-size:clamp(2rem,5vw,3rem);margin:.1em 0 .25em}
+    h2{font-size:1.25rem;margin:2em 0 .5em}
+    p,li{max-width:75ch}
+    .date,.note{color:var(--muted)}
+    .note{border-left:4px solid var(--gold);padding:12px 16px;background:#f3eee2}
+    a{color:#154c85}
+    footer{border-top:1px solid #ddd5c8;padding-top:20px;margin-top:44px;color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+  <header><a href="https://deanondeck.com/">DEAN ON DECK <span>Cruise Travel</span></a></header>
+  <main>
+    <p><a href="/backup-helper.html">Dean On Deck Backup Helper</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="date">Effective December 13, 2026</p>
+    <p>This policy describes how the private Dean On Deck Backup Helper handles Google user data. The helper is an internal administrative tool operated by Dean On Deck Cruise Travel for encrypted backups of its website administration database. It is not offered to clients or the public.</p>
+
+    <h2>Google data the helper accesses</h2>
+    <p>When the owner connects Google Drive, the helper requests the <code>drive.file</code> permission. The owner uses Google Picker to select the destination folder. The helper uses Google Drive only to place its backup files in that selected folder and to download those files to verify their SHA-256 checksums. It does not search or read unrelated Drive files.</p>
+    <p>The helper retains the selected folder identifier and the OAuth credentials needed to reconnect to Drive. It does not request access to Gmail, Contacts, Calendar, or the owner's full Drive.</p>
+
+    <h2>Backup contents and protection</h2>
+    <p>A database backup may contain information stored in the website administration system, such as inquiry records and administrative data. Before a backup leaves the server, the database dump is encrypted with age encryption. The helper uploads the encrypted backup and a checksum file to the selected Google Drive folder. It downloads the uploaded files only to check that their bytes match the originals. Temporary backup files are removed when the backup run finishes.</p>
+    <p>The Google OAuth token is encrypted before it is stored on the private server volume. The corresponding encryption keys and server credentials are restricted to the owner/admin. Encryption reduces exposure, but no method of storage or transmission can be guaranteed completely secure.</p>
+
+    <h2>How the information is used and shared</h2>
+    <p>Google user data is used only to connect the helper to the selected Drive folder, upload encrypted backup files, and verify those uploads. It is not sold, used for advertising, used to build marketing profiles, or used to train machine-learning models. Data is shared with Google only as needed to authorize and store files in Google Drive. Google handles that data under its own privacy terms.</p>
+    <p>The helper may record limited technical status or error details needed to operate and troubleshoot backup runs. It is not designed to record the contents of the backup or the OAuth token in its logs.</p>
+
+    <h2>Retention and your choices</h2>
+    <p>Encrypted backup files remain in the selected Google Drive folder until the owner deletes them. The helper does not automatically delete older backups. The OAuth connection and selected folder identifier remain on the server while the helper is configured. The owner can disconnect access through <a href="https://myaccount.google.com/permissions">Google Account permissions</a> and delete backup files directly in Google Drive.</p>
+
+    <h2>Changes and contact</h2>
+    <p>This policy will be updated if the helper's data practices change. Questions about this private tool or its handling of Google data can be sent to <a href="mailto:deanondeck1@gmail.com">deanondeck1@gmail.com</a>.</p>
+    <footer>
+      <p>Dean On Deck Cruise Travel · <a href="https://deanondeck.com/">deanondeck.com</a></p>
+      <p><a href="/backup-helper.html">About the Backup Helper</a></p>
+    </footer>
+  </main>
+</body>
+</html>
