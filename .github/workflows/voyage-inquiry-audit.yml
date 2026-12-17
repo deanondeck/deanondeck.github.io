@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/voyage-inquiry-audit.yml']
+  pull_request:
+    paths: ['.github/workflows/voyage-inquiry-audit.yml', 'scripts/ga4-inquiry-audit.py', 'scripts/indexnow-map.py', 'scripts/test-indexnow-map.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,3 +43,8 @@ jobs:
               print('PASS general hosted voyage inquiry')
               browser.close()
           PY
+      - name: Verify IndexNow dependency mapping
+        run: python scripts/test-indexnow-map.py
+      - name: Trace synthetic GA4 inquiry without creating a customer
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: python scripts/ga4-inquiry-audit.py

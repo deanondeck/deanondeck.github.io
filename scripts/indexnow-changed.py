@@ -26,18 +26,13 @@ def changed_paths():
 
 
 def affected_urls(paths):
-    urls = set()
-    for path in paths:
-        if path.startswith("content/pages/") and path.endswith(".json"):
-            slug = path[len("content/pages/"):-len(".json")]
-            urls.add(BASE + ("/" if slug == "index" else "/" + slug + "/"))
-        elif path == "src/components/sections/PlanVoyage.tsx":
-            urls.add(BASE + "/plan/")
-            for slug in ("atlantis-events", "brand-g-vacations", "vacaya", "tryst-cruises"):
-                urls.add(BASE + "/pride-at-sea/" + slug + "/")
-        elif path.startswith(("src/", "content/")):
-            print("Review URL mapping for changed file:", path)
-    return urls
+    # Load the previous and deployed source trees so removed sections and
+    # dependencies are covered as well as newly added ones.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("indexnow_map", "scripts/indexnow-map.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.affected_urls(paths, module.snapshot("HEAD^"), module.snapshot("HEAD"))
 
 
 def main():
