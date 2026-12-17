@@ -18,6 +18,13 @@ const hostedVoyages: Record<string, string> = {
   "Arctic Circle & Norwegian Fjords 2028-08-14": "Arctic Circle & Norwegian Fjords — Valiant Lady — August 14–25, 2028 — 11 nights"
 };
 
+const prideOptions = [
+  { name: "Atlantis Events", path: "/pride-at-sea/atlantis-events/", description: "Gay cruises and resort vacations with themed entertainment." },
+  { name: "Brand g Vacations", path: "/pride-at-sea/brand-g-vacations/", description: "LGBTQ+ river cruises, ocean voyages and land tours." },
+  { name: "VACAYA", path: "/pride-at-sea/vacaya/", description: "Adults-only cruises and resort escapes for the LGBTQ+ community and allies." },
+  { name: "Tryst Cruises", path: "/pride-at-sea/tryst-cruises/", description: "Luxury gay cruise charters with nightlife and live entertainment." },
+];
+
 type PlanContent = {
   fixedLine?: string;
   priorityAccess?: boolean;
@@ -166,7 +173,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
               {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? "Request a Cabin" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
             </button>
-            {status === "success" && <p className="form-status is-success" role="status">Your inquiry was saved. We can’t confirm that Dean received the email alert. For a prompt reply, please call or text (617) 899-9774 or email deanondeck1@gmail.com.</p>}
+            {status === "success" && <p className="form-status is-success" role="status">Your inquiry was submitted successfully. Dean will be in touch. For a prompt reply, please call or text (617) 899-9774 or email deanondeck1@gmail.com.</p>}
             {status === "error" && <p className="form-status is-error" role="alert">{error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.</p>}
           </form>
           <aside className="plan-aside reveal d2" data-cms-field="aside">
@@ -174,6 +181,17 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             <ul className="plan-notes">{c.aside.notes.map((n) => <li key={n.strong}><strong>{n.strong}</strong> {n.text}</li>)}</ul>
             <p className="plan-note">{c.aside.note}</p>
             {c.aside.lines.map((item) => <div className="line" key={item.k}><span className="k">{item.k}</span><a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.label}</a></div>)}
+            {prideOptions.some(option => option.name === c.fixedLine) && (
+              <nav aria-label="More Pride at Sea options">
+                <p className="log">Explore more Pride at Sea &amp; Beyond</p>
+                <ul className="plan-notes">
+                  {prideOptions.filter(option => option.name !== c.fixedLine).map(option => (
+                    <li key={option.path}><a className="cl-alt" href={option.path}>{option.name}</a> — {option.description}</li>
+                  ))}
+                </ul>
+                <p className="plan-note"><a className="cl-alt" href="/cruises/#pride-at-sea-and-beyond">Compare Pride cruise options</a> or <a className="cl-alt" href="/plan/">plan another cruise with Dean</a>.</p>
+              </nav>
+            )}
           </aside>
         </div>
       </div>
