@@ -37,6 +37,19 @@ export async function submitForm(
     const out = await res.json().catch(() => null);
 
     if (res.ok && out?.ok) {
+      // Never send names, email addresses, phone numbers or free text to analytics.
+      const analytics = (window as Window & {
+        gtag?: (...args: unknown[]) => void;
+      }).gtag;
+      const internalTest = typeof data.fullname === "string" && /INTERNAL (TEST|QA)/i.test(data.fullname);
+      try {
+        analytics?.("event", internalTest ? "inquiry_test" : "generate_lead", {
+          form_name: formName,
+          ...(internalTest ? { debug_mode: true } : {}),
+        });
+      } catch {
+        // Analytics must never prevent a successful submission.
+      }
       const id = String(out.id);
       if (!out.emailed) {
         return {
