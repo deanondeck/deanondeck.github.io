@@ -106,7 +106,7 @@ export default function SiteHeader({
                   </li>
                 ))}
                 <li className="all">
-                  <a href="/cruises" onClick={() => setBook(false)}>
+                  <a href="/cruises/" onClick={() => setBook(false)}>
                     Compare every line
                   </a>
                 </li>

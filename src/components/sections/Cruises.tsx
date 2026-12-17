@@ -135,6 +135,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                       </div>
                     </details>
                     <FleetOfferButton cruiseLine={l.name} lineId={l.id} />
+                    <p><a className="cl-alt" href="/pride-at-sea/brand-g-vacations/">Explore Brand g planning options →</a></p>
                   </div>
                 </div>
               ) : flagship ? (
@@ -206,7 +207,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                 <p className={flagship ? "log log--center" : royal ? "log log--center royal-eyebrow" : l.id === "silversea" ? "log silversea-eyebrow" : "log"}>{l.k}</p>
                 {l.id === "silversea" && <a className="silversea-official-logo" href="https://go.deanondeck.com/Silversea" target="_blank" rel="noopener noreferrer" aria-label="Explore Silversea with Dean"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Silversea.png" alt="Silversea official wordmark" loading="lazy" /></a>}
                 <h3 className="display h-lg">
-                  {l.id === "silversea" ? <img className="ss-opening-wordmark" src={img("silversea/wordmark.png")} alt={l.name} width={600} height={67} />
+                  {l.id === "silversea" ? l.name
                     : royal ? <img className="royal-opening-wordmark" src={img("royal-caribbean/wordmark.png")} alt="Royal Caribbean®" width={3746} height={1556} loading="lazy" />
                     : l.id === "celebrity" ? <img className="celebrity-opening-wordmark" src={img("celebrity/celebrity-x-wordmark.png")} alt="Celebrity X Cruises" width={1524} height={325} loading="lazy" />
                     : l.name}
