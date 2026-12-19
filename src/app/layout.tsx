@@ -78,6 +78,9 @@ export default function RootLayout({
       lang="en"
       className={`${notoSerif.variable} ${corinthia.variable} ${virginType.variable} ${brandType.variable} ${silverseaType.variable} antialiased`}
     >
+      <head>
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="j9eHghxKXLNJOffCR2rryg" async />
+      </head>
       <body>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-CM4FE769SL" strategy="afterInteractive" />
         <Script id="ga4-init" strategy="afterInteractive">{`
