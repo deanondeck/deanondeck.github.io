@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Cruise Travel Advisor | Dean On Deck Cruise Travel",
-    "description": "Virgin Voyages Gold Tier First Mate. Luxury, adults-only, family, gay and LGBTQ+ cruises. Personalized cruise planning at no additional fee.",
+    "title": "Independent Cruise Travel Agent | Dean On Deck",
+    "description": "Independent cruise travel agent and Virgin Voyages Gold Tier First Mate. Adults-only, LGBTQ+, luxury and family cruises. No additional planning fee.",
     "ogTitle": "Dean On Deck Cruise Travel | Your First Mate",
     "ogDescription": "Personalized cruise planning backed by firsthand sailing experience. Explore adults-only, LGBTQ+, luxury and family cruises.",
     "ogType": "website",
@@ -129,7 +129,7 @@
       "content": {
         "eyebrow": "Your First Mate",
         "heading": "Ahoy, I'm Dean.",
-        "body": "Discover extraordinary cruises with Dean On Deck Cruise Travel, an independent cruise travel agency specializing in adults-only voyages, luxury and expedition cruising, family adventures and dedicated LGBTQ+ travel experiences.\n\nServing travelers in Massachusetts, Florida and nationwide, Dean combines firsthand sailing experience with personalized recommendations, cruise planning and dedicated support—all at no additional planning fee.",
+        "body": "Looking for an independent cruise travel agent? I’m Dean, your dedicated cruise travel advisor, specializing in adults-only, LGBTQ+, family, luxury and expedition cruises.\n\nI serve travelers in Massachusetts, Florida and nationwide, offering firsthand sailing experience, personalized guidance and one-on-one support, with no additional planning fee.",
         "signature": "— Dean",
         "ctaLabel": "Get to know Dean →",
         "ctaHref": "/about/",
@@ -197,7 +197,7 @@
         "heading": "Know Before You Sail",
         "items": [
           {
-            "q": "Does it cost extra to have Dean help me?",
+            "q": "Does it cost extra to use a cruise travel agent?",
             "body": [
               {
                 "h": "Planning at no cost to you",
@@ -267,7 +267,7 @@
             ]
           },
           {
-            "q": "Which cruise lines does Dean specialize in?",
+            "q": "Which cruise lines does Dean specialize in as a travel agent?",
             "body": [
               {
                 "h": "Virgin Voyages and beyond",
@@ -276,11 +276,11 @@
             ]
           },
           {
-            "q": "Can Dean help me find an adults-only or LGBTQ+ cruise?",
+            "q": "Can a cruise travel agent help me find adults-only or gay-friendly cruises?",
             "body": [
               {
                 "h": "Find the right experience for you",
-                "text": "Virgin Voyages welcomes adults aged 18 and older. I can also help you compare LGBTQ+-friendly mainstream cruises with dedicated LGBTQ+ travel experiences through Pride at Sea and Beyond, whether you travel solo, as a couple or with friends."
+                "text": "Virgin Voyages welcomes adults aged 18 and older. I can help you compare gay-friendly cruises and dedicated LGBTQ+ travel experiences through Pride at Sea and Beyond, from Caribbean fun in the sun and social events to voyages around the world. Whether you travel solo, as a couple or with friends, we can explore options from inside cabins to suites to suit your budget."
               }
             ]
           },
