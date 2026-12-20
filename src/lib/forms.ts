@@ -41,12 +41,23 @@ export async function submitForm(
       const analytics = (window as Window & {
         gtag?: (...args: unknown[]) => void;
       }).gtag;
-      const internalTest = typeof data.fullname === "string" && /INTERNAL (TEST|QA)/i.test(data.fullname);
+      const internalTest = [data.fullname, data.name].some(value =>
+        typeof value === "string" && /\bINTERNAL\s+(TEST|QA)\b/i.test(value)
+      );
       try {
         analytics?.("event", internalTest ? "inquiry_test" : "generate_lead", {
           form_name: formName,
           ...(internalTest ? { debug_mode: true } : {}),
         });
+      } catch {
+        // Analytics must never prevent a successful submission.
+      }
+      try {
+        // Count a saved inquiry, not an attempted submit; keep QA separate.
+        const ahrefs = (window as Window & {
+          AhrefsAnalytics?: { sendEvent: (event: string) => void };
+        }).AhrefsAnalytics;
+        ahrefs?.sendEvent(internalTest ? "inquiry_test" : "generate_lead");
       } catch {
         // Analytics must never prevent a successful submission.
       }
