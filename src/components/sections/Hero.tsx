@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SeasonalGreeting from "./SeasonalGreeting";
 import { heroEmbedSrc, img } from "@/lib/media";
 import { renderInline } from "@/lib/cms/markdown";
 import type { SectionProps } from "@/lib/cms/types";
@@ -38,8 +39,9 @@ export default function Hero({ id, content, site }: SectionProps) {
 
   return (
     <section className="hero" data-cms-id={id}>
-      <div className="hero-media" aria-hidden="true">
+      <div className="hero-media">
         <img src={img(c.posterImg)} alt="" data-cms-field="posterImg" />
+        <SeasonalGreeting />
       </div>
       {playVideo && (
         <div className={`hero-video${videoReady ? " ready" : ""}`} aria-hidden="true">

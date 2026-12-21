@@ -1,0 +1,51 @@
+/* Confined to the existing hero photo; no new layout space or reflow. */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  pointer-events: none;
+}
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+@supports (width: 1cqh) {
+  .frame {
+    width: min(100cqw, 177.7778cqh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+.visible { opacity: 1; }
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: rgba(8,17,34,.88);
+  color: white;
+  font: 28px/1 Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.close:disabled { visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .frame { transition: none; }
+}
