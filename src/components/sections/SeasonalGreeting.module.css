@@ -49,3 +49,25 @@
 @media (prefers-reduced-motion: reduce) {
   .frame { transition: none; }
 }
+
+
+.sound, .replay {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 20px;
+  color: white;
+  background: rgba(8,17,34,.88);
+  font: 600 13px/1.2 Arial,sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sound { top: 8px; left: 8px; }
+.sound:disabled { visibility: hidden; pointer-events: none; }
+.replay { bottom: 12px; right: 12px; }
+.sound:focus-visible, .replay:focus-visible, .close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

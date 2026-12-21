@@ -14,14 +14,15 @@ export function selectHoliday(now: number): HolidayCampaign | null {
   if (now < CHRISTMAS_START || now >= SEASON_END) return null;
   if (now < NEW_YEAR_START) return {
     id: "christmas-2026",
-    source: "/video/holiday/christmas-2026.mp4",
+    source: "/video/holiday/christmas-2026-sound.mp4",
     label: "Merry Christmas from Dean On Deck Cruise Travel",
     expires: NEW_YEAR_START,
   };
   return {
     id: "new-year-2027",
-    source: "/video/holiday/new-year-2027.mp4",
+    source: "/video/holiday/new-year-2027-sound.mp4",
     label: "Happy New Year from Dean On Deck Cruise Travel",
     expires: SEASON_END,
   };
 }
+
