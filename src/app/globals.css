@@ -4016,3 +4016,48 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
     width: 18px;
   }
 }
+
+/* Homepage-only portrait layout: all existing CMS copy and seasonal media stay intact. */
+.hero-content.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  column-gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  text-align: left;
+  padding-block: 7rem 1.4rem;
+}
+.hero-split .hero-copy { min-width: 0; }
+.hero-split h1 { max-width: 14ch; margin-inline: 0; font-size: clamp(2.6rem, 4.3vw, 3.6rem); }
+.hero-split .log { justify-content: flex-start; margin-bottom: 1rem; }
+.hero-split .hero-script, .hero-split .hero-sub { margin-inline: 0; }
+.hero-split .hero-sub { margin-bottom: 1.2rem; }
+.hero-split .hero-actions, .hero-split .hero-meta { justify-content: flex-start; }
+.hero-portrait {
+  position: relative;
+  margin: 3.4rem auto 0;
+  width: min(100%, clamp(260px, 20vw, 300px));
+  aspect-ratio: 300 / 333;
+  border: 2px solid #b99758;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.hero-portrait img {
+  position: absolute;
+  width: 137.8%;
+  max-width: none;
+  height: auto;
+  right: 0;
+  bottom: 0;
+  display: block;
+}
+@media (max-width: 1199px) {
+  .hero-content.hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 7.5rem 1.7rem;
+    row-gap: 1.75rem;
+  }
+  .hero-split h1 { max-width: 16ch; font-size: clamp(2.3rem, 8vw, 3.3rem); }
+  .hero-portrait { margin: 0 auto; width: min(100%, 258px); aspect-ratio: 258 / 242; }
+  .hero-portrait img { bottom: auto; top: -29.3%; }
+}
