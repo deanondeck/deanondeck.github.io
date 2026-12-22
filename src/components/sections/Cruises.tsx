@@ -69,10 +69,11 @@ export default function Cruises({ id, content, site }: SectionProps) {
             {atlantis && (
       <section className="band band--shell2" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px", background: "#faf6ed", color: "#14283e", paddingBlock: "clamp(1.5rem, 3.8vw, 3rem)"}}>
         <div className="wrap" style={{textAlign: "center"}}>
-          <h2 style={{margin: "0 auto", maxWidth: 1100, lineHeight: 0}}>
-            <img src="/images/pride/pride-at-sea-and-beyond-wordmark.webp" alt="Pride at Sea and Beyond" width={1200} height={460} loading="lazy" style={{display: "block", width: "100%", height: "auto", maskImage: "linear-gradient(to right, transparent, black 2%, black 98%, transparent), linear-gradient(to bottom, transparent, black 3%, black 97%, transparent)", maskComposite: "intersect"}} />
+          <style>{`#pride-at-sea-and-beyond .pride-divider-heading{margin:0 auto;max-width:825px;line-height:0;overflow:hidden;aspect-ratio:900/390}#pride-at-sea-and-beyond .pride-divider-caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:600px){#pride-at-sea-and-beyond .pride-divider-heading{aspect-ratio:900/335}#pride-at-sea-and-beyond .pride-divider-caption{position:static;width:auto;height:auto;padding:0;margin:.45rem auto 0;overflow:visible;clip-path:none;white-space:normal;font-size:1rem;line-height:1.35}}`}</style>
+          <h2 className="pride-divider-heading">
+            <img src="/images/pride/pride-at-sea-and-beyond-approved.webp" alt="Pride at Sea and Beyond" width={900} height={390} loading="lazy" style={{display: "block", width: "100%", height: "auto", maskImage: "linear-gradient(to right, transparent, black 1.5%, black 98.5%, transparent), linear-gradient(to bottom, transparent, black 2%, black 98%, transparent)", maskComposite: "intersect"}} />
           </h2>
-          <p className="display" style={{fontSize: "clamp(1.15rem, 2.25vw, 2.15rem)", color: "#14283e", margin: "0.3rem auto 0", lineHeight: 1.35}}>Extraordinary journeys. Authentic connections.</p>
+          <p className="display pride-divider-caption">Extraordinary journeys. Authentic connections.</p>
         </div>
       </section>
 
