@@ -21,7 +21,7 @@ export default function StructuredData() {
         logo: new URL(img(site.brand.logo), base).href,
         image: new URL(site.seo.ogImage, base).href,
         founder: { "@id": person },
-        sameAs: [site.social.instagram, site.social.facebook, site.social.tiktok, site.social.googleReviews].filter(Boolean),
+        sameAs: [site.social.instagram, site.social.facebook, site.social.tiktok, site.social.googleReviews, "https://www.bing.com/maps/search?ss=id.ypid%3AYN24A61275CF56E99B"].filter(Boolean),
         telephone: "+1-617-899-9774",
         email: "deanondeck1@gmail.com",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "State", name: "Massachusetts" }, { "@type": "State", name: "Florida" }],
