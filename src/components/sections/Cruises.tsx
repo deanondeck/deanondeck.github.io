@@ -67,13 +67,12 @@ export default function Cruises({ id, content, site }: SectionProps) {
         return (
           <div key={l.id}>
             {atlantis && (
-      <section className="band band--shell2" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px", background: "#faf6ed", color: "#14283e"}}>
-        <div className="wrap">
-          <div className="sec-head">
-            <h2 className="display h-lg">Pride at Sea and Beyond</h2>
-            <div aria-hidden="true" style={{height: 4, width: 100, margin: "16px auto", borderRadius: 8, background: "linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982)"}} />
-            <p className="lede">Extraordinary journeys. Authentic connections.</p>
-          </div>
+      <section className="band band--shell2" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px", background: "#faf6ed", color: "#14283e", paddingBlock: "clamp(1.5rem, 3.8vw, 3rem)"}}>
+        <div className="wrap" style={{textAlign: "center"}}>
+          <h2 style={{margin: "0 auto", maxWidth: 1100, lineHeight: 0}}>
+            <img src="/images/pride/pride-at-sea-and-beyond-wordmark.webp" alt="Pride at Sea and Beyond" width={1200} height={460} loading="lazy" style={{display: "block", width: "100%", height: "auto", maskImage: "linear-gradient(to right, transparent, black 2%, black 98%, transparent), linear-gradient(to bottom, transparent, black 3%, black 97%, transparent)", maskComposite: "intersect"}} />
+          </h2>
+          <p className="display" style={{fontSize: "clamp(1.15rem, 2.25vw, 2.15rem)", color: "#14283e", margin: "0.3rem auto 0", lineHeight: 1.35}}>Extraordinary journeys. Authentic connections.</p>
         </div>
       </section>
 
