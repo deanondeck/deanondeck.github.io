@@ -69,11 +69,12 @@ export default function Cruises({ id, content, site }: SectionProps) {
             {atlantis && (
       <section className="band band--shell2" id="pride-at-sea-and-beyond" style={{scrollMarginTop: "100px", background: "#faf6ed", color: "#14283e", paddingBlock: "clamp(1.5rem, 3.8vw, 3rem)"}}>
         <div className="wrap" style={{textAlign: "center"}}>
-          <style>{`#pride-at-sea-and-beyond .pride-divider-heading{margin:0 auto;max-width:825px;line-height:0;overflow:hidden;aspect-ratio:900/390}#pride-at-sea-and-beyond .pride-divider-caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:600px){#pride-at-sea-and-beyond .pride-divider-heading{aspect-ratio:900/335}#pride-at-sea-and-beyond .pride-divider-caption{position:static;width:auto;height:auto;padding:0;margin:.45rem auto 0;overflow:visible;clip-path:none;white-space:normal;font-size:1rem;line-height:1.35}}`}</style>
-          <h2 className="pride-divider-heading">
-            <img src="/images/pride/pride-at-sea-and-beyond-direct.webp" alt="Pride at Sea and Beyond" width={900} height={390} loading="lazy" style={{display: "block", width: "100%", height: "auto", maskImage: "linear-gradient(to right, transparent, black 1.5%, black 98.5%, transparent), linear-gradient(to bottom, transparent, black 2%, black 98%, transparent)", maskComposite: "intersect"}} />
-          </h2>
-          <p className="display pride-divider-caption">Extraordinary journeys. Authentic connections.</p>
+          <style>{`#pride-at-sea-and-beyond .pride-divider{width:100%;max-width:825px;margin:0 auto;container-type:inline-size}#pride-at-sea-and-beyond .pride-divider-heading{margin:0;line-height:1;font-weight:400;letter-spacing:normal}#pride-at-sea-and-beyond .pride-divider-title{display:block;font-family:var(--font-silversea),Georgia,serif;font-weight:500;font-size:clamp(2rem,17cqw,8.75rem);line-height:.92;letter-spacing:-.035em;color:#091b3a;white-space:nowrap}#pride-at-sea-and-beyond .pride-divider-script{display:block;font-family:var(--font-corinthia),cursive;font-weight:400;font-size:clamp(1.8rem,15.1cqw,7.8rem);line-height:.88;color:#ad7e26;white-space:nowrap}#pride-at-sea-and-beyond .pride-divider-wave{display:block;width:100%;height:auto;margin:-.65cqw auto 0;clip-path:polygon(0 85%,6% 43%,13% 17%,20% 6%,27% 6%,34% 14%,41% 28%,48% 43%,55% 50%,62% 48%,68% 37%,74% 21%,81% 9%,87% 7%,93% 17%,100% 40%,100% 100%,0 100%)}#pride-at-sea-and-beyond .pride-divider-caption{margin:.65cqw auto 0;font-family:var(--font-silversea),Georgia,serif;font-weight:600;font-size:clamp(1rem,3.6cqw,1.85rem);line-height:1.25;letter-spacing:normal;color:#14283e}`}</style>
+          <div className="pride-divider">
+            <h2 className="pride-divider-heading"><span className="pride-divider-title">Pride at Sea</span>{" "}<span className="pride-divider-script">and Beyond</span></h2>
+            <img className="pride-divider-wave" src="/images/pride/pride-rainbow-wave.webp" alt="" width={900} height={100} loading="lazy" />
+            <p className="pride-divider-caption">Extraordinary journeys. Authentic connections.</p>
+          </div>
         </div>
       </section>
 
