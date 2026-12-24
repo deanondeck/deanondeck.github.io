@@ -119,3 +119,9 @@ Test Google Search, Google AI Overviews/Gemini, ChatGPT, Perplexity and Bing/Cop
 | 2026-11-26 | Insurance Phase 5 | Alex and Gemini agree provider integration is post-launch; interim advisory and verified inquiry CTA before launch | Alex / Gemini |
 
 Keep personal client information, credentials and private analytics exports out of this public repository. Record sensitive baseline details in a private Drive copy if needed.
+
+## December 23, 2026 — Ahrefs technical follow-up
+
+- Ahrefs listed 12 changed canonical pages awaiting submission and flagged the public website privacy page (83-character description; outside the CMS sitemap and social metadata generation). The public privacy URL remains unchanged; the approved policy body and design are untouched.
+- Fix: add a self-canonical, descriptive snippet, Open Graph and X card using the existing approved sharing image; list the public page in sitemap and IndexNow mapping. Private backup and preview pages remain outside the sitemap.
+- Add a static export SEO validation step so missing metadata or linked indexable standalone HTML cannot silently pass a site build. Production deployment, IndexNow acceptance and Ahrefs recrawl must be checked separately; a 100% health score alone is not sign-off.

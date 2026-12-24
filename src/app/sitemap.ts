@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const site = loadSite();
   const base = site.seo.url.replace(/\/$/, "");
 
-  return loadPages().map((page) => {
+  const pages: MetadataRoute.Sitemap = loadPages().map((page) => {
     const tuning: Tuning = PRIORITY[page.slug] ?? {
       priority: 0.5,
       changeFrequency: "monthly",
@@ -34,4 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: tuning.priority,
     };
   });
+
+  // Public standalone page linked from every site footer; preserve its URL.
+  return [...pages, { url: `${base}/website-privacy.html`, changeFrequency: "yearly", priority: 0.3 }];
 }

@@ -84,6 +84,10 @@ def affected_urls(paths, before, after):
             if hits:
                 urls.add(url)
                 mapped.update(hits)
+    # Public standalone HTML is not generated from CMS page JSON.
+    if "public/website-privacy.html" in changed:
+        urls.add("https://deanondeck.com/website-privacy.html")
+        mapped.add("public/website-privacy.html")
     for path in sorted(changed - mapped):
         if path.startswith(("src/", "content/")) and path.endswith((".ts", ".tsx", ".json")):
             print("Review URL mapping for changed file:", path)

@@ -30,6 +30,10 @@ class MappingTests(unittest.TestCase):
         self.assertIn("https://deanondeck.com/plan/", mapping.affected_urls(
             ["src/components/Helper.tsx"], self.files, after))
 
+    def test_public_privacy_page(self):
+        self.assertEqual(mapping.affected_urls(["public/website-privacy.html"], self.files, self.files),
+                         {"https://deanondeck.com/website-privacy.html"})
+
     def test_unrelated_files_do_not_submit(self):
         self.assertEqual(mapping.affected_urls(["scripts/test.py"], self.files, self.files), set())
 

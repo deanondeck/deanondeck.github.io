@@ -85,6 +85,11 @@ jobs:
             fi
             sleep 20
           done
+      - name: Validate sitemap and sharing metadata
+        if: steps.detect_changes.outputs.changed == 'true'
+        run: |
+          python3 scripts/validate-seo-export.py
+          python3 scripts/test-indexnow-map.py
       - uses: actions/configure-pages@v5
         if: steps.detect_changes.outputs.changed == 'true'
       - uses: actions/upload-pages-artifact@v3
