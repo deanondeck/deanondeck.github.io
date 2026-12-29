@@ -89,7 +89,8 @@ export default function SiteFooter({
           <div className="footer-links-col">
             <h4><span>Explore</span></h4>
             <ul>
-              {footer.exploreLinks.map((link) => (
+              <li><a href="/guides/gay-cruise-comparison/">Cruise guides</a></li>
+            {footer.exploreLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={to(link.href)}
