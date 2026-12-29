@@ -14,7 +14,7 @@
       "content": {
         "eyebrow": "Pride at Sea and Beyond",
         "heading": "Brand g Vacations",
-        "lede": "Discover luxury gay river cruises, intimate ocean voyages and curated worldwide land tours with Brand g Vacations. Dean helps you compare itineraries and booking options.",
+        "lede": "Brand g is a good fit for travelers who love intimate, upscale gay river cruises, small ocean ships and curated land tours, with time to connect and explore destinations.",
         "image": "port-sail",
         "cabins": [
           {
@@ -75,6 +75,10 @@
         "aside": {
           "log": "Good to know",
           "notes": [
+            {
+              "strong": "Explore upcoming voyages.",
+              "text": "Published 2027 itinerary examples: Rhine, June 8–15; Prague and Danube, August 6–15; Greek Isles, September 12–23. Ask Dean to confirm current availability, inclusions and total price."
+            },
             {
               "strong": "Personal planning.",
               "text": "Dean will help you explore available options and confirm booking eligibility."

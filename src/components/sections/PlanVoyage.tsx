@@ -123,9 +123,9 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             </div>
             <div className="row">
               <div className="field">
-                <label htmlFor="p-phone">Phone — WhatsApp preferred</label>
-                <input id="p-phone" name="phone" type="tel" autoComplete="tel" aria-describedby="p-phone-help" required />
-                <small id="p-phone-help">Please include your country code.</small>
+                <label htmlFor="p-phone">Phone (optional)</label>
+                <input id="p-phone" name="phone" type="tel" autoComplete="tel" aria-describedby="p-phone-help" />
+                <small id="p-phone-help">If you prefer a call or WhatsApp, please include your number and country code.</small>
               </div>
               <div className="field">
                 <label htmlFor="p-line">Cruise line</label>
@@ -135,6 +135,11 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
                 </select>
               </div>
             </div>
+            <div className="row">
+              <div className="field"><label htmlFor="p-travelers">Travelers (optional)</label><input id="p-travelers" name="travelers" type="number" min="1" /></div>
+              <div className="field"><label htmlFor="p-budget">Total trip budget (optional)</label><input id="p-budget" name="budget" placeholder="e.g. $4,000 USD" /></div>
+            </div>
+            <div className="field"><label htmlFor="p-contact">Preferred contact (optional)</label><select id="p-contact" name="contactPreference" defaultValue=""><option value="">No preference</option><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
             {line === "Virgin Voyages" && (
               <div className="field">
                 <label htmlFor="p-experience">How would you like to sail?</label>
@@ -167,11 +172,12 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             <div className="field">
               <label htmlFor="p-extras">What would you like help with? (optional)</label>
               <textarea id="p-extras" name="extras" value={extras} onChange={(e) => setExtras(e.target.value)} placeholder="Cabin preferences, group size, a special occasion, or an existing booking question" />
-              <small>For your privacy, please do not include sensitive personal or payment information.</small>
+              <small>For your privacy, please do not include sensitive personal or payment information. <a href="/website-privacy.html">Privacy policy</a>.</small>
             </div>
             {c.fixedLine && <p className="plan-note">Tell me a little about the cruise you're looking for, and I'll personally help you explore your options. This inquiry does not reserve a cabin.</p>}
+            <p className="plan-note">Dean personally replies, usually the same business day.</p>
             <button type="submit" className="btn btn-scarlet" disabled={status === "submitting"}>
-              {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? "Request a Cabin" : "Send Dean my cruise ideas"} <span className="arrow">→</span>
+              {status === "submitting" ? "Sending…" : c.priorityAccess ? "Join Dean’s Tryst Priority Access List" : c.fixedLine ? `Ask Dean About ${c.fixedLine}` : "Send Dean my cruise ideas"} <span className="arrow">→</span>
             </button>
             {status === "success" && <p className="form-status is-success" role="status">Your inquiry was submitted successfully. Dean will be in touch. For a prompt reply, please call or text (617) 899-9774 or email deanondeck1@gmail.com.</p>}
             {status === "error" && <p className="form-status is-error" role="alert">{error} You can also <a href="tel:+16178999774">call or text (617) 899-9774</a> or <a href="mailto:deanondeck1@gmail.com">email Dean</a>.</p>}
@@ -183,7 +189,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
             {c.aside.lines.map((item) => <div className="line" key={item.k}><span className="k">{item.k}</span><a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.label}</a></div>)}
             {prideOptions.some(option => option.name === c.fixedLine) && (
               <nav aria-label="More Pride at Sea options">
-                <p className="log">Explore more Pride at Sea &amp; Beyond</p>
+                <p className="log">Explore more Pride at Sea &amp; Beyond</p><p><a className="cl-alt" href="https://www.facebook.com/groups/1150517030925451/" target="_blank" rel="noopener noreferrer">Join Pride at Sea &amp; Beyond on Facebook ↗</a></p>
                 <ul className="plan-notes">
                   {prideOptions.filter(option => option.name !== c.fixedLine).map(option => (
                     <li key={option.path}><a className="cl-alt" href={option.path}>{option.name}</a> — {option.description}</li>
