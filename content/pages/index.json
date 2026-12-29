@@ -62,6 +62,13 @@
             "d": "Adults-only escapes, vibrant dining and days your way."
           },
           {
+            "k": "River · Ocean · Expedition",
+            "t": "Viking®",
+            "d": "Destination-focused river, ocean and expedition voyages. Ask Dean about booking.",
+            "href": "mailto:dean@deanondeck.com?subject=Viking%20cruise%20inquiry",
+            "img": "viking/sigrun-rhine.jpg"
+          },
+          {
             "k": "Ultra-luxury",
             "t": "Silversea",
             "d": "Intimate luxury voyages and extraordinary destinations."
@@ -91,7 +98,7 @@
             "img": "port-tropical"
           }
         ],
-        "coming": "**Prefer to book yourself?** Use my Virgin Voyages link. For other lines, contact me first so your booking can be connected to my agency.",
+        "coming": "**Prefer to book yourself?** Use my Virgin Voyages link. For other lines, contact me first so your booking can be connected to my agency. Viking photo: [© Raimond Spekking / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:River_cruise_ship_Viking_Sigrun_-_ENI_07002109_-_on_the_Rhine_in_Cologne-9796.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); displayed cropped to fit.",
         "ctaLabel": "Compare cruise lines & booking options",
         "ctaHref": "/cruises/"
       }
