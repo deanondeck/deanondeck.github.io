@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "Atlantis vs VACAYA vs Brand g vs Tryst: Which Gay Cruise Fits You? | Dean On Deck",
+    "description": "Four LGBTQ+ cruise styles, four different kinds of vacation. As your cruise advisor, I’ll help match the ship, crowd, itinerary and budget to your travel style.",
+    "ogTitle": "Atlantis vs VACAYA vs Brand g vs Tryst: Which Gay Cruise Fits You?",
+    "ogDescription": "Four LGBTQ+ cruise styles, four different kinds of vacation. As your cruise advisor, I’ll help match the ship, crowd, itinerary and budget to your travel style.",
+    "ogType": "website",
+    "inNav": false
+  },
+  "sections": [
+    {
+      "id": "cruiseGuide",
+      "type": "cruiseGuide",
+      "content": {
+        "heading": "Atlantis vs VACAYA vs Brand g vs Tryst: Which Gay Cruise Fits You?",
+        "intro": "Four LGBTQ+ cruise styles, four different kinds of vacation. As your cruise advisor, I’ll help match the ship, crowd, itinerary and budget to your travel style.",
+        "image": "deck/scarlet-night",
+        "alt": "Dean under the Scarlet Night neon sign aboard Virgin Voyages",
+        "caption": "Dean’s own cruise photograph, for travel inspiration; not a photograph of these four suppliers.",
+        "blocks": [
+          {
+            "heading": "Atlantis Events",
+            "body": "A full-ship gay charter with large-scale parties, shows and social time. Good for travelers who want lively nightlife and a big community. Ask Dean to confirm advisor-booking eligibility.",
+            "href": "/pride-at-sea/atlantis-events/"
+          },
+          {
+            "heading": "VACAYA",
+            "body": "LGBTQ+ community across large and small ships, resort escapes and more intimate journeys. Good for travelers seeking a welcoming mix of social activities and destination exploration.",
+            "href": "/pride-at-sea/vacaya/"
+          },
+          {
+            "heading": "Brand g Vacations",
+            "body": "Luxury gay river cruising, small ocean ships and worldwide land tours. Good for destination-minded travelers who prefer a more intimate experience.",
+            "href": "/pride-at-sea/brand-g-vacations/"
+          },
+          {
+            "heading": "Tryst Cruises",
+            "body": "Full-ship charters inspired by LGBTQ+ hospitality and nightlife, with announced itineraries. Check booking-open status and cabin availability before planning.",
+            "href": "/pride-at-sea/tryst-cruises/"
+          }
+        ],
+        "faq": [
+          {
+            "question": "Are all four cruises alike?",
+            "answer": "No. Compare the atmosphere, ship size, itinerary, entertainment and inclusions rather than choosing solely on price."
+          },
+          {
+            "question": "Can Dean compare total costs?",
+            "answer": "Yes. Ask Dean to confirm available fares, taxes, mandatory charges, gratuities and inclusions before you reserve."
+          }
+        ]
+      }
+    }
+  ]
+}

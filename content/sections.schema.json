@@ -1984,5 +1984,78 @@
       "ctaHref": "/plan/?interest=travel-with-dean",
       "voyages": []
     }
+  },
+  "cruiseGuide": {
+    "label": "Cruise guide",
+    "group": "subpage",
+    "fields": [
+      {
+        "key": "heading",
+        "kind": "text",
+        "label": "Heading"
+      },
+      {
+        "key": "intro",
+        "kind": "text",
+        "label": "Introduction",
+        "multiline": true
+      },
+      {
+        "key": "image",
+        "kind": "image",
+        "label": "Photo"
+      },
+      {
+        "key": "alt",
+        "kind": "text",
+        "label": "Photo alt text"
+      },
+      {
+        "key": "caption",
+        "kind": "text",
+        "label": "Photo caption"
+      },
+      {
+        "key": "blocks",
+        "kind": "list",
+        "label": "Guide sections",
+        "itemFields": [
+          {
+            "key": "heading",
+            "kind": "text",
+            "label": "Heading"
+          },
+          {
+            "key": "body",
+            "kind": "text",
+            "label": "Copy",
+            "multiline": true
+          },
+          {
+            "key": "href",
+            "kind": "text",
+            "label": "Link"
+          }
+        ]
+      },
+      {
+        "key": "faq",
+        "kind": "list",
+        "label": "FAQs",
+        "itemFields": [
+          {
+            "key": "question",
+            "kind": "text",
+            "label": "Question"
+          },
+          {
+            "key": "answer",
+            "kind": "text",
+            "label": "Answer",
+            "multiline": true
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "What Is a Virgin Voyages Gold Tier First Mate? | Dean On Deck",
+    "description": "I’m Dean Satterfield, an independent cruise travel advisor and Virgin Voyages First Mate who completed the Gold Seacademy level. Here is what that means for your planning.",
+    "ogTitle": "What Is a Virgin Voyages Gold Tier First Mate?",
+    "ogDescription": "I’m Dean Satterfield, an independent cruise travel advisor and Virgin Voyages First Mate who completed the Gold Seacademy level. Here is what that means for your planning.",
+    "ogType": "website",
+    "inNav": false
+  },
+  "sections": [
+    {
+      "id": "cruiseGuide",
+      "type": "cruiseGuide",
+      "content": {
+        "heading": "What Is a Virgin Voyages Gold Tier First Mate?",
+        "intro": "I’m Dean Satterfield, an independent cruise travel advisor and Virgin Voyages First Mate who completed the Gold Seacademy level. Here is what that means for your planning.",
+        "image": "deck/life-is-great",
+        "alt": "Dean smiling beside a Virgin Voyages ship at the pier",
+        "caption": "Dean on a personal cruise trip.",
+        "blocks": [
+          {
+            "heading": "Gold Seacademy level",
+            "body": "Virgin’s advisor education program provides learning about its ships and voyage experience. I’ve completed the Gold level and can help you compare options. The credential is training, not a guarantee of a discount or cabin availability.",
+            "href": "/about/"
+          },
+          {
+            "heading": "Book with your First Mate attached",
+            "body": "Use my advisor-linked Virgin Voyages booking link or ask me about routes, cabins, inclusions and current offers before you book.",
+            "href": "https://go.deanondeck.com/Book-with-Dean"
+          },
+          {
+            "heading": "Personal guidance",
+            "body": "Ask me about adults-only cruises, travel preferences, pre-cruise planning and support for an existing reservation. Transfer eligibility depends on the supplier’s rules.",
+            "href": "/plan/?line=Virgin%20Voyages"
+          }
+        ],
+        "faq": [
+          {
+            "question": "Does Gold mean I automatically get extra perks?",
+            "answer": "No. Eligible offers and benefits depend on the specific sailing and supplier terms."
+          },
+          {
+            "question": "Can I book online and still work with Dean?",
+            "answer": "Yes. Use the advisor-linked Virgin booking URL so your reservation can be associated with Dean’s agency."
+          }
+        ]
+      }
+    }
+  ]
+}
