@@ -237,7 +237,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
 
                     </>
                   ) : (
-                    <a className="btn btn-ink" href={`/plan/?line=${encodeURIComponent(l.name)}`}>
+                    <a className="btn btn-ink" href={l.id === "viking" ? "https://go.deanondeck.com/Viking" : `/plan/?line=${encodeURIComponent(l.name)}`}>
                       {l.bookLabel} <span className="arrow">→</span>
                     </a>
                   )}
@@ -245,7 +245,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                 {!flagship && <FleetOfferButton cruiseLine={l.name} lineId={l.id} />}
                 {l.browse && l.id !== "silversea" && <p><a className="cl-alt" href={l.browse} target="_blank" rel="noopener noreferrer">Browse {l.name} itineraries ↗</a></p>}
                 
-                {l.id === "viking" && <p className="booking-note">Browse Viking’s official site for research, then contact Dean before making a reservation to confirm advisor-assisted booking options. No direct agency booking link is available.</p>}
+                {l.id === "viking" && <p className="booking-note">Viking agency registration is pending approval. Browse Viking’s official site for research, then ask Dean about your preferred voyage. Inquiries are welcome; no booking, fare, or agency attribution is confirmed until approval.</p>}
                 {royal && <p className="booking-note royal-booking-note">Tell Dean what you’re looking for; he’ll handle the planning and send your official booking link. Already booked? Ask if your reservation can transfer so he can keep supporting you. You provide payment and booking details directly to Royal Caribbean; Dean On Deck never collects them.</p>}
                   </>
                 )}
