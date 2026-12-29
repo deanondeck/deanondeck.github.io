@@ -30,6 +30,7 @@ import Contact from "@/components/sections/Contact";
 import AboutMe from "@/components/sections/AboutMe";
 import Cruises from "@/components/sections/Cruises";
 import PlanVoyage from "@/components/sections/PlanVoyage";
+import CruiseGuide from "@/components/sections/CruiseGuide";
 import ManageBooking from "@/components/sections/ManageBooking";
 
 export const SECTION_REGISTRY: Record<
@@ -57,6 +58,7 @@ export const SECTION_REGISTRY: Record<
   cruises: Cruises,
   planVoyage: PlanVoyage,
   manageBooking: ManageBooking,
+  cruiseGuide: CruiseGuide,
 };
 
 export function getSectionComponent(
