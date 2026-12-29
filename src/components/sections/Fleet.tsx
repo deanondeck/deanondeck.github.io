@@ -33,7 +33,7 @@ export default function Fleet({ id, content, site }: SectionProps) {
                 {photo && <img src={img(photo)} alt="" loading="lazy" />}
                 <span className="cruise-panel-copy">
                   <span className="cruise-panel-k">Explore · {item.k}</span>
-                  <span className="cruise-panel-title">{item.t}</span>
+                  <span className="cruise-panel-title">{item.t === "Viking®" ? <>Viking<sup style={{ fontSize: "0.52em", verticalAlign: "super", lineHeight: 0 }}>®</sup></> : item.t}</span>
                   <span className="cruise-panel-desc">{item.d}</span>
                   <span className="cruise-panel-arrow" aria-hidden="true">Explore →</span>
                 </span>
