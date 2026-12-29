@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Virgin Voyages vs Celebrity Cruises for LGBTQ+ Travelers | Dean On Deck",
+    "description": "Choosing between two mainstream cruise lines? Consider who’s traveling, the ship’s atmosphere and what is included rather than assuming either voyage is an exclusively LGBTQ+ charter.",
+    "ogTitle": "Virgin Voyages vs Celebrity Cruises for LGBTQ+ Travelers",
+    "ogDescription": "Choosing between two mainstream cruise lines? Consider who’s traveling, the ship’s atmosphere and what is included rather than assuming either voyage is an exclusively LGBTQ+ charter.",
+    "ogType": "website",
+    "inNav": false
+  },
+  "sections": [
+    {
+      "id": "cruiseGuide",
+      "type": "cruiseGuide",
+      "content": {
+        "heading": "Virgin Voyages vs Celebrity Cruises for LGBTQ+ Travelers",
+        "intro": "Choosing between two mainstream cruise lines? Consider who’s traveling, the ship’s atmosphere and what is included rather than assuming either voyage is an exclusively LGBTQ+ charter.",
+        "image": "deck/life-is-great",
+        "alt": "Dean waving from the pier beside a Virgin Voyages ship",
+        "caption": "Dean on one of his own cruise adventures.",
+        "blocks": [
+          {
+            "heading": "Virgin Voyages",
+            "body": "An adults-only cruise line with dining, contemporary entertainment and a social atmosphere. A good match for grown-up travelers who want a relaxed, inclusive setting.",
+            "href": "/cruises/#virgin"
+          },
+          {
+            "heading": "Celebrity Cruises",
+            "body": "Modern premium cruising with a wider range of ages, destinations and ship styles. Consider Celebrity when your traveling companions include family or prefer a more traditional premium cruise style.",
+            "href": "/cruises/#celebrity"
+          },
+          {
+            "heading": "Want a dedicated LGBTQ+ charter?",
+            "body": "Compare Atlantis, VACAYA, Brand g and Tryst rather than expecting a mainstream sailing to be a charter.",
+            "href": "/guides/gay-cruise-comparison/"
+          }
+        ],
+        "faq": [
+          {
+            "question": "Is Virgin Voyages adults only?",
+            "answer": "Yes, Virgin Voyages is for travelers aged 18 and older."
+          },
+          {
+            "question": "Are these exclusively gay cruises?",
+            "answer": "No. Mainstream sailings are open to eligible travelers generally. Dedicated charter experiences are a separate option."
+          }
+        ]
+      }
+    }
+  ]
+}
