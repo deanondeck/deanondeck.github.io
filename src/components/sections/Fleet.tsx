@@ -31,9 +31,12 @@ export default function Fleet({ id, content, site }: SectionProps) {
             return (
               <a className="cruise-panel" href={item.href ?? `/cruises/#${line?.id ?? "top-cruises"}`} key={item.t}>
                 {photo && <img src={img(photo)} alt="" loading="lazy" />}
+                {item.t === "Pride at Sea and Beyond" && (
+                  <span aria-hidden="true" className="pride-panel-border" style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none", border: "2px solid", borderImage: "linear-gradient(135deg,#e40303,#ff8c00,#ffed00,#008026,#2448ae,#732982) 1" }} />
+                )}
                 <span className="cruise-panel-copy">
                   <span className="cruise-panel-k">Explore · {item.k}</span>
-                  <span className="cruise-panel-title">{item.t === "Viking®" ? <>Viking<sup style={{ fontSize: "0.52em", verticalAlign: "super", lineHeight: 0 }}>®</sup></> : item.t}</span>
+                  <span className="cruise-panel-title">{item.t}</span>
                   <span className="cruise-panel-desc">{item.d}</span>
                   <span className="cruise-panel-arrow" aria-hidden="true">Explore →</span>
                 </span>

@@ -81,6 +81,22 @@
       "bookLabel": "Book It with Dean"
     },
     {
+      "id": "viking",
+      "name": "Viking",
+      "k": "Refined luxury · River, Ocean & Expedition",
+      "img": "viking/sigrun-rhine.jpg",
+      "alt": "Viking Sigrun river cruise ship on the Rhine in Cologne",
+      "d": "Discover elegant, destination-led journeys with Viking. Enjoy Scandinavian-inspired design, intimate ships and opportunities to explore local history and culture, from European rivers to ocean ports and remote expedition destinations.",
+      "points": [
+        "River cruises: the Rhine, Danube, Nile, Mekong and beyond",
+        "Ocean cruises: small ships, veranda staterooms and cultural discovery",
+        "Expeditions: Antarctica, the Arctic and North America’s Great Lakes"
+      ],
+      "book": null,
+      "bookLabel": "Ask Dean About Viking",
+      "browse": "https://www.viking.com/"
+    },
+    {
       "id": "silversea",
       "name": "Silversea",
       "k": "Ultra-luxury",
@@ -177,6 +193,7 @@
     ],
     "boatList": [
       "Virgin Voyages",
+      "Viking",
       "Silversea",
       "Royal Caribbean",
       "Celebrity Cruises",

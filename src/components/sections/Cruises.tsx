@@ -63,7 +63,8 @@ export default function Cruises({ id, content, site }: SectionProps) {
         const atlantis = l.id === "atlantis";
         const brandG = l.id === "brand-g";
         const royal = l.id === "royal-caribbean";
-        const band = flagship ? "band--ink" : i % 2 ? "band--shell" : "band--shell2";
+        const layoutIndex = i - (lines.slice(0, i).some(line => line.id === "viking") ? 1 : 0);
+        const band = flagship ? "band--ink" : l.id === "viking" ? "band--shell2" : layoutIndex % 2 ? "band--shell" : "band--shell2";
         return (
           <div key={l.id}>
             {atlantis && (
@@ -80,7 +81,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
 
             )}
           <section id={l.id} className={`band ${band} cl`}>
-            <div className={`wrap cl-grid${flagship ? " cl-grid--virgin" : (l.id === "royal-caribbean" || l.id === "silversea") ? " cl-grid--royal" : ""}${i % 2 && l.id !== "royal-caribbean" && l.id !== "silversea" ? " flip" : ""}`}>
+            <div className={`wrap cl-grid${flagship ? " cl-grid--virgin" : (l.id === "royal-caribbean" || l.id === "silversea") ? " cl-grid--royal" : ""}${layoutIndex % 2 && l.id !== "royal-caribbean" && l.id !== "silversea" ? " flip" : ""}`}>
               {atlantis ? (
                 <div className="atlantis-editorial">
                   <div className="atlantis-editorial-grid">
@@ -166,6 +167,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                   alt={l.id === "celebrity" ? "Celebrity Xcel sailing at sunset in a full side view" : flagship ? "Scarlet Lady sailing into a golden sunset, viewed from above with the full ship and its wake visible" : l.alt}
                   loading={i === 0 || l.id === "celebrity" ? "eager" : "lazy"}
                 />
+                {l.id === "viking" && <figcaption style={{fontSize: ".75rem", padding: ".4rem 0", lineHeight: 1.4}}><a href="https://commons.wikimedia.org/wiki/File:River_cruise_ship_Viking_Sigrun_-_ENI_07002109_-_on_the_Rhine_in_Cologne-9796.jpg" target="_blank" rel="noopener noreferrer">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped to fit.</figcaption>}
               </figure>
               <div className="cl-body reveal d1">
 {l.id === "celebrity" ? (
@@ -243,6 +245,7 @@ export default function Cruises({ id, content, site }: SectionProps) {
                 {!flagship && <FleetOfferButton cruiseLine={l.name} lineId={l.id} />}
                 {l.browse && l.id !== "silversea" && <p><a className="cl-alt" href={l.browse} target="_blank" rel="noopener noreferrer">Browse {l.name} itineraries ↗</a></p>}
                 
+                {l.id === "viking" && <p className="booking-note">Browse Viking’s official site for research, then contact Dean before making a reservation to confirm advisor-assisted booking options. No direct agency booking link is available.</p>}
                 {royal && <p className="booking-note royal-booking-note">Tell Dean what you’re looking for; he’ll handle the planning and send your official booking link. Already booked? Ask if your reservation can transfer so he can keep supporting you. You provide payment and booking details directly to Royal Caribbean; Dean On Deck never collects them.</p>}
                   </>
                 )}
