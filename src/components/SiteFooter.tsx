@@ -136,6 +136,7 @@ export default function SiteFooter({
           <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"12px 24px",marginTop:12}}>
             {["Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA"].map((name,i)=><a key={name} href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a>)}
           </div>
+          <p style={{marginTop:14}}><a href="https://www.facebook.com/groups/1150517030925451/" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",border:"1px solid #d9a84e",padding:"8px 12px",borderRadius:4}}>Join Pride at Sea &amp; Beyond on Facebook ↗</a></p>
         </nav>
         <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 170 34" role="presentation"><path d="M2 25C34 1 58 6 83 15s51 18 85-7C139 24 114 23 87 14S39 5 2 25Z" fill="currentColor"/><path d="M14 30C43 15 63 17 85 24s46 9 70-3C127 34 105 32 83 26S41 19 14 30Z" fill="currentColor"/></svg></div>
         {!subpage && <p style={{fontSize: ".72rem", lineHeight: 1.5, margin: "12px 0", color: "inherit"}}>Viking Sigrun photograph: <a href="https://commons.wikimedia.org/wiki/File:River_cruise_ship_Viking_Sigrun_-_ENI_07002109_-_on_the_Rhine_in_Cologne-9796.jpg" target="_blank" rel="noopener noreferrer" style={{textDecoration: "underline"}}>© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style={{textDecoration: "underline"}}>CC BY-SA 4.0</a> · cropped to fit.</p>}
