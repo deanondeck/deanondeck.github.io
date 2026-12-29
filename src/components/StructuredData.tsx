@@ -11,7 +11,7 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "TravelAgency",
         legalName: "On Deck LLC",
         "@id": agency,
         name: "Dean On Deck Cruise Travel",

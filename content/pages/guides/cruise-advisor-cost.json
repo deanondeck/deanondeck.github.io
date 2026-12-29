@@ -32,6 +32,11 @@
             "heading": "Personal support without an extra planning fee",
             "body": "I help travelers choose an itinerary and cabin, review inclusions and plan their next voyage. I serve cruise travelers from Massachusetts and Florida and beyond remotely.",
             "href": "/about/"
+          },
+          {
+            "heading": "Can a travel agent help you avoid unnecessary costs?",
+            "body": "A lower advertised fare is not always the better total value. An advisor can help you identify differences in inclusions, cabin choices, restrictions and cancellation conditions before you commit. I’ll help you weigh those trade-offs and check eligible offers, but I cannot guarantee a cheaper fare.",
+            "href": "/plan/"
           }
         ],
         "faq": [
@@ -46,8 +51,49 @@
           {
             "question": "Do I give Dean my payment or passport details in an inquiry?",
             "answer": "No. Please keep sensitive details out of inquiry forms. Dean will explain the appropriate secure supplier process."
+          },
+          {
+            "question": "Do I have to book through Dean to ask a question?",
+            "answer": "You can contact Dean to discuss your travel goals before deciding. If you choose to book, Dean will explain the correct supplier booking route."
+          },
+          {
+            "question": "What if I already booked directly?",
+            "answer": "Ask about transfer eligibility before changing or canceling your reservation. Conditions vary by supplier."
           }
-        ]
+        ],
+        "slug": "cruise-advisor-cost",
+        "published": "2026-12-29",
+        "modified": "2026-12-29",
+        "inquiryHref": "/plan/",
+        "inquiryLabel": "Ask Dean to compare your cruise options",
+        "comparison": {
+          "columns": [
+            "Cost or service",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "Dean’s cruise planning fee",
+              "$0 additional planning fee"
+            ],
+            [
+              "Supplier fare",
+              "Compare the same cabin, dates and fare conditions"
+            ],
+            [
+              "Taxes & mandatory charges",
+              "Include all required fees and applicable gratuities"
+            ],
+            [
+              "Optional extras",
+              "Compare drinks, Wi-Fi, excursions, transfers and hotels"
+            ],
+            [
+              "Offers and support",
+              "Check eligibility, terms and supplier availability"
+            ]
+          ]
+        }
       }
     }
   ]

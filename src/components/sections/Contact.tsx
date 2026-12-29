@@ -22,9 +22,9 @@ export default function Contact({ id, content }: SectionProps) {
   const c = content as ContactContent;
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const cruiseLines = ["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"];
+  const cruiseLines = ["Virgin Voyages","Viking","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"];
   const [cruiseLine,setCruiseLine] = useState("");
-  useEffect(() => { const selected = new URLSearchParams(window.location.search).get("cruiseLine") || ""; if (["Virgin Voyages","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].includes(selected)) setCruiseLine(selected); }, []);
+  useEffect(() => { const selected = new URLSearchParams(window.location.search).get("cruiseLine") || ""; if (["Virgin Voyages","Viking","Silversea","Royal Caribbean","Celebrity Cruises","Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA","Not sure yet"].includes(selected)) setCruiseLine(selected); }, []);
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();

@@ -32,6 +32,11 @@
             "heading": "Personal guidance",
             "body": "Ask me about adults-only cruises, travel preferences, pre-cruise planning and support for an existing reservation. Transfer eligibility depends on the supplier’s rules.",
             "href": "/plan/?line=Virgin%20Voyages"
+          },
+          {
+            "heading": "Already booked directly?",
+            "body": "Ask Dean whether your existing Virgin Voyages reservation can be associated with his agency. Transfer rules depend on the reservation age, payment status and supplier confirmation. Do not cancel or alter a booking simply to request a transfer.",
+            "href": "/manage/"
           }
         ],
         "faq": [
@@ -42,8 +47,41 @@
           {
             "question": "Can I book online and still work with Dean?",
             "answer": "Yes. Use the advisor-linked Virgin booking URL so your reservation can be associated with Dean’s agency."
+          },
+          {
+            "question": "Does Dean charge extra for cruise planning?",
+            "answer": "No additional cruise planning fee is charged by Dean. The supplier’s fare, taxes and other trip expenses still apply."
           }
-        ]
+        ],
+        "slug": "virgin-voyages-first-mate",
+        "published": "2026-12-29",
+        "modified": "2026-12-29",
+        "inquiryHref": "/plan/?line=Virgin%20Voyages",
+        "inquiryLabel": "Ask Dean about Virgin Voyages",
+        "comparison": {
+          "columns": [
+            "Your situation",
+            "How Dean can help"
+          ],
+          "rows": [
+            [
+              "Still comparing ships",
+              "Discuss itinerary, cabin and sailing fit"
+            ],
+            [
+              "Ready to book",
+              "Use Dean’s advisor-linked Virgin Voyages booking link or request assistance"
+            ],
+            [
+              "Already booked",
+              "Check supplier transfer eligibility promptly"
+            ],
+            [
+              "Looking for savings",
+              "Compare eligible offers and inclusions without promising discounts"
+            ]
+          ]
+        }
       }
     }
   ]

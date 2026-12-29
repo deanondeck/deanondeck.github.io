@@ -32,6 +32,11 @@
             "heading": "Want a dedicated LGBTQ+ charter?",
             "body": "Compare Atlantis, VACAYA, Brand g and Tryst rather than expecting a mainstream sailing to be a charter.",
             "href": "/guides/gay-cruise-comparison/"
+          },
+          {
+            "heading": "Which is better for your group?",
+            "body": "If an adults-only setting is essential, start with Virgin Voyages. If you want to travel with children or prefer a more traditional premium cruise experience, consider Celebrity Cruises. Neither is inherently a dedicated LGBTQ+ charter; choose the specific itinerary and onboard experience that suit you.",
+            "href": "/plan/"
           }
         ],
         "faq": [
@@ -42,8 +47,46 @@
           {
             "question": "Are these exclusively gay cruises?",
             "answer": "No. Mainstream sailings are open to eligible travelers generally. Dedicated charter experiences are a separate option."
+          },
+          {
+            "question": "Which line is better value?",
+            "answer": "Compare the total fare, taxes, gratuities, dining, drinks, Wi-Fi and optional activities on the specific voyage. The answer depends on your interests and the offers available."
           }
-        ]
+        ],
+        "slug": "virgin-vs-celebrity-lgbtq",
+        "published": "2026-12-29",
+        "modified": "2026-12-29",
+        "inquiryHref": "/plan/",
+        "inquiryLabel": "Ask Dean to compare Virgin and Celebrity",
+        "comparison": {
+          "columns": [
+            "Consideration",
+            "Virgin Voyages",
+            "Celebrity Cruises"
+          ],
+          "rows": [
+            [
+              "Age policy",
+              "Adults 18+",
+              "Welcomes eligible travelers of different ages"
+            ],
+            [
+              "Style",
+              "Contemporary, social, adults-only",
+              "Modern premium, varied ships and itineraries"
+            ],
+            [
+              "Travel group",
+              "Adults, couples, friends and solo travelers",
+              "Adults, families and multigenerational groups"
+            ],
+            [
+              "Choosing a fare",
+              "Compare included dining, amenities and extras",
+              "Compare fare package, inclusions and extras"
+            ]
+          ]
+        }
       }
     }
   ]

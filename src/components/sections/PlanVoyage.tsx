@@ -140,6 +140,7 @@ export default function PlanVoyage({ id, content, site }: SectionProps) {
               <div className="field"><label htmlFor="p-budget">Total trip budget (optional)</label><input id="p-budget" name="budget" placeholder="e.g. $4,000 USD" /></div>
             </div>
             <div className="field"><label htmlFor="p-contact">Preferred contact (optional)</label><select id="p-contact" name="contactPreference" defaultValue=""><option value="">No preference</option><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
+            {line === "Viking" && <p className="plan-note">Viking agency approval is pending. Inquiries are for research only; no reservation, fare or agency attribution is confirmed.</p>}
             {line === "Virgin Voyages" && (
               <div className="field">
                 <label htmlFor="p-experience">How would you like to sail?</label>
