@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Does Booking Through a Cruise Travel Advisor Cost More? | Dean On Deck",
+    "description": "Dean On Deck charges a $0 additional planning fee for cruise planning. I help you compare your options without charging an extra advisory fee for that service.",
+    "ogTitle": "Does Booking Through a Cruise Travel Advisor Cost More?",
+    "ogDescription": "Dean On Deck charges a $0 additional planning fee for cruise planning. I help you compare your options without charging an extra advisory fee for that service.",
+    "ogType": "website",
+    "inNav": false
+  },
+  "sections": [
+    {
+      "id": "cruiseGuide",
+      "type": "cruiseGuide",
+      "content": {
+        "heading": "Does Booking Through a Cruise Travel Advisor Cost More?",
+        "intro": "Dean On Deck charges a $0 additional planning fee for cruise planning. I help you compare your options without charging an extra advisory fee for that service.",
+        "image": "deck/life-is-great",
+        "alt": "Dean standing on the pier with a Virgin Voyages ship behind him",
+        "caption": "Dean On Deck Cruise Travel.",
+        "blocks": [
+          {
+            "heading": "What you actually pay",
+            "body": "Your supplier’s fare, taxes, mandatory fees, gratuities and optional extras depend on the voyage. Compare total cost and inclusions; I do not promise the lowest rate or unverified benefits.",
+            "href": "/cruises/"
+          },
+          {
+            "heading": "How agency attribution works",
+            "body": "Use my official advisor-linked booking link where available. For other suppliers, contact me before reserving so I can confirm the appropriate booking process. Existing reservations may have transfer restrictions.",
+            "href": "/plan/"
+          },
+          {
+            "heading": "Personal support without an extra planning fee",
+            "body": "I help travelers choose an itinerary and cabin, review inclusions and plan their next voyage. I serve cruise travelers from Massachusetts and Florida and beyond remotely.",
+            "href": "/about/"
+          }
+        ],
+        "faq": [
+          {
+            "question": "Will I pay Dean a separate cruise planning fee?",
+            "answer": "No additional cruise planning fee. Supplier prices and optional trip costs still apply."
+          },
+          {
+            "question": "Do I give Dean my payment or passport details in an inquiry?",
+            "answer": "No. Please keep sensitive details out of inquiry forms. Dean will explain the appropriate secure supplier process."
+          }
+        ]
+      }
+    }
+  ]
+}
