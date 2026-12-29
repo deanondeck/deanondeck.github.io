@@ -4071,3 +4071,5 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
  #silversea .ss-accessible-card{min-width:0;max-width:100%;flex-wrap:wrap}
  #silversea .ss-accessible-content{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
+
+@media(max-width:760px){#fleet .fleet-cta .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;letter-spacing:.1em}}
