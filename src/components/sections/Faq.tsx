@@ -137,7 +137,7 @@ export default function Faq({ id, content }: SectionProps) {
         <div className="faq" data-cms-field="items">
           {c.items.map(f => <details key={f.q} name={`sail-faq-${id}`}>
             <summary>{f.q}</summary>
-            <div className="faq-body">{f.body.map(b => <div key={b.h}><h4>{b.h}</h4><p>{b.text}</p></div>)}</div>
+            <div className="faq-body">{f.body.map(b => <div key={b.h}><h4>{b.h}</h4><p>{b.text}</p></div>)}{f.q.startsWith("Does it cost") && <p><a className="cl-alt" href="/guides/cruise-advisor-cost/">Can a cruise travel agent save you money? →</a></p>}{f.q.startsWith("Can a cruise travel agent help") && <p><a className="cl-alt" href="/guides/gay-cruise-comparison/">Compare dedicated LGBTQ+ cruise options</a> · <a className="cl-alt" href="/guides/virgin-vs-celebrity-lgbtq/">Compare Virgin Voyages and Celebrity Cruises</a></p>}{f.q.startsWith("I already booked") && <p><a className="cl-alt" href="/guides/virgin-voyages-first-mate/">Learn about Dean’s Gold Tier First Mate training</a></p>}</div>
           </details>)}
         </div>
         <CoveragePanel />

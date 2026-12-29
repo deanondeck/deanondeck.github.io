@@ -37,6 +37,11 @@
             "heading": "Tryst Cruises",
             "body": "Full-ship charters inspired by LGBTQ+ hospitality and nightlife, with announced itineraries. Check booking-open status and cabin availability before planning.",
             "href": "/pride-at-sea/tryst-cruises/"
+          },
+          {
+            "heading": "Compare the total trip, not just the cabin",
+            "body": "Check the itinerary, accommodation, mandatory charges, gratuities, included events, flights and pre-cruise hotels. Solo pricing and roommate arrangements can vary by supplier and sailing. Dean can help compare the full cost and confirm whether advisor-assisted booking is available.",
+            "href": "/guides/cruise-advisor-cost/"
           }
         ],
         "faq": [
@@ -47,8 +52,50 @@
           {
             "question": "Can Dean compare total costs?",
             "answer": "Yes. Ask Dean to confirm available fares, taxes, mandatory charges, gratuities and inclusions before you reserve."
+          },
+          {
+            "question": "How do I pick a gay cruise if I am traveling solo?",
+            "answer": "Consider the social atmosphere, ship size, cabin occupancy and any single supplement or roommate option. Ask Dean to confirm the current terms for your sailing."
+          },
+          {
+            "question": "Are deposits and booking rules the same?",
+            "answer": "No. Eligibility, payment, cancellation and availability are supplier- and sailing-specific. Confirm with Dean before paying."
           }
-        ]
+        ],
+        "slug": "gay-cruise-comparison",
+        "published": "2026-12-29",
+        "modified": "2026-12-29",
+        "inquiryHref": "/plan/",
+        "inquiryLabel": "Ask Dean to compare gay cruises",
+        "comparison": {
+          "columns": [
+            "Cruise company",
+            "Atmosphere & style",
+            "Best fit"
+          ],
+          "rows": [
+            [
+              "Atlantis Events",
+              "Large full-ship charters, nightlife and entertainment",
+              "Travelers seeking big social events"
+            ],
+            [
+              "VACAYA",
+              "LGBTQ+ cruises, small ships and resorts",
+              "Community, relaxation and destination variety"
+            ],
+            [
+              "Brand g Vacations",
+              "Luxury river, small ocean and land journeys",
+              "Culture, destinations and smaller groups"
+            ],
+            [
+              "Tryst Cruises",
+              "Full-ship charters, nightlife and hospitality",
+              "Travelers drawn to entertainment and social experiences"
+            ]
+          ]
+        }
       }
     }
   ]

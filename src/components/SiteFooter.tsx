@@ -57,6 +57,27 @@ export default function SiteFooter({
           .foot .footer-credentials { max-width:100%;gap:7px; }
           .foot .footer-credential { font-size:11px; }
         }
+        .foot .footer-line-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+        .foot .footer-line-columns h4 {font-size:clamp(14px,1.25vw,19px);letter-spacing:.12em;white-space:normal;gap:0;line-height:1.3}
+        .foot .footer-line-columns h4::before,.foot .footer-line-columns h4::after {display:none}
+        .foot .footer-line-columns ul {font-size:clamp(15px,1.25vw,19px);line-height:1.5}
+        .foot .footer-pride-invite {font:13px/1.45 Arial,sans-serif;margin:10px 0 0}
+        .foot .footer-pride-invite a {color:#f1c977;text-decoration:underline;text-underline-offset:3px}
+        .foot .footer-credentials {margin-top:10px}
+        @media(min-width:1101px) {
+          .foot .wrap {width:calc(100% - 72px)}
+          .foot .foot-top {grid-template-columns:32% 23% 45%;padding-bottom:20px}
+          .foot .foot-top>div:first-child {padding-right:20px}
+          .foot .foot-top>div:nth-child(2),.foot .foot-top>div:nth-child(3) {padding-left:24px;padding-right:10px}
+          .foot .footer-wordmark>span {font-size:clamp(22px,2.1vw,32px)}
+          .foot .footer-anchor {width:74px;height:86px}
+          .foot .foot-top>div:nth-child(2) ul {font-size:17px;line-height:1.45}
+        }
+        @media(min-width:701px) and (max-width:1100px) {
+          .foot .foot-top {grid-template-columns:1fr 1fr;gap:20px}
+          .foot .footer-fleet-col {grid-column:1/-1;border-left:0!important;padding:16px 0 0!important;border-top:1px solid #b9924d}
+        }
+        @media(max-width:700px) {.foot .footer-line-columns{grid-template-columns:1fr;gap:18px}.foot .footer-line-columns h4{font-size:19px}.foot .footer-line-columns ul{font-size:18px}}
       `}</style>
       <div className="wrap">
         <div className="foot-top">
@@ -105,7 +126,7 @@ export default function SiteFooter({
             </ul>
           </div>
           <div className="footer-fleet-col">
-            <h4><span>The Fleet</span></h4>
+            <div className="footer-line-columns"><div><h4><span>The Fleet</span></h4>
             <ul>
               {footer.boatList.filter(item => item !== "Atlantis Events" && item !== "Brand g Vacations").map((item) => {
                 const cruise = site.cruiseLines.find((line) => line.name === item || (item === "Atlantis Events" && line.id === "atlantis"));
@@ -116,7 +137,11 @@ export default function SiteFooter({
                 );
               })}
             </ul>
-            <div className="footer-credentials" aria-label="Professional travel credentials">
+            </div><nav className="footer-pride-col" aria-label="Pride at Sea and Beyond">
+              <h4><a href="/cruises/#pride-at-sea-and-beyond">Pride at Sea &amp; Beyond</a></h4>
+              <ul>{["Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA"].map((name,i)=><li key={name}><a href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a></li>)}</ul>
+              <p className="footer-pride-invite"><a href="https://www.facebook.com/groups/1150517030925451/" target="_blank" rel="noopener noreferrer">Join our LGBTQ+ cruise community on Facebook ↗</a></p>
+            </nav></div><div className="footer-credentials" aria-label="Professional travel credentials">
               <div className="footer-credential footer-credential--virgin">
                 <img src="/img/credentials/virgin-gold-tier-first-mate.png" alt="Virgin Voyages Gold Tier First Mate knot badge" loading="lazy" />
                 <span>Virgin Voyages® Gold Tier First Mate</span>
@@ -132,13 +157,6 @@ export default function SiteFooter({
             </div>
           </div>
         </div>
-        <nav aria-label="Pride at Sea and Beyond" style={{padding:"20px 0",textAlign:"center"}}>
-          <h4><a href="/cruises/#pride-at-sea-and-beyond">Pride at Sea and Beyond</a></h4>
-          <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"12px 24px",marginTop:12}}>
-            {["Atlantis Events","Brand g Vacations","Tryst Cruises","VACAYA"].map((name,i)=><a key={name} href={"/cruises/#"+["atlantis","brand-g","tryst","vacaya"][i]}>{name}</a>)}
-          </div>
-          <p style={{marginTop:14}}><a href="https://www.facebook.com/groups/1150517030925451/" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",border:"1px solid #d9a84e",padding:"8px 12px",borderRadius:4}}>Join Pride at Sea &amp; Beyond on Facebook ↗</a></p>
-        </nav>
         <div className="footer-wave" aria-hidden="true"><svg viewBox="0 0 170 34" role="presentation"><path d="M2 25C34 1 58 6 83 15s51 18 85-7C139 24 114 23 87 14S39 5 2 25Z" fill="currentColor"/><path d="M14 30C43 15 63 17 85 24s46 9 70-3C127 34 105 32 83 26S41 19 14 30Z" fill="currentColor"/></svg></div>
         {!subpage && <p style={{fontSize: ".72rem", lineHeight: 1.5, margin: "12px 0", color: "inherit"}}>Viking Sigrun photograph: <a href="https://commons.wikimedia.org/wiki/File:River_cruise_ship_Viking_Sigrun_-_ENI_07002109_-_on_the_Rhine_in_Cologne-9796.jpg" target="_blank" rel="noopener noreferrer" style={{textDecoration: "underline"}}>© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style={{textDecoration: "underline"}}>CC BY-SA 4.0</a> · cropped to fit.</p>}
         <div className="foot-bottom">
