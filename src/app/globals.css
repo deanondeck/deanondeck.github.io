@@ -4061,3 +4061,13 @@ body:has(.royal-rooms-dialog[open]) { overflow: hidden; overscroll-behavior: non
   .hero-portrait { margin: 0 auto; width: min(100%, 258px); aspect-ratio: 258 / 242; }
   .hero-portrait img { bottom: auto; top: -29.3%; }
 }
+
+/* Narrow screens: keep the fleet CTA and Silversea cards within the wrap. */
+@media(max-width:900px){
+ #silversea .cl-grid{grid-template-columns:minmax(0,1fr)}
+ #silversea .cl-grid>* , #silversea .cl-main>*{min-width:0;max-width:100%}
+ #silversea .cl-actions .btn{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere;letter-spacing:.1em}
+ #silversea .ss-fleet-choices{grid-template-columns:minmax(0,1fr)}
+ #silversea .ss-accessible-card{min-width:0;max-width:100%;flex-wrap:wrap}
+ #silversea .ss-accessible-content{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
