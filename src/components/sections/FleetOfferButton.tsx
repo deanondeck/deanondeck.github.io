@@ -42,7 +42,7 @@ const destinations: Record<FleetLineId, {
   "brand-g": {
     offerHref: "https://www.brandgvacations.com/vacations/",
     offerLabel: "Browse Brand g journeys",
-    deanHref: "/plan/?line=Brand%20g%20Vacations",
+    deanHref: "/pride-at-sea/brand-g-vacations/",
     note: "Booking directly? Tell Brand g that Dean Satterfield of On Deck Agency (Dean On Deck Cruise Travel) is your travel advisor. Dean can also email Brand g to have your reservation associated with his agency.",
   },
   tryst: {
@@ -145,9 +145,12 @@ export default function FleetOfferButton({ cruiseLine, lineId }: OfferButtonProp
                 <a className="fleet-offer-live-link" href={config.deanHref}>Ask Dean about a sailing <span aria-hidden="true">→</span></a>
               </>
             ) : isBrandG ? (
-              <a className="btn btn-ink" href={config.offerHref} target="_blank" rel="noopener noreferrer">
-                View Brand g Vacations <span className="arrow">↗</span>
-              </a>
+              <>
+                <a className="btn btn-ink" href={config.offerHref} target="_blank" rel="noopener noreferrer">
+                  View Brand g Vacations <span className="arrow">↗</span>
+                </a>
+                <a className="fleet-offer-live-link" href={config.deanHref}>Ask Dean about a sailing <span aria-hidden="true">→</span></a>
+              </>
             ) : (
               <>
                 <a className="btn btn-ink" href={config.deanHref}>
