@@ -118,7 +118,7 @@ export default async function Page({
       <RevealObserver />
       <ScrollToTop />
       <style>{`.mobile-advisor-bar{display:none}@media(max-width:760px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.mobile-advisor-bar{position:fixed;bottom:0;left:0;right:0;z-index:55;display:flex;gap:8px;justify-content:center;background:#091b30;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #d9a84e}.mobile-advisor-bar a{flex:1;max-width:220px;text-align:center;padding:10px 8px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:600;color:white;border:1px solid #d9a84e}.mobile-advisor-bar a:first-child{background:#7e243b}.mobile-advisor-bar a:focus-visible{outline:2px solid white;outline-offset:2px}button[aria-label="Back to top"]{bottom:calc(78px + env(safe-area-inset-bottom,0px)) !important}}`}</style>
-      <nav className="mobile-advisor-bar" aria-label="Contact Dean"><a href="/plan/">Ask Dean</a><a href="https://wa.me/16178999774" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+      <nav className="mobile-advisor-bar" aria-label="Contact Dean"><a href="/plan/">Ask Dean</a><a href="https://wa.me/16178999774?text=Hi%20Dean!%20I%27m%20interested%20in%20planning%20a%20cruise%20and%20would%20love%20your%20help%20exploring%20my%20options." target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
     </>
   );
 }
